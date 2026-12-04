@@ -60,6 +60,23 @@ const UI = (() => {
     });
   });
 
+  // Search boxes: the x button appears while there is text, and clears it
+  document.querySelectorAll('[data-clear]').forEach(btn => {
+    const input = btn.parentElement.querySelector('input');
+    const sync = () => { btn.hidden = !input.value; };
+    input.addEventListener('input', sync);
+    window.addEventListener('pageshow', sync);
+    btn.addEventListener('pointerdown', e => e.preventDefault());
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.focus();
+    });
+    sync();
+  });
+
   // Features not built yet
   document.querySelectorAll('[data-soon]').forEach(el => {
     el.addEventListener('click', () => toast(el.dataset.soon + ' coming soon'));
