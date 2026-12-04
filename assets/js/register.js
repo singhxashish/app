@@ -1,14 +1,26 @@
 /* Tournament registration. Opens with register.html?id=<tournament id>
-   Demo: the details are kept only in this browser tab. */
+   Team modes: the IGL creates the team and invites the others; each invited player opens
+   register.html?id=..&team=..&slot=..&by=.. and fills in their own details.
+   Demo: there is no server, so the details are kept only in this browser. */
 (() => {
-  const id = new URLSearchParams(location.search).get('id');
-  const event = EVENTS.find(e => e.id === id);
+  const params = new URLSearchParams(location.search);
+  const event = EVENTS.find(e => e.id === params.get('id'));
   if (!event) { location.replace('index.html'); return; }
   const detail = 'detail.html?id=' + event.id;
-  let saved = null;
-  try { saved = JSON.parse(UI.store.get('registration-' + event.id)); } catch (error) {}
-  // Without a saved registration, the form is only for upcoming tournaments not yet joined
-  if (!saved && (event.status !== 'Upcoming' || UI.store.get('joined-' + event.id))) { location.replace(detail); return; }
+  const isTeam = Boolean(event.teams);
+  const roles = isTeam ? event.roles : [''];
+  const key = 'registration-' + event.id;
+  const load = () => { try { return JSON.parse(UI.keep.get(key)); } catch (error) { return null; } };
+  const save = entry => { UI.keep.set(key, JSON.stringify(entry)); UI.keep.set('joined-' + event.id, '1'); };
+  let saved = load();
+
+  const slot = Number(params.get('slot'));
+  const inviteTeam = (params.get('team') || '').trim().slice(0, 24);
+  const inviter = (params.get('by') || '').trim().slice(0, 20);
+  const invited = isTeam && Boolean(inviteTeam) && Number.isInteger(slot) && slot > 0 && slot < roles.length;
+  // An invite shows its form until that spot in that team is filled
+  const joining = invited && (!saved || (saved.team === inviteTeam && !saved.players[slot]));
+  if ((joining || !saved) && event.status !== 'Upcoming') { location.replace(detail); return; }
 
   const $ = x => document.getElementById(x);
   const form = $('regForm');
@@ -23,8 +35,6 @@
     pool: EventUI.prize(event), date: EventUI.date(event), time: EventUI.time(event) };
   Object.entries(info).forEach(([key, value]) => { $(key).textContent = value; });
 
-  const isTeam = Boolean(event.teams);
-
   function make(tag, className, content) {
     const el = document.createElement(tag);
     el.className = className;
@@ -32,43 +42,93 @@
     return el;
   }
 
-  // Replaces the form with a "Confirmed" section and the registered players.
+  const riot = event.game === 'Valorant';
+
+  async function invite(entry, index) {
+    const url = new URL('register.html', location.href);
+    url.search = new URLSearchParams({ id: event.id, team: entry.team, slot: index, by: entry.players[0][0] });
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: event.title, text: 'Join ' + entry.team + ' as ' + roles[index], url: url.href });
+        return;
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url.href);
+      UI.toast('Invite link copied', 'success');
+    } catch (error) {
+      UI.toast('Could not share the invite', 'error');
+    }
+  }
+
+  // Replaces the form with the registration state and the team.
   // The badge at the top keeps showing the tournament's own status.
-  function showConfirmed(entry) {
-    const confirmed = make('div', 'confirmed');
-    confirmed.innerHTML = EventUI.icon('check-circle');
+  let viewer = null;
+  function showTeam(entry, me) {
+    viewer = me;
+    const joined = entry.players.filter(Boolean).length;
+    const complete = joined === roles.length;
+
+    const state = make('div', 'confirmed' + (complete ? '' : ' waiting'));
+    state.innerHTML = EventUI.icon(complete ? 'check-circle' : 'clock');
     const note = make('div', 'confirmed-text');
-    note.append(make('h2', 'confirmed-title', 'Registration Confirmed'),
-      make('p', 'info-sub', entry.team ? 'Your team is registered' : 'You are registered'));
-    confirmed.append(note);
+    note.append(make('h2', 'confirmed-title', complete ? 'Registration Confirmed' : 'Waiting for Players'),
+      make('p', 'info-sub', !complete ? joined + ' of ' + roles.length + ' players joined'
+        : isTeam ? 'Your team is registered' : 'You are registered'));
+    state.append(note);
 
     const card = make('article', 'team');
     const head = make('header', 'team-head');
-    const count = entry.players.length;
     head.append(make('h3', 'team-name', entry.team || 'Your details'),
-      make('span', 'info-sub', count + (count === 1 ? ' player' : ' players')));
+      make('span', 'info-sub', joined + (joined === 1 ? ' player' : ' players')));
 
     const list = make('ul', 'players');
-    entry.players.forEach(([name, role, uid], i) => {
-      const li = make('li', '');
+    roles.forEach((role, i) => {
+      const player = entry.players[i];
+      const li = make('li', player ? '' : 'open-slot');
       const text = make('div', 'player-info');
-      text.append(make('p', 'player-name', name + (i === 0 ? ' (You)' : '')),
-        make('p', 'info-sub', (event.game === 'Valorant' ? 'Riot ID ' : 'UID ') + uid));
-      li.append(make('span', 'avatar', name.charAt(0).toUpperCase()), text);
-      if (role) li.append(make('span', 'role' + (role === 'IGL' ? ' role-lead' : ''), role));
+      let end = role ? make('span', 'role' + (role === 'IGL' ? ' role-lead' : ''), role) : null;
+      if (player) {
+        const [name, , uid] = player;
+        text.append(make('p', 'player-name', name + (i === me ? ' (You)' : '')));
+        if (uid) text.append(make('p', 'info-sub', (riot ? 'Riot ID ' : 'UID ') + uid));
+      } else {
+        text.append(make('p', 'player-name', role), make('p', 'info-sub', 'Not joined yet'));
+        end = null;
+        // Only the IGL sends invites
+        if (me === 0) {
+          end = make('button', 'invite', 'Invite');
+          end.type = 'button';
+          end.setAttribute('aria-label', 'Invite ' + role);
+          end.addEventListener('click', () => invite(entry, i));
+        }
+      }
+      li.append(make('span', 'avatar', player ? player[0].charAt(0).toUpperCase() : '+'), text);
+      if (end) li.append(end);
       list.append(li);
     });
 
     card.append(head, list);
-    $('fields').replaceChildren(confirmed, card);
-
+    $('fields').replaceChildren(state, card);
     // Nothing left to submit; the back button on the cover leads to the tournament
-    form.querySelector('.book-bar').remove();
-    form.querySelector('.screen').scrollTop = 0;
+    form.querySelector('.book-bar')?.remove();
   }
 
-  if (saved) { showConfirmed(saved); return; }
-  const riot = event.game === 'Valorant';
+  // Another tab of this browser changed the team (an invited player joined)
+  window.addEventListener('storage', e => {
+    const entry = e.key === key && viewer !== null && load();
+    if (entry) showTeam(entry, viewer);
+  });
+
+  if (saved && !joining) {
+    showTeam(saved, saved.mine || 0);
+    if (invited && saved.team !== inviteTeam) UI.toast('You are already registered for this tournament');
+    return;
+  }
+  if (!saved && !joining && UI.keep.get('joined-' + event.id)) { location.replace(detail); return; }
+
   const idLabel = riot ? 'Riot ID (name#tag)' : 'Game UID';
   const idAttrs = riot ? 'data-rule="riotId" maxlength="22"' : 'data-rule="gameUid" inputmode="numeric" maxlength="12"';
 
@@ -85,33 +145,43 @@
   const player = (i, role) => `
     <section class="member">
       <div class="member-head">
-        <h2 class="member-title">${isTeam ? 'Player ' + (i + 1) + (i === 0 ? ' (You)' : '') : 'Your details'}</h2>
+        <h2 class="member-title">Your details</h2>
         ${role ? '<span class="role' + (role === 'IGL' ? ' role-lead' : '') + '">' + role + '</span>' : ''}
       </div>
-      ${field('name' + i, 'In-game name', 'user', 'data-rule="ign" maxlength="20" data-name')}
-      ${field('uid' + i, idLabel, 'identification', idAttrs + ' data-id')}
+      ${field('name' + i, 'In-game name', 'user', 'data-rule="ign" maxlength="20"')}
+      ${field('uid' + i, idLabel, 'identification', idAttrs)}
     </section>`;
 
-  const roles = isTeam ? event.roles : [''];
+  // The IGL (or solo player) fills spot 0; an invited player fills their own spot
+  const mine = joining ? slot : 0;
+  const others = roles.filter((role, i) => i > 0).join(', ');
   $('fields').innerHTML =
-    (isTeam ? '<section class="member">' + field('team', 'Team name', 'user-group', 'data-rule="teamName" maxlength="24"') + '</section>' : '') +
-    roles.map((role, i) => player(i, role)).join('');
+    (joining ? '<section class="member invite-note"><p class="member-title" id="inviteTeam"></p><p class="info-sub" id="inviteBy"></p></section>'
+      : isTeam ? '<section class="member">' + field('team', 'Team name', 'user-group', 'data-rule="teamName" maxlength="24"') + '</section>' : '') +
+    player(mine, roles[mine]) +
+    (isTeam && !joining ? '<p class="info-sub hint">Next, invite your ' + others + '. They fill in their own details.</p>' : '');
+  if (joining) {
+    $('inviteTeam').textContent = 'Join ' + inviteTeam;
+    $('inviteBy').textContent = inviter ? 'Invited by ' + inviter : 'You are invited to this team';
+  }
+  const submit = form.querySelector('[type=submit]');
+  submit.textContent = joining ? 'Join Team' : isTeam ? 'Create Team' : 'Confirm Registration';
 
   const inputs = [...form.querySelectorAll('input')];
   inputs[inputs.length - 1].setAttribute('enterkeyhint', 'go');
 
   // Rules used only on this page
   const clean = v => v.trim().toLowerCase();
-  const repeated = (v, selector) => [...form.querySelectorAll(selector)].filter(i => clean(i.value) === clean(v)).length > 1;
+  const taken = (v, part) => Boolean(saved) && saved.players.some(p => p && clean(p[part]) === clean(v));
   Object.assign(Validate, {
     teamName: v => v.trim().length < 3 ? 'Enter a team name (at least 3 characters)'
       : event.teams.some(t => clean(t.name) === clean(v)) ? 'This team name is already taken' : '',
     ign: v => v.trim().length < 2 ? 'Enter the in-game name'
-      : repeated(v, '[data-name]') ? 'This name is already used in your team' : '',
+      : taken(v, 0) ? 'This name is already used in your team' : '',
     gameUid: v => !/^\d{6,12}$/.test(v.trim()) ? 'Enter a 6 to 12 digit UID'
-      : repeated(v, '[data-id]') ? 'This UID is already used in your team' : '',
+      : taken(v, 2) ? 'This UID is already used in your team' : '',
     riotId: v => !/^[^#]{3,16}#[A-Za-z0-9]{3,5}$/.test(v.trim()) ? 'Enter Riot ID like name#tag'
-      : repeated(v, '[data-id]') ? 'This Riot ID is already used in your team' : ''
+      : taken(v, 2) ? 'This Riot ID is already used in your team' : ''
   });
 
   Validate.watch(form);
@@ -120,13 +190,20 @@
     e.preventDefault();
     if (!Validate.form(form)) return;
     document.activeElement.blur();
-    UI.load(form.querySelector('[type=submit]'), () => {
-      const players = roles.map((role, i) => [$('name' + i).value.trim(), role, $('uid' + i).value.trim()]);
-      const entry = { team: isTeam ? $('team').value.trim() : '', players };
-      UI.store.set('registration-' + event.id, JSON.stringify(entry));
-      UI.store.set('joined-' + event.id, '1');
-      showConfirmed(entry);
-      UI.toast('Registration successful (demo)', 'success');
+    UI.load(submit, () => {
+      const me = [$('name' + mine).value.trim(), roles[mine], $('uid' + mine).value.trim()];
+      saved = load();
+      let entry = saved;
+      if (!entry) {
+        entry = { team: joining ? inviteTeam : isTeam ? $('team').value.trim() : '', mine, players: roles.map(() => null) };
+        // On the invited player's own phone only the IGL's name is known, from the link
+        if (joining) entry.players[0] = [inviter || 'IGL', roles[0], ''];
+      }
+      entry.players[mine] = me;
+      save(entry);
+      showTeam(entry, mine);
+      form.querySelector('.screen').scrollTop = 0;
+      UI.toast(joining ? 'You joined the team (demo)' : isTeam ? 'Team created. Invite your players' : 'Registration successful (demo)', 'success');
     });
   });
 })();

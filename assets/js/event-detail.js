@@ -76,13 +76,14 @@
   }
 
   function showPlayers() {
-    const joined = Boolean(UI.store.get('joined-' + event.id));
+    const joined = Boolean(UI.keep.get('joined-' + event.id));
     const me = UI.store.get('name');
     let entry = null;
-    try { entry = JSON.parse(UI.store.get('registration-' + event.id)); } catch (error) {}
-    const mine = entry ? entry.players[0][0] + ' (You)' : me ? me + ' (You)' : 'You';
+    try { entry = JSON.parse(UI.keep.get('registration-' + event.id)); } catch (error) {}
+    const own = entry ? entry.mine || 0 : 0;
+    const mine = entry ? entry.players[own][0] + ' (You)' : me ? me + ' (You)' : 'You';
 
-    const total = (event.teams ? event.teams.reduce((sum, t) => sum + t.players.length, 0) : event.players.length) + (joined ? (entry ? entry.players.length : 1) : 0);
+    const total = (event.teams ? event.teams.reduce((sum, t) => sum + t.players.length, 0) : event.players.length) + (joined ? (entry ? entry.players.filter(Boolean).length : 1) : 0);
     text('joinedCount', total + ' / ' + event.slots);
     $('fill').style.width = Math.min(100, total / event.slots * 100) + '%';
     $('track').setAttribute('aria-valuemax', event.slots);
@@ -92,12 +93,12 @@
       const teams = event.teams.slice();
       if (joined) teams.push({
         name: entry ? entry.team : 'Your team',
-        players: entry ? entry.players.map((p, i) => [i ? p[0] : mine, p[1]]) : [[mine, event.roles[0]]]
+        players: entry ? entry.players.map((p, i) => p && [i === own ? mine : p[0], p[1]]) : [[mine, event.roles[0]]]
       });
       text('count', teams.length + ' / ' + Math.floor(event.slots / event.roles.length) + ' teams joined');
       // A team stays if its name or any of its players matches; team numbers do not change
       fill(teams.map((team, i) => ({ team, i }))
-        .filter(({ team }) => matches(team.name) || team.players.some(p => matches(p[0])))
+        .filter(({ team }) => matches(team.name) || team.players.some(p => p && matches(p[0])))
         .map(({ team, i }) => teamCard(team, i)));
       return;
     }
@@ -152,11 +153,10 @@
 
   // Registration is open only for upcoming tournaments.
   const join = $('join');
-  const key = 'joined-' + event.id;
   const lock = label => { join.disabled = true; join.textContent = label; };
   if (event.status === 'Ongoing') lock('Match is live');
   else if (event.status !== 'Upcoming') lock(event.status);
-  else if (UI.store.get(key)) lock('Registered');
+  else if (UI.keep.get('joined-' + event.id)) join.textContent = event.teams ? 'View Team' : 'View Registration';
   join.addEventListener('click', () => { location.href = 'register.html?id=' + event.id; });
 
   // A page restored with the back button must show the latest registration

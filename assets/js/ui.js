@@ -102,5 +102,11 @@ const UI = (() => {
     inputs[inputs.indexOf(e.target) + 1].focus();
   });
 
-  return { toast, setError, store, load };
+  // Kept after the tab is closed, so an invite link opened in a new tab can see the team
+  const keep = {
+    set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} },
+    get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  };
+
+  return { toast, setError, store, keep, load };
 })();
