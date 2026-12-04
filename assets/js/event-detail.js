@@ -37,27 +37,53 @@
     $('rules').append(li);
   });
 
+  function make(tag, className, content) {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (content !== undefined) el.textContent = content;
+    return el;
+  }
+
+  // One row: avatar, player name and (for teams) role
+  function playerRow(name, extra, open) {
+    const li = make('li', open ? 'open-slot' : '');
+    li.append(make('span', 'avatar', open ? '+' : name.charAt(0).toUpperCase()), make('span', 'player-name', name), extra);
+    return li;
+  }
+
+  function teamCard(team, index) {
+    const card = make('article', 'team');
+    const head = make('header', 'team-head');
+    head.append(make('h3', 'team-name', team.name), make('span', 'info-sub', 'Team #' + (index + 1)));
+    const list = make('ul', 'players');
+    event.roles.forEach((role, i) => {
+      const player = team.players[i];
+      const tag = make('span', 'role' + (role === 'IGL' ? ' role-lead' : ''), player ? player[1] : role);
+      list.append(playerRow(player ? player[0] : 'Open slot', tag, !player));
+    });
+    card.append(head, list);
+    return card;
+  }
+
   function showPlayers() {
-    const list = event.players.slice();
-    if (UI.store.get('joined-' + event.id)) {
-      const me = UI.store.get('name');
-      list.push(me ? me + ' (You)' : 'You');
+    const joined = Boolean(UI.store.get('joined-' + event.id));
+    const me = UI.store.get('name');
+    const mine = me ? me + ' (You)' : 'You';
+
+    if (event.teams) {
+      const teams = event.teams.slice();
+      if (joined) teams.push({ name: 'Your team', players: [[mine, event.roles[0]]] });
+      text('count', teams.length + ' / ' + Math.floor(event.slots / event.roles.length) + ' teams joined');
+      $('players').replaceChildren(...teams.map(teamCard));
+      return;
     }
-    text('count', list.length + ' / ' + event.slots + ' players joined');
-    $('players').replaceChildren(...list.map((player, i) => {
-      const li = document.createElement('li');
-      const avatar = document.createElement('span');
-      const name = document.createElement('span');
-      const number = document.createElement('span');
-      avatar.className = 'avatar';
-      avatar.textContent = player.charAt(0).toUpperCase();
-      name.className = 'player-name';
-      name.textContent = player;
-      number.className = 'info-sub';
-      number.textContent = '#' + (i + 1);
-      li.append(avatar, name, number);
-      return li;
-    }));
+
+    const players = event.players.slice();
+    if (joined) players.push(mine);
+    text('count', players.length + ' / ' + event.slots + ' players joined');
+    const list = make('ul', 'players');
+    list.append(...players.map((name, i) => playerRow(name, make('span', 'info-sub', '#' + (i + 1)))));
+    $('players').replaceChildren(list);
   }
   showPlayers();
 
