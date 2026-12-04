@@ -36,6 +36,7 @@
   $('logout').addEventListener('click', () => {
     UI.store.set('name', '');
     UI.store.set('email', '');
+    UI.store.set('gender', '');
     location.replace('../auth/login.html');
   });
 })();

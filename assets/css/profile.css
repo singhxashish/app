@@ -18,3 +18,12 @@
 .menu-row > .icon { width: 16px; height: 16px; color: var(--muted); }
 .menu-row.danger .info-icon { background: var(--danger-soft); color: var(--danger); }
 .menu-row.danger .menu-label { color: var(--danger); }
+
+/* Edit profile */
+.gender { margin-bottom: var(--field-gap); }
+.gender-label { margin-bottom: var(--space-2); color: var(--body); font-size: var(--text-sm); }
+.segments { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.segment { height: var(--control-height); border: 1px solid var(--outline); border-radius: var(--radius); background: var(--white); color: var(--body); font-size: var(--text-sm); }
+.segment[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.part-title { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); font-size: var(--text-md); font-weight: 600; }
+.part-title + .form { margin-top: var(--space-4); }
