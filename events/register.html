@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Registration</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=32">
+  <link rel="stylesheet" href="../assets/css/base.css?v=32">
+  <link rel="stylesheet" href="../assets/css/components.css?v=32">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=32">
+  <link rel="stylesheet" href="../assets/css/events.css?v=32">
+</head>
+<body>
+  <div class="app">
+    <header class="page-bar">
+      <a class="page-back" id="back" href="index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
+      <h1 class="page-title">Registration</h1>
+    </header>
+
+    <form class="reg-form" id="regForm" novalidate>
+      <main class="screen register">
+        <div class="summary">
+          <img id="art" alt="">
+          <div class="summary-text">
+            <p class="summary-title" id="title"></p>
+            <p class="info-sub" id="facts"></p>
+            <p class="info-sub" id="when"></p>
+          </div>
+        </div>
+
+        <div id="fields"></div>
+
+        <div class="field" id="termsField">
+          <button type="button" class="check" id="terms" role="checkbox" aria-checked="false">
+            <span class="box"><span class="icon icon-check" aria-hidden="true"></span></span>
+            <span>I accept the tournament rules</span>
+          </button>
+          <p class="error" role="alert"></p>
+        </div>
+      </main>
+
+      <footer class="book-bar">
+        <button type="submit" class="btn" disabled>Confirm Registration</button>
+      </footer>
+    </form>
+  </div>
+
+  <script src="../assets/js/ui.js?v=32"></script>
+  <script src="../assets/js/validate.js?v=32"></script>
+  <script src="../assets/js/events-data.js?v=32"></script>
+  <script src="../assets/js/register.js?v=32"></script>
+</body>
+</html>

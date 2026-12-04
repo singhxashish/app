@@ -78,9 +78,11 @@
   function showPlayers() {
     const joined = Boolean(UI.store.get('joined-' + event.id));
     const me = UI.store.get('name');
-    const mine = me ? me + ' (You)' : 'You';
+    let entry = null;
+    try { entry = JSON.parse(UI.store.get('registration-' + event.id)); } catch (error) {}
+    const mine = entry ? entry.players[0][0] + ' (You)' : me ? me + ' (You)' : 'You';
 
-    const total = (event.teams ? event.teams.reduce((sum, t) => sum + t.players.length, 0) : event.players.length) + (joined ? 1 : 0);
+    const total = (event.teams ? event.teams.reduce((sum, t) => sum + t.players.length, 0) : event.players.length) + (joined ? (entry ? entry.players.length : 1) : 0);
     text('joinedCount', total + ' / ' + event.slots);
     $('fill').style.width = Math.min(100, total / event.slots * 100) + '%';
     $('track').setAttribute('aria-valuemax', event.slots);
@@ -88,7 +90,10 @@
 
     if (event.teams) {
       const teams = event.teams.slice();
-      if (joined) teams.push({ name: 'Your team', players: [[mine, event.roles[0]]] });
+      if (joined) teams.push({
+        name: entry ? entry.team : 'Your team',
+        players: entry ? entry.players.map((p, i) => [i ? p[0] : mine, p[1]]) : [[mine, event.roles[0]]]
+      });
       text('count', teams.length + ' / ' + Math.floor(event.slots / event.roles.length) + ' teams joined');
       // A team stays if its name or any of its players matches; team numbers do not change
       fill(teams.map((team, i) => ({ team, i }))
@@ -145,19 +150,21 @@
     }
   });
 
-  // Registration is open only for upcoming tournaments. Demo: kept in this browser tab.
+  // Registration is open only for upcoming tournaments.
   const join = $('join');
   const key = 'joined-' + event.id;
   const lock = label => { join.disabled = true; join.textContent = label; };
   if (event.status === 'Ongoing') lock('Match is live');
   else if (event.status !== 'Upcoming') lock(event.status);
   else if (UI.store.get(key)) lock('Registered');
-  join.addEventListener('click', () => {
-    UI.load(join, () => {
-      UI.store.set(key, '1');
-      lock('Registered');
-      showPlayers();
-      UI.toast('Registration successful (demo)', 'success');
-    });
-  });
+  join.addEventListener('click', () => { location.href = 'register.html?id=' + event.id; });
+
+  // Message left by the registration page
+  const flash = UI.store.get('flash');
+  if (flash) {
+    UI.store.set('flash', '');
+    UI.toast(flash, 'success');
+  }
+  // A page restored with the back button must show the latest registration
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 })();
