@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#FFFFFF">
   <title>Tournament details</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=28">
-  <link rel="stylesheet" href="../assets/css/base.css?v=28">
-  <link rel="stylesheet" href="../assets/css/components.css?v=28">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=28">
-  <link rel="stylesheet" href="../assets/css/events.css?v=28">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=29">
+  <link rel="stylesheet" href="../assets/css/base.css?v=29">
+  <link rel="stylesheet" href="../assets/css/components.css?v=29">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=29">
+  <link rel="stylesheet" href="../assets/css/events.css?v=29">
 </head>
 <body>
   <div class="app">
@@ -41,7 +41,7 @@
           <span class="info-icon" role="img" aria-label="Map"><span class="icon icon-map" aria-hidden="true"></span></span>
           <div class="info-text"><p class="info-main" id="map"></p></div>
         </div>
-        <div class="info info-prize">
+        <div class="info">
           <span class="info-icon" role="img" aria-label="Prize pool"><span class="icon icon-trophy" aria-hidden="true"></span></span>
           <div class="info-text"><p class="info-main" id="pool"></p></div>
         </div>
@@ -75,8 +75,13 @@
       </section>
       <section class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden><ul class="highlights" id="rules"></ul></section>
       <section class="panel" id="panel-players" role="tabpanel" aria-labelledby="tab-players" hidden>
+        <label class="search">
+          <span class="icon icon-magnifying-glass" aria-hidden="true"></span>
+          <input id="playerSearch" type="search" placeholder="Search player or team" aria-label="Search player or team" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        </label>
         <p class="info-sub" id="count"></p>
         <div id="players"></div>
+        <p class="empty" id="noPlayers" hidden>No player or team found.</p>
       </section>
     </main>
 
@@ -85,8 +90,8 @@
     </footer>
   </div>
 
-  <script src="../assets/js/ui.js?v=28"></script>
-  <script src="../assets/js/events-data.js?v=28"></script>
-  <script src="../assets/js/event-detail.js?v=28"></script>
+  <script src="../assets/js/ui.js?v=29"></script>
+  <script src="../assets/js/events-data.js?v=29"></script>
+  <script src="../assets/js/event-detail.js?v=29"></script>
 </body>
 </html>

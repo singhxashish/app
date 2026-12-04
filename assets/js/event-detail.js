@@ -66,15 +66,22 @@
     return card;
   }
 
+  const search = $('playerSearch');
+  const matches = value => value.toLowerCase().includes(search.value.trim().toLowerCase());
+
+  // Puts the filtered rows on screen, or the "nothing found" message
+  function fill(nodes) {
+    $('players').replaceChildren(...nodes);
+    $('noPlayers').hidden = nodes.length > 0;
+  }
+
   function showPlayers() {
     const joined = Boolean(UI.store.get('joined-' + event.id));
     const me = UI.store.get('name');
     const mine = me ? me + ' (You)' : 'You';
 
     const total = (event.teams ? event.teams.reduce((sum, t) => sum + t.players.length, 0) : event.players.length) + (joined ? 1 : 0);
-    const strong = document.createElement('strong');
-    strong.textContent = total;
-    $('joinedCount').replaceChildren(strong, ' / ' + event.slots);
+    text('joinedCount', total + ' / ' + event.slots);
     $('fill').style.width = Math.min(100, total / event.slots * 100) + '%';
     $('track').setAttribute('aria-valuemax', event.slots);
     $('track').setAttribute('aria-valuenow', total);
@@ -83,7 +90,10 @@
       const teams = event.teams.slice();
       if (joined) teams.push({ name: 'Your team', players: [[mine, event.roles[0]]] });
       text('count', teams.length + ' / ' + Math.floor(event.slots / event.roles.length) + ' teams joined');
-      $('players').replaceChildren(...teams.map(teamCard));
+      // A team stays if its name or any of its players matches; team numbers do not change
+      fill(teams.map((team, i) => ({ team, i }))
+        .filter(({ team }) => matches(team.name) || team.players.some(p => matches(p[0])))
+        .map(({ team, i }) => teamCard(team, i)));
       return;
     }
 
@@ -91,10 +101,12 @@
     if (joined) players.push(mine);
     text('count', players.length + ' / ' + event.slots + ' players joined');
     const list = make('ul', 'players');
-    list.append(...players.map((name, i) => playerRow(name, make('span', 'info-sub', '#' + (i + 1)))));
-    $('players').replaceChildren(list);
+    const rows = players.map((name, i) => ({ name, i })).filter(p => matches(p.name));
+    list.append(...rows.map(p => playerRow(p.name, make('span', 'info-sub', '#' + (p.i + 1)))));
+    fill(rows.length ? [list] : []);
   }
   showPlayers();
+  search.addEventListener('input', showPlayers);
 
   // Underline tabs
   const tabs = [...document.querySelectorAll('[role="tab"]')];
