@@ -61,7 +61,7 @@
 
 /* Outlined fields: the label floats up and sits on the border line */
 .form { margin-top: var(--space-5); }
-.field { margin-bottom: var(--space-3); }
+.field { margin-bottom: var(--field-gap); }
 .control {
   position: relative;
   display: flex;
@@ -248,7 +248,9 @@
   .cover-logo { bottom: 24px; }
   :root { --field-height: 46px; }
   .form { margin-top: var(--space-4); }
-  .field { margin-bottom: 9px; }
+  :root { --field-gap: 14px; }
+  .divider { margin-top: var(--space-2); }
+  .divider + .btn { margin-top: var(--space-2); }
   .footer { padding-top: var(--space-2); }
 }
 /* Keyboard open: give the form the room */
@@ -265,3 +267,7 @@
   *, *::before, *::after { transition: none !important; }
   .sheet > * { animation: none; }
 }
+
+/* Breathing room around the terms row */
+#termsField { margin-bottom: var(--space-1); }
+.row-end { margin-top: calc(-1 * var(--space-1)); }

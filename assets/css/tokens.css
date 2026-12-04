@@ -33,5 +33,6 @@
   --radius-sheet: 12px;
   --control-height: 44px;
   --field-height: 48px;
+  --field-gap: 18px;
   --app-width: 390px;
 }
