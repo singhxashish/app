@@ -1,18 +1,19 @@
 /* Design tokens: colour, spacing, size. Change here, every page updates. */
 :root {
-  --color-primary: #0e7490;
-  --color-primary-pressed: #155e75;
-  --color-primary-soft: #ecfeff;
-  --color-bg: #ffffff;
-  --color-canvas: #e5e7eb;
-  --color-field: #f8fafc;
-  --color-border: #e2e8f0;
-  --color-text: #0f172a;
-  --color-muted: #64748b;
-  --color-placeholder: #94a3b8;
-  --color-danger: #dc2626;
-  --color-success: #15803d;
-  --color-on-primary: #ffffff;
+  --accent: #2563EB;
+  --accent-soft: #EFF6FF;
+
+  --success: #16A34A;
+  --success-soft: #DCFCE7;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+
+  --ink: #0B1220;
+  --body: #5B6472;
+  --muted: #8A93A3;
+  --line: #ECEFF4;
+  --soft: #F7F8FB;
+  --white: #FFFFFF;
 
   --font: "Inter", sans-serif;
   --text-xs: 12px;

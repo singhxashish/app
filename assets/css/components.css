@@ -9,7 +9,7 @@
   max-width: var(--app-width);
   height: 100%;
   margin: 0 auto;
-  background: var(--color-bg);
+  background: var(--white);
   overflow: hidden;
 }
 .app-bar {
@@ -33,28 +33,29 @@
 /* Header block */
 .logo { width: 44px; height: 44px; margin-bottom: var(--space-4); }
 .title { font-size: var(--text-xl); line-height: 1.25; font-weight: 600; }
-.subtitle { margin-top: var(--space-1); color: var(--color-muted); font-size: var(--text-sm); }
-.subtitle strong { color: var(--color-text); }
+.subtitle { margin-top: var(--space-1); color: var(--body); font-size: var(--text-sm); }
+.subtitle strong { color: var(--ink); }
 
 /* Form fields */
 .form { margin-top: var(--space-6); }
 .field { margin-bottom: var(--space-3); }
-.label { display: block; margin-bottom: var(--space-1); font-size: var(--text-sm); color: var(--color-muted); }
+.label { display: block; margin-bottom: var(--space-1); font-size: var(--text-sm); color: var(--body); }
 .control {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   height: var(--control-height);
   padding: 0 var(--space-4);
-  background: var(--color-field);
-  border: 1px solid var(--color-border);
+  background: var(--soft);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.control:focus-within { border-color: var(--color-primary); background: var(--color-bg); }
-.control > .icon { color: var(--color-muted); }
+.control:focus-within { border-color: var(--accent); background: var(--white); }
+.control > .icon { color: var(--body); }
 .control input { flex: 1; min-width: 0; height: 100%; }
-.error { display: none; margin-top: var(--space-1); color: var(--color-danger); font-size: var(--text-xs); }
-.invalid .control, .invalid .otp input, .invalid .box { border-color: var(--color-danger); }
+.error { display: none; margin-top: var(--space-1); color: var(--danger); font-size: var(--text-xs); }
+.invalid .control, .invalid .otp input, .invalid .box { border-color: var(--danger); }
+.invalid .control, .invalid .otp input { background: var(--danger-soft); }
 .invalid .error { display: block; }
 
 /* Buttons and links */
@@ -66,26 +67,26 @@
   height: var(--control-height);
   margin-top: var(--space-3);
   border-radius: var(--radius);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--accent);
+  color: var(--white);
   font-weight: 600;
 }
-.btn:active { background: var(--color-primary-pressed); }
+.btn:active { opacity: .85; }
 .btn:disabled { opacity: .5; }
 .icon-btn { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; }
-.icon-btn:active { background: var(--color-border); }
-.control .icon-btn { margin-right: -10px; color: var(--color-muted); }
-.link { color: var(--color-primary); font-weight: 600; font-size: var(--text-sm); }
+.icon-btn:active { background: var(--line); }
+.control .icon-btn { margin-right: -10px; color: var(--body); }
+.link { color: var(--accent); font-weight: 600; font-size: var(--text-sm); }
 .link:active { opacity: .6; }
-.link:disabled { color: var(--color-placeholder); }
+.link:disabled { color: var(--muted); }
 .row-end { display: flex; justify-content: flex-end; }
-.footer { margin-top: auto; padding-top: var(--space-3); text-align: center; color: var(--color-muted); font-size: var(--text-sm); }
+.footer { margin-top: auto; padding-top: var(--space-3); text-align: center; color: var(--body); font-size: var(--text-sm); }
 
 /* Checkbox */
-.check { display: flex; align-items: flex-start; gap: var(--space-3); width: 100%; text-align: left; font-size: var(--text-sm); color: var(--color-muted); }
-.box { display: flex; align-items: center; justify-content: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--color-border); border-radius: 6px; color: transparent; }
+.check { display: flex; align-items: flex-start; gap: var(--space-3); width: 100%; text-align: left; font-size: var(--text-sm); color: var(--body); }
+.box { display: flex; align-items: center; justify-content: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 6px; color: transparent; }
 .box .icon { width: 12px; height: 12px; }
-.check[aria-checked="true"] .box { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.check[aria-checked="true"] .box { background: var(--accent); border-color: var(--accent); color: var(--white); }
 
 /* OTP */
 .otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2); }
@@ -96,13 +97,13 @@
   text-align: center;
   font-size: 18px;
   font-weight: 600;
-  background: var(--color-field);
-  border: 1px solid var(--color-border);
+  background: var(--soft);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.otp input:focus { border-color: var(--color-primary); background: var(--color-bg); }
-.resend { margin-top: var(--space-5); text-align: center; color: var(--color-muted); font-size: var(--text-sm); }
-.note { text-align: center; color: var(--color-muted); font-size: var(--text-xs); }
+.otp input:focus { border-color: var(--accent); background: var(--white); }
+.resend { margin-top: var(--space-5); text-align: center; color: var(--body); font-size: var(--text-sm); }
+.note { text-align: center; color: var(--body); font-size: var(--text-xs); }
 
 /* Toast (snackbar) */
 .toast {
@@ -112,13 +113,13 @@
   bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius);
-  background: var(--color-text);
-  color: var(--color-on-primary);
+  background: var(--ink);
+  color: var(--white);
   font-size: var(--text-sm);
   text-align: center;
 }
-.toast.success { background: var(--color-success); }
-.otp input::selection { background: transparent; color: var(--color-text); }
+.toast.success { background: var(--success-soft); color: var(--success); font-weight: 600; }
+.otp input::selection { background: transparent; color: var(--ink); }
 .subtitle strong { white-space: nowrap; }
 .control > .icon, .control .icon-btn .icon { width: 18px; height: 18px; }
 .control .icon-btn { width: 36px; height: 36px; }
