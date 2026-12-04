@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2563EB">
+  <title>Leaderboard</title>
+  <link rel="icon" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=78">
+  <link rel="stylesheet" href="assets/css/base.css?v=78">
+  <link rel="stylesheet" href="assets/css/components.css?v=78">
+  <link rel="stylesheet" href="assets/css/icons.css?v=78">
+  <link rel="stylesheet" href="assets/css/leaderboard.css?v=78">
+</head>
+<body>
+  <div class="app">
+    <header class="cover">
+      <a class="cover-back" data-back href="index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
+      <img class="cover-logo" src="assets/images/logo-light.svg?v=78" alt="">
+    </header>
+
+    <main class="screen sheet board">
+      <h1 class="title">Leaderboard</h1>
+      <p class="subtitle">Top players ranked by points.</p>
+
+      <div class="board-tabs" role="tablist" aria-label="Period">
+        <button type="button" class="board-tab" role="tab" data-period="week" aria-selected="true">This Week</button>
+        <button type="button" class="board-tab" role="tab" data-period="season" aria-selected="false">This Season</button>
+      </div>
+
+      <ol class="podium" id="podium" aria-label="Top three"></ol>
+      <ol class="ranks" id="ranks" start="4"></ol>
+    </main>
+
+    <footer class="mine" id="mine" aria-label="Your rank"></footer>
+  </div>
+
+  <script src="assets/js/ui.js?v=78"></script>
+  <script src="assets/js/leaderboard.js?v=78"></script>
+</body>
+</html>
