@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Results</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=44">
+  <link rel="stylesheet" href="../assets/css/base.css?v=44">
+  <link rel="stylesheet" href="../assets/css/components.css?v=44">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=44">
+  <link rel="stylesheet" href="../assets/css/events.css?v=44">
+</head>
+<body>
+  <div class="app">
+    <header class="hero hero-small" id="cover">
+      <img id="art" alt="">
+      <a class="hero-btn hero-back" id="back" href="index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
+    </header>
+
+    <main class="screen sheet register result">
+      <div class="top-row"><span class="badge" id="status"></span></div>
+      <h1 class="title" id="title"></h1>
+      <div class="infos">
+        <div class="info">
+          <span class="info-icon" role="img" aria-label="Game"><span class="icon icon-puzzle-piece" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="game"></p></div>
+        </div>
+        <div class="info">
+          <span class="info-icon" role="img" aria-label="Mode"><span class="icon icon-beaker" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="mode"></p></div>
+        </div>
+        <div class="info">
+          <span class="info-icon" role="img" aria-label="Map"><span class="icon icon-map" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="map"></p></div>
+        </div>
+        <div class="info">
+          <span class="info-icon" role="img" aria-label="Prize pool"><span class="icon icon-trophy" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="pool"></p></div>
+        </div>
+        <div class="info">
+          <span class="info-icon" role="img" aria-label="Date"><span class="icon icon-calendar" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="date"></p></div>
+        </div>
+        <div class="info">
+          <span class="info-icon" role="img" aria-label="Time"><span class="icon icon-clock" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="time"></p></div>
+        </div>
+      </div>
+
+      <div class="winner">
+        <span class="icon icon-trophy" aria-hidden="true"></span>
+        <div class="player-info">
+          <p class="info-sub">Winner</p>
+          <p class="winner-name" id="winner"></p>
+        </div>
+        <p class="rank-prize" id="winnerPrize"></p>
+      </div>
+
+      <h2 class="section-title">Final standings</h2>
+      <ol class="prizes standings" id="standings"></ol>
+    </main>
+  </div>
+
+  <script src="../assets/js/ui.js?v=44"></script>
+  <script src="../assets/js/events-data.js?v=44"></script>
+  <script src="../assets/js/result.js?v=44"></script>
+</body>
+</html>

@@ -34,7 +34,7 @@
   $('back').href = detail;
   $('art').src = EventUI.art(event);
   // The whole cover art stays visible, so the space around it takes the art's own colour
-  $('cover').style.background = { target: '#2563EB', zone: '#0B1220', shield: '#1D4ED8', cup: '#0B1220' }[event.image];
+  $('cover').style.background = EventUI.artColor(event);
   const status = $('status');
   status.textContent = event.status;
   status.className = 'badge badge-' + event.status.toLowerCase();

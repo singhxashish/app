@@ -202,3 +202,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .room-locked { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); }
 .room-locked > .icon { flex: none; width: 22px; height: 22px; color: var(--muted); }
 .room-locked .player-name { white-space: normal; }
+
+/* Results */
+.register.result .infos { padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+.winner { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); padding: var(--space-3); border-radius: var(--radius-sheet); background: var(--accent-soft); }
+.winner > .icon { flex: none; width: 28px; height: 28px; color: var(--accent); }
+.winner-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-md); font-weight: 600; }
+.result .section-title { margin: var(--space-4) 0 var(--space-2); }

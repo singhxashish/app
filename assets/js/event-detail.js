@@ -151,13 +151,16 @@
     }
   });
 
-  // Registration is open only for upcoming tournaments.
+  // Registration is open only for upcoming tournaments; completed ones lead to the results.
   const join = $('join');
   const lock = label => { join.disabled = true; join.textContent = label; };
   if (event.status === 'Ongoing') lock('Match is live');
+  else if (event.results && event.status === 'Completed') join.textContent = 'View Results';
   else if (event.status !== 'Upcoming') lock(event.status);
   else if (UI.keep.get('joined-' + event.id)) join.textContent = event.teams ? 'View Team' : 'View Registration';
-  join.addEventListener('click', () => { location.href = 'register.html?id=' + event.id; });
+  join.addEventListener('click', () => {
+    location.href = (event.status === 'Completed' ? 'result.html?id=' : 'register.html?id=') + event.id;
+  });
 
   // A page restored with the back button must show the latest registration
   window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });

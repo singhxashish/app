@@ -34,7 +34,14 @@ const EVENTS = [
     id: 'TRN-1003',
     prizes: [15000, 7000, 3000], title: 'Tactical Night League', game: 'Valorant', mode: '5v5', map: 'Ascent', startTime: '2026-12-04T20:30:00+05:30', prizePool: 25000, status: 'Ongoing', image: 'shield' },
   { about: 'Solo players dropped into Miramar. Only the best survivor takes the series.',
-    slots: 100, players: ['LoneStar','DesertFox','Hawk'],
+    slots: 100, players: ['LoneStar','DesertFox','Hawk','Viper','Ranger','Ghost','Falcon','Storm'],
+    // Final standings, best first. Prizes go to the ranks in order
+    results: [
+      { name: 'DesertFox', kills: 12, points: 27 }, { name: 'LoneStar', kills: 9, points: 22 },
+      { name: 'Ghost', kills: 8, points: 18 }, { name: 'Hawk', kills: 6, points: 14 },
+      { name: 'Viper', kills: 5, points: 11 }, { name: 'Falcon', kills: 3, points: 8 },
+      { name: 'Storm', kills: 2, points: 5 }, { name: 'Ranger', kills: 1, points: 3 }
+    ],
     id: 'TRN-1004',
     prizes: [5000, 3000, 2000], title: 'Solo Survivor Series', game: 'BGMI', mode: 'Solo', map: 'Miramar', startTime: '2026-11-28T19:00:00+05:30', prizePool: 10000, status: 'Completed', image: 'cup' },
   { about: 'Weekend squad battles on Purgatory.',
@@ -62,6 +69,8 @@ const EventUI = {
   money: amount => amount.toLocaleString('en-IN'),
   prize(e) { return this.money(e.prizePool); },
   art: e => '../assets/images/events/' + e.image + '.svg',
+  // Background colour of each cover art, for headers that show the whole picture
+  artColor: e => ({ target: '#2563EB', zone: '#0B1220', shield: '#1D4ED8', cup: '#0B1220' })[e.image],
   badge: e => '<span class="badge badge-' + e.status.toLowerCase() + '">' + e.status + '</span>',
   // Always shown in India time
   date: e => new Date(e.startTime).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short' }),
