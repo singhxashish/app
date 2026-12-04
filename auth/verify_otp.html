@@ -53,7 +53,7 @@
     const count = document.getElementById('count');
 
     const mobile = UI.store.get('mobile');
-    if (mobile) document.getElementById('number').textContent = '+91 ' + mobile;
+    if (mobile) document.getElementById('number').textContent = mobile;
 
     const code = () => boxes.map(b => b.value).join('');
     const refresh = () => { verify.disabled = code().length !== 6; };

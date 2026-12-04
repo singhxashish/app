@@ -53,7 +53,6 @@
 .control:focus-within { border-color: var(--color-primary); background: var(--color-bg); }
 .control > .icon { color: var(--color-muted); }
 .control input { flex: 1; min-width: 0; height: 100%; }
-.prefix { padding-right: var(--space-3); border-right: 1.5px solid var(--color-border); font-weight: 600; }
 .error { display: none; margin-top: var(--space-1); color: var(--color-danger); font-size: var(--text-xs); }
 .invalid .control, .invalid .otp input, .invalid .box { border-color: var(--color-danger); }
 .invalid .error { display: block; }

@@ -1,7 +1,7 @@
 /* Shared form rules (replaces default browser validation popups). */
 const Validate = {
   name: v => v.trim().length >= 2 ? '' : 'Enter your full name',
-  mobile: v => /^[6-9]\d{9}$/.test(v) ? '' : 'Enter a valid 10-digit mobile number',
+  mobile: v => /^\d{10}$/.test(v) ? '' : 'Enter a 10-digit mobile number',
   email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter a valid email address',
   password: v => v.length >= 8 ? '' : 'Password must be at least 8 characters',
 
