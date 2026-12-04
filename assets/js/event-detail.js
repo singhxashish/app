@@ -19,6 +19,47 @@
   text('map', event.map);
   text('start', EventUI.startTime(event));
   text('prize', EventUI.prize(event));
+  text('about', event.about);
+
+  RULES.forEach(rule => {
+    const li = document.createElement('li');
+    li.innerHTML = EventUI.icon('check');
+    li.append(rule);
+    $('rules').append(li);
+  });
+
+  function showPlayers() {
+    const list = event.players.slice();
+    if (UI.store.get('joined-' + event.id)) {
+      const me = UI.store.get('name');
+      list.push(me ? me + ' (You)' : 'You');
+    }
+    text('count', list.length + ' / ' + event.slots + ' players joined');
+    $('players').replaceChildren(...list.map((player, i) => {
+      const li = document.createElement('li');
+      const avatar = document.createElement('span');
+      const name = document.createElement('span');
+      const number = document.createElement('span');
+      avatar.className = 'avatar';
+      avatar.textContent = player.charAt(0).toUpperCase();
+      name.className = 'player-name';
+      name.textContent = player;
+      number.className = 'info-sub';
+      number.textContent = '#' + (i + 1);
+      li.append(avatar, name, number);
+      return li;
+    }));
+  }
+  showPlayers();
+
+  // Underline tabs
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => {
+      t.setAttribute('aria-selected', t === tab);
+      $(t.getAttribute('aria-controls')).hidden = t !== tab;
+    });
+  }));
 
   $('copy').addEventListener('click', async () => {
     try {
@@ -58,6 +99,7 @@
     UI.load(join, () => {
       UI.store.set(key, '1');
       lock('Joined');
+      showPlayers();
       UI.toast('Tournament joined (demo)', 'success');
     });
   });

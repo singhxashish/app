@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#FFFFFF">
   <title>Tournament details</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=19">
-  <link rel="stylesheet" href="../assets/css/base.css?v=19">
-  <link rel="stylesheet" href="../assets/css/components.css?v=19">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=19">
-  <link rel="stylesheet" href="../assets/css/events.css?v=19">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=21">
+  <link rel="stylesheet" href="../assets/css/base.css?v=21">
+  <link rel="stylesheet" href="../assets/css/components.css?v=21">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=21">
+  <link rel="stylesheet" href="../assets/css/events.css?v=21">
 </head>
 <body>
   <div class="app">
@@ -26,35 +26,41 @@
     <main class="screen sheet detail">
       <span class="badge" id="status"></span>
       <h1 class="title" id="title"></h1>
-      <h2 class="section-title">Tournament info</h2>
-      <dl class="infos">
-        <div class="info">
-          <span class="info-icon"><span class="icon icon-hashtag" aria-hidden="true"></span></span>
-          <dt>ID</dt>
-          <dd id="tid"></dd>
-          <button type="button" class="copy" id="copy" aria-label="Copy tournament ID"><span class="icon icon-square-2-stack" aria-hidden="true"></span></button>
+      <div class="infos">
+        <div class="info wide">
+          <span class="info-icon"><span class="icon icon-calendar" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="start"></p><p class="info-sub">Start time</p></div>
         </div>
         <div class="info">
           <span class="info-icon"><span class="icon icon-puzzle-piece" aria-hidden="true"></span></span>
-          <dt>Game</dt>
-          <dd id="game"></dd>
+          <div class="info-text"><p class="info-main" id="game"></p><p class="info-sub">Game</p></div>
         </div>
         <div class="info">
           <span class="info-icon"><span class="icon icon-user-group" aria-hidden="true"></span></span>
-          <dt>Mode</dt>
-          <dd id="mode"></dd>
+          <div class="info-text"><p class="info-main" id="mode"></p><p class="info-sub">Mode</p></div>
         </div>
         <div class="info">
-          <span class="info-icon"><span class="icon icon-map" aria-hidden="true"></span></span>
-          <dt>Map</dt>
-          <dd id="map"></dd>
+          <span class="info-icon"><span class="icon icon-map-pin" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="map"></p><p class="info-sub">Map</p></div>
         </div>
         <div class="info">
-          <span class="info-icon"><span class="icon icon-clock" aria-hidden="true"></span></span>
-          <dt>Start time</dt>
-          <dd id="start"></dd>
+          <span class="info-icon"><span class="icon icon-hashtag" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="tid"></p><p class="info-sub">ID</p></div>
+          <button type="button" class="copy" id="copy" aria-label="Copy tournament ID"><span class="icon icon-square-2-stack" aria-hidden="true"></span></button>
         </div>
-      </dl>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true">About</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="false">Rules</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-players" aria-controls="panel-players" aria-selected="false">Players</button>
+      </div>
+      <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about"><p class="about" id="about"></p></section>
+      <section class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden><ul class="highlights" id="rules"></ul></section>
+      <section class="panel" id="panel-players" role="tabpanel" aria-labelledby="tab-players" hidden>
+        <p class="info-sub" id="count"></p>
+        <ul class="players" id="players"></ul>
+      </section>
     </main>
 
     <footer class="book-bar">
@@ -66,8 +72,8 @@
     </footer>
   </div>
 
-  <script src="../assets/js/ui.js?v=19"></script>
-  <script src="../assets/js/events-data.js?v=19"></script>
-  <script src="../assets/js/event-detail.js?v=19"></script>
+  <script src="../assets/js/ui.js?v=21"></script>
+  <script src="../assets/js/events-data.js?v=21"></script>
+  <script src="../assets/js/event-detail.js?v=21"></script>
 </body>
 </html>
