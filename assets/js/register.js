@@ -18,8 +18,15 @@
   const inviteTeam = (params.get('team') || '').trim().slice(0, 24);
   const inviter = (params.get('by') || '').trim().slice(0, 20);
   const invited = isTeam && Boolean(inviteTeam) && Number.isInteger(slot) && slot > 0 && slot < roles.length;
-  // An invite shows its form until that spot in that team is filled
-  const joining = invited && (!saved || (saved.team === inviteTeam && !saved.players[slot]));
+  const inviteId = item => item.team + '|' + item.slot;
+  const link = { team: inviteTeam, by: inviter, slot };
+  // An invite stays open until that spot in that team is filled
+  const open = invited && (!saved || (saved.team === inviteTeam && !saved.players[slot]));
+  // The join form comes only after "Accept"; the link alone shows the invitation
+  const acceptKey = 'accepted-' + event.id;
+  const joining = open && UI.store.get(acceptKey) === inviteId(link);
+  if (joining) UI.store.set(acceptKey, '');
+  let pending = open && !joining && event.status === 'Upcoming';
   if ((joining || !saved) && event.status !== 'Upcoming') { location.replace(detail); return; }
 
   const $ = x => document.getElementById(x);
@@ -66,16 +73,15 @@
   // Invitations: the demo ones of this tournament plus the invite links opened in this browser
   const readList = name => { try { return JSON.parse(UI.keep.get(name + '-' + event.id)) || []; } catch (error) { return []; } };
   const writeList = (name, list) => UI.keep.set(name + '-' + event.id, JSON.stringify(list));
-  const inviteId = item => item.team + '|' + item.slot;
-  if (joining && !saved) {
-    const link = { team: inviteTeam, by: inviter, slot };
+  if (open && !saved) {
     writeList('invites', readList('invites').filter(i => inviteId(i) !== inviteId(link)).concat(link));
     writeList('declined', readList('declined').filter(x => x !== inviteId(link)));
   }
   function openInvites() {
     const declined = readList('declined');
     const all = new Map((event.invites || []).concat(readList('invites')).map(i => [inviteId(i), i]));
-    return [...all.values()].filter(i => !declined.includes(inviteId(i)) && i.slot > 0 && i.slot < roles.length);
+    return [...all.values()].filter(i => !declined.includes(inviteId(i)) && i.slot > 0 && i.slot < roles.length)
+      .sort((a, b) => (pending && inviteId(b) === inviteId(link)) - (pending && inviteId(a) === inviteId(link)));
   }
 
   function inviteCard(item) {
@@ -89,11 +95,13 @@
     decline.type = accept.type = 'button';
     decline.addEventListener('click', () => {
       writeList('declined', readList('declined').concat(inviteId(item)));
+      if (inviteId(item) === inviteId(link)) pending = false;
       showInvites();
       UI.toast('Invitation declined');
     });
     // Accepting opens the join form, the same one an invite link opens
     accept.addEventListener('click', () => {
+      UI.store.set(acceptKey, inviteId(item));
       location.href = 'register.html?' + new URLSearchParams({ id: event.id, team: item.team, slot: item.slot, by: item.by });
     });
     actions.append(decline, accept);
@@ -103,7 +111,8 @@
   }
 
   function showInvites() {
-    const items = saved || event.status !== 'Upcoming' ? [] : openInvites();
+    // With a team already here (IGL testing the link in the same browser) only that link is listed
+    const items = event.status !== 'Upcoming' ? [] : !saved ? openInvites() : pending ? [link] : [];
     const message = saved ? 'You are already in a team for this tournament.' : 'No invitations yet.';
     $('invitations').replaceChildren(...(items.length ? items.map(inviteCard) : [make('p', 'empty', message)]));
     $('inviteCount').textContent = items.length;
@@ -195,6 +204,7 @@
   if (saved && !joining) {
     showTeam(saved, saved.mine || 0);
     if (invited && saved.team !== inviteTeam) UI.toast('You are already registered for this tournament');
+    if (pending) openTab(tabs[1]);
     return;
   }
   if (!saved && !joining && UI.keep.get('joined-' + event.id)) { location.replace(detail); return; }
@@ -261,7 +271,7 @@
     if (!saved) $('back').href = 'register.html?id=' + event.id + '&tab=invites';
   } else {
     showTabs('Create Team');
-    if (isTeam && params.get('tab') === 'invites') openTab(tabs[1]);
+    if (isTeam && (pending || params.get('tab') === 'invites')) openTab(tabs[1]);
   }
 
   form.addEventListener('submit', e => {
