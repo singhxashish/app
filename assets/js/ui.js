@@ -56,7 +56,7 @@ const UI = (() => {
       const input = btn.closest('.control').querySelector('input');
       const show = input.type === 'password';
       input.type = show ? 'text' : 'password';
-      btn.querySelector('.icon').className = 'icon ' + (show ? 'icon-eye' : 'icon-eye-slash');
+      btn.setAttribute('aria-pressed', String(show));
       btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
     });
   });

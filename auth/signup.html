@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#ffffff">
   <title>Sign up</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/icons.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=6">
+  <link rel="stylesheet" href="../assets/css/base.css?v=6">
+  <link rel="stylesheet" href="../assets/css/components.css?v=6">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=6">
 </head>
 <body>
   <div class="app">
@@ -51,7 +51,7 @@
           <div class="control">
             <span class="icon icon-lock-closed" aria-hidden="true"></span>
             <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" data-rule="password">
-            <button type="button" class="icon-btn" data-toggle-password aria-label="Show password"><span class="icon icon-eye-slash" aria-hidden="true"></span></button>
+            <button type="button" class="icon-btn" data-toggle-password aria-label="Show password" aria-pressed="false"><span class="icon icon-eye-slash" aria-hidden="true"></span><span class="icon icon-eye" aria-hidden="true"></span></button>
           </div>
           <p class="error" role="alert"></p>
         </div>
@@ -71,8 +71,8 @@
     </main>
   </div>
 
-  <script src="../assets/js/ui.js"></script>
-  <script src="../assets/js/validate.js"></script>
+  <script src="../assets/js/ui.js?v=6"></script>
+  <script src="../assets/js/validate.js?v=6"></script>
   <script>
     const form = document.getElementById('signupForm');
     const terms = document.getElementById('terms');

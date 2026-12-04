@@ -124,3 +124,20 @@
 .control > .icon, .control .icon-btn .icon { width: 18px; height: 18px; }
 .control .icon-btn { width: 36px; height: 36px; }
 .btn { font-size: var(--text-md); }
+
+/* Compact sizes, close to a native Flutter / Figma mobile screen */
+.app-bar { height: 44px; padding: 0 var(--space-2); }
+.icon-btn { width: 32px; height: 32px; }
+.logo { width: 36px; height: 36px; margin-bottom: var(--space-3); }
+.icon, .control > .icon, .control .icon-btn .icon { width: 16px; height: 16px; }
+.app-bar .icon { width: 18px; height: 18px; }
+.control { gap: var(--space-2); padding: 0 var(--space-3); }
+.control .icon-btn { width: 32px; height: 32px; margin-right: -6px; }
+.otp input { font-size: 16px; }
+.box { width: 16px; height: 16px; border-radius: 4px; }
+.check { gap: var(--space-2); }
+.box .icon { width: 11px; height: 11px; }
+
+/* Password toggle: eye-slash while hidden, eye while visible */
+[data-toggle-password][aria-pressed="false"] .icon-eye { display: none; }
+[data-toggle-password][aria-pressed="true"] .icon-eye-slash { display: none; }
