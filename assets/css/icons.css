@@ -35,3 +35,10 @@
 .icon-calendar { --icon: url("../icons/calendar.svg"); }
 .icon-x-mark { --icon: url("../icons/x-mark.svg"); }
 .icon-identification { --icon: url("../icons/identification.svg"); }
+.icon-home { --icon: url("../icons/home.svg"); }
+.icon-user-solid { --icon: url("../icons/user-solid.svg"); }
+.icon-pencil-square { --icon: url("../icons/pencil-square.svg"); }
+.icon-question-mark-circle { --icon: url("../icons/question-mark-circle.svg"); }
+.icon-shield-check { --icon: url("../icons/shield-check.svg"); }
+.icon-arrow-right-on-rectangle { --icon: url("../icons/arrow-right-on-rectangle.svg"); }
+.icon-chevron-right { --icon: url("../icons/chevron-right.svg"); }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2563EB">
+  <title>Profile</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=47">
+  <link rel="stylesheet" href="../assets/css/base.css?v=47">
+  <link rel="stylesheet" href="../assets/css/components.css?v=47">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=47">
+  <link rel="stylesheet" href="../assets/css/events.css?v=47">
+  <link rel="stylesheet" href="../assets/css/profile.css?v=47">
+</head>
+<body>
+  <div class="app">
+    <header class="cover">
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=47" alt="">
+    </header>
+
+    <main class="screen sheet profile">
+      <div class="who">
+        <span class="who-avatar" id="avatar"></span>
+        <div class="who-text">
+          <h1 class="who-name" id="name"></h1>
+          <p class="who-email" id="email"></p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><p class="stat-value" id="total">0</p><p class="info-sub">Registered</p></div>
+        <div class="stat"><p class="stat-value" id="upcoming">0</p><p class="info-sub">Upcoming</p></div>
+        <div class="stat"><p class="stat-value" id="live">0</p><p class="info-sub">Live</p></div>
+      </div>
+
+      <h2 class="section-title">My tournaments</h2>
+      <div id="mine"></div>
+      <p class="empty" id="none" hidden>You have not registered for a tournament yet.</p>
+
+      <h2 class="section-title">Account</h2>
+      <ul class="menu">
+        <li><button type="button" class="menu-row" data-soon="Edit profile"><span class="info-icon"><span class="icon icon-pencil-square" aria-hidden="true"></span></span><span class="menu-label">Edit profile</span><span class="icon icon-chevron-right" aria-hidden="true"></span></button></li>
+        <li><button type="button" class="menu-row" data-soon="Notifications"><span class="info-icon"><span class="icon icon-bell" aria-hidden="true"></span></span><span class="menu-label">Notifications</span><span class="icon icon-chevron-right" aria-hidden="true"></span></button></li>
+        <li><button type="button" class="menu-row" data-soon="Help and support"><span class="info-icon"><span class="icon icon-question-mark-circle" aria-hidden="true"></span></span><span class="menu-label">Help and support</span><span class="icon icon-chevron-right" aria-hidden="true"></span></button></li>
+        <li><button type="button" class="menu-row" data-soon="Terms and Privacy"><span class="info-icon"><span class="icon icon-shield-check" aria-hidden="true"></span></span><span class="menu-label">Terms and Privacy</span><span class="icon icon-chevron-right" aria-hidden="true"></span></button></li>
+        <li><button type="button" class="menu-row danger" id="logout"><span class="info-icon"><span class="icon icon-arrow-right-on-rectangle" aria-hidden="true"></span></span><span class="menu-label">Log out</span></button></li>
+      </ul>
+    </main>
+
+    <nav class="tabbar">
+      <a class="tab" href="../events/index.html"><span class="icon icon-home" aria-hidden="true"></span>Home</a>
+      <button type="button" class="tab" data-soon="Explore"><span class="icon icon-magnifying-glass" aria-hidden="true"></span>Explore</button>
+      <button type="button" class="tab" data-soon="My matches"><span class="icon icon-trophy" aria-hidden="true"></span>Matches</button>
+      <a class="tab" href="index.html" aria-current="page"><span class="icon icon-user-solid" aria-hidden="true"></span>Profile</a>
+    </nav>
+  </div>
+
+  <script src="../assets/js/ui.js?v=47"></script>
+  <script src="../assets/js/events-data.js?v=47"></script>
+  <script src="../assets/js/profile.js?v=47"></script>
+</body>
+</html>

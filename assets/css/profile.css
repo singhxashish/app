@@ -1,0 +1,21 @@
+/* Profile page. Uses the same tokens, cover and cards as the other pages. */
+.screen.profile { display: block; }
+.who { display: flex; align-items: center; gap: var(--space-3); }
+.who-avatar { display: flex; align-items: center; justify-content: center; flex: none; width: 56px; height: 56px; border-radius: var(--radius-sheet); background: var(--accent); color: var(--white); font-size: var(--text-title); font-weight: 600; }
+.who-text { min-width: 0; }
+.who-name, .who-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who-name { font-size: 18px; font-weight: 600; line-height: 1.3; }
+.who-email { color: var(--body); font-size: var(--text-sm); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-sheet); }
+.stat { padding: var(--space-2); text-align: center; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat-value { color: var(--accent); font-size: 18px; font-weight: 600; }
+a.card { display: flex; color: inherit; text-decoration: none; }
+.menu { list-style: none; border: 1px solid var(--line); border-radius: var(--radius-sheet); }
+.menu li + li { border-top: 1px solid var(--line); }
+.menu-row { display: flex; align-items: center; gap: var(--space-3); width: 100%; padding: var(--space-2) var(--space-3); background: transparent; text-align: left; }
+.menu-row .info-icon { width: 32px; height: 32px; }
+.menu-label { flex: 1; font-size: var(--text-sm); font-weight: 600; }
+.menu-row > .icon { width: 16px; height: 16px; color: var(--muted); }
+.menu-row.danger .info-icon { background: var(--danger-soft); color: var(--danger); }
+.menu-row.danger .menu-label { color: var(--danger); }

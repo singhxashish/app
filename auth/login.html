@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#2563EB">
   <title>Log in</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=46">
-  <link rel="stylesheet" href="../assets/css/base.css?v=46">
-  <link rel="stylesheet" href="../assets/css/components.css?v=46">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=46">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=47">
+  <link rel="stylesheet" href="../assets/css/base.css?v=47">
+  <link rel="stylesheet" href="../assets/css/components.css?v=47">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=47">
 </head>
 <body>
   <div class="app">
     <header class="cover">
-      <img class="cover-logo" src="../assets/images/logo-light.svg?v=46" alt="">
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=47" alt="">
     </header>
 
     <main class="screen sheet">
@@ -50,8 +50,8 @@
     </main>
   </div>
 
-  <script src="../assets/js/ui.js?v=46"></script>
-  <script src="../assets/js/validate.js?v=46"></script>
+  <script src="../assets/js/ui.js?v=47"></script>
+  <script src="../assets/js/validate.js?v=47"></script>
   <script>
     const form = document.getElementById('loginForm');
     const saved = UI.store.get('email');
@@ -64,6 +64,7 @@
       if (!Validate.form(form)) return;
       document.activeElement.blur();
       UI.load(form.querySelector('[type=submit]'), () => {
+        UI.store.set('email', form.email.value.trim());
         UI.toast('Login successful (demo)', 'success');
         setTimeout(() => { location.href = '../events/index.html'; }, 900);
       });
