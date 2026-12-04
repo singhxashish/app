@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Event details</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=18">
+  <link rel="stylesheet" href="../assets/css/base.css?v=18">
+  <link rel="stylesheet" href="../assets/css/components.css?v=18">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=18">
+  <link rel="stylesheet" href="../assets/css/events.css?v=18">
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <img id="art" alt="">
+      <a class="hero-btn hero-back" href="index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
+      <div class="hero-actions">
+        <button type="button" class="hero-btn" id="share" aria-label="Share event"><span class="icon icon-share" aria-hidden="true"></span></button>
+        <button type="button" class="hero-btn" id="save" aria-label="Save event" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+      </div>
+    </header>
+
+    <main class="screen sheet detail">
+      <span class="badge" id="category"></span>
+      <h1 class="title" id="title"></h1>
+      <div class="infos">
+        <div class="info">
+          <span class="info-icon"><span class="icon icon-calendar" aria-hidden="true"></span></span>
+          <div><p class="info-main" id="date"></p><p class="info-sub" id="time"></p></div>
+        </div>
+        <div class="info">
+          <span class="info-icon"><span class="icon icon-map-pin" aria-hidden="true"></span></span>
+          <div><p class="info-main" id="place"></p><p class="info-sub" id="placeNote"></p></div>
+        </div>
+        <div class="info">
+          <span class="info-icon"><span class="icon icon-users" aria-hidden="true"></span></span>
+          <div><p class="info-main" id="organizer"></p><p class="info-sub" id="going"></p></div>
+        </div>
+      </div>
+      <h2 class="section-title">About</h2>
+      <p class="about" id="about"></p>
+      <h2 class="section-title">Highlights</h2>
+      <ul class="highlights" id="highlights"></ul>
+    </main>
+
+    <footer class="book-bar">
+      <div>
+        <p class="info-sub">Price per ticket</p>
+        <p class="book-price" id="price"></p>
+      </div>
+      <button type="button" class="btn" id="book">Book ticket</button>
+    </footer>
+  </div>
+
+  <script src="../assets/js/ui.js?v=18"></script>
+  <script src="../assets/js/events-data.js?v=18"></script>
+  <script src="../assets/js/event-detail.js?v=18"></script>
+</body>
+</html>

@@ -28,3 +28,5 @@
 .icon-calendar { --icon: url("../icons/calendar.svg"); }
 .icon-heart { --icon: url("../icons/heart.svg"); }
 .icon-heart-solid { --icon: url("../icons/heart-solid.svg"); }
+.icon-share { --icon: url("../icons/share.svg"); }
+.icon-users { --icon: url("../icons/users.svg"); }
