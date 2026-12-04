@@ -54,11 +54,13 @@ const RULES = [
 /* Helpers shared by the tournament pages */
 const EventUI = {
   icon: name => '<span class="icon icon-' + name + '" aria-hidden="true"></span>',
-  money: amount => '\u20B9' + amount.toLocaleString('en-IN'),
+  money: amount => amount.toLocaleString('en-IN'),
   prize(e) { return this.money(e.prizePool); },
   art: e => '../assets/images/events/' + e.image + '.svg',
   badge: e => '<span class="badge badge-' + e.status.toLowerCase() + '">' + e.status + '</span>',
   // Always shown in India time
+  date: e => new Date(e.startTime).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short' }),
+  time: e => new Date(e.startTime).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase(),
   startTime: e => new Date(e.startTime).toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true
   })

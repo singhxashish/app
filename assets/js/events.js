@@ -18,7 +18,7 @@
       <div class="card-body">
         <h3 class="card-title">${e.title}</h3>
         <p class="meta">${icon('clock')}${startTime(e)}</p>
-        <div class="card-foot"><p class="meta">${icon('map')}${e.map} \u00B7 ${e.mode}</p><span class="price">${prize(e)}</span></div>
+        <div class="card-foot"><p class="meta">${icon('map')}${e.map} \u00B7 ${e.mode}</p><span class="price">${icon('trophy')}${prize(e)}</span></div>
       </div>
     </article>`;
 
@@ -29,7 +29,7 @@
         <h3 class="card-title">${e.title}</h3>
         <p class="meta">${icon('clock')}${startTime(e)}</p>
         <p class="meta">${icon('map')}${e.game} \u00B7 ${e.map}</p>
-        <div class="card-foot"><span class="price">${prize(e)}</span>${status(e)}</div>
+        <div class="card-foot"><span class="price">${icon('trophy')}${prize(e)}</span>${status(e)}</div>
       </div>
     </article>`;
 

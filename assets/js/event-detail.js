@@ -17,7 +17,8 @@
   text('game', event.game);
   text('mode', event.mode);
   text('map', event.map);
-  text('start', EventUI.startTime(event));
+  text('date', EventUI.date(event));
+  text('time', EventUI.time(event));
   text('pool', EventUI.prize(event));
   text('about', event.about);
 
