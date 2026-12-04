@@ -6,18 +6,17 @@
   <meta name="theme-color" content="#FFFFFF">
   <title>Home</title>
   <link rel="icon" href="assets/images/logo.svg">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=72">
-  <link rel="stylesheet" href="assets/css/base.css?v=72">
-  <link rel="stylesheet" href="assets/css/components.css?v=72">
-  <link rel="stylesheet" href="assets/css/icons.css?v=72">
-  <link rel="stylesheet" href="assets/css/events.css?v=72">
-  <link rel="stylesheet" href="assets/css/announcements.css?v=72">
-  <link rel="stylesheet" href="assets/css/home.css?v=72">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=73">
+  <link rel="stylesheet" href="assets/css/base.css?v=73">
+  <link rel="stylesheet" href="assets/css/components.css?v=73">
+  <link rel="stylesheet" href="assets/css/icons.css?v=73">
+  <link rel="stylesheet" href="assets/css/events.css?v=73">
+  <link rel="stylesheet" href="assets/css/home.css?v=73">
 </head>
 <body>
   <div class="app">
     <header class="home-bar">
-      <img class="home-logo" src="assets/images/logo.svg?v=72" alt="">
+      <img class="home-logo" src="assets/images/logo.svg?v=73" alt="">
       <div class="home-hello">
         <p class="hello" id="hello">Welcome</p>
         <h1 class="home-title">What's new</h1>
@@ -26,7 +25,7 @@
     </header>
 
     <main class="screen home main-home">
-      <div class="banners" data-scroll-x>
+      <div class="banners" id="banners" data-scroll-x>
         <a class="banner" href="tournaments/index.html">
           <img class="banner-image" src="assets/images/banners/play.svg" alt="">
           <span class="banner-text"><span class="banner-title">Find your next match</span><span class="banner-body">Browse live and upcoming tournaments.</span></span>
@@ -41,39 +40,56 @@
         </a>
       </div>
 
+      <div class="dots" id="dots">
+        <button type="button" class="dot" aria-label="Banner 1" aria-current="true"></button>
+        <button type="button" class="dot" aria-label="Banner 2" aria-current="false"></button>
+        <button type="button" class="dot" aria-label="Banner 3" aria-current="false"></button>
+      </div>
+
+      <h2 class="news-title highlights-title">Highlights</h2>
+      <div class="highlight-list" data-scroll-x>
+        <button type="button" class="highlight" data-soon="Highlight video">
+          <span class="highlight-art"><img src="assets/images/events/cup.svg" alt=""><span class="play"><span class="icon icon-play-solid" aria-hidden="true"></span></span><span class="duration">0:48</span></span>
+          <span class="highlight-title">DesertFox wins the final circle</span>
+        </button>
+        <button type="button" class="highlight" data-soon="Highlight video">
+          <span class="highlight-art"><img src="assets/images/events/shield.svg" alt=""><span class="play"><span class="icon icon-play-solid" aria-hidden="true"></span></span><span class="duration">1:12</span></span>
+          <span class="highlight-title">Night Owls 1v3 clutch</span>
+        </button>
+        <button type="button" class="highlight" data-soon="Highlight video">
+          <span class="highlight-art"><img src="assets/images/events/zone.svg" alt=""><span class="play"><span class="icon icon-play-solid" aria-hidden="true"></span></span><span class="duration">0:36</span></span>
+          <span class="highlight-title">Best rush of the week</span>
+        </button>
+        <button type="button" class="highlight" data-soon="Highlight video">
+          <span class="highlight-art"><img src="assets/images/events/target.svg" alt=""><span class="play"><span class="icon icon-play-solid" aria-hidden="true"></span></span><span class="duration">1:05</span></span>
+          <span class="highlight-title">Top sniper shots</span>
+        </button>
+      </div>
+
       <div class="news-head">
         <h2 class="news-title">Latest news</h2>
         <a class="link" href="announcements.html">View all</a>
       </div>
-      <ul class="notices">
+      <ul class="news">
         <li>
-          <a class="notice" href="tournaments/detail.html?id=TRN-1003">
-            <img class="notice-image" src="assets/images/events/shield.svg" alt="">
-            <span class="notice-text">
-              <span class="notice-title">Tactical Night League is live</span>
-              <span class="notice-body">The 5v5 matches on Ascent are being played tonight.</span>
-              <span class="notice-time">4 Dec, 8:30 PM</span>
-            </span>
+          <a class="news-row" href="tournaments/detail.html?id=TRN-1003">
+            <img class="news-thumb" src="assets/images/events/shield.svg" alt="">
+            <span class="news-text"><span class="news-name">Tactical Night League is live</span><span class="news-time">4 Dec, 8:30 PM</span></span>
+            <span class="icon icon-chevron-right" aria-hidden="true"></span>
           </a>
         </li>
         <li>
-          <a class="notice" href="tournaments/detail.html?id=TRN-1001">
-            <img class="notice-image" src="assets/images/events/target.svg" alt="">
-            <span class="notice-text">
-              <span class="notice-title">Winter Squad Showdown registration is open</span>
-              <span class="notice-body">Create your squad and invite your players before match day.</span>
-              <span class="notice-time">3 Dec, 11:00 AM</span>
-            </span>
+          <a class="news-row" href="tournaments/detail.html?id=TRN-1001">
+            <img class="news-thumb" src="assets/images/events/target.svg" alt="">
+            <span class="news-text"><span class="news-name">Winter Squad Showdown registration is open</span><span class="news-time">3 Dec, 11:00 AM</span></span>
+            <span class="icon icon-chevron-right" aria-hidden="true"></span>
           </a>
         </li>
         <li>
-          <a class="notice" href="tournaments/detail.html?id=TRN-1005">
-            <img class="notice-image" src="assets/images/events/zone.svg" alt="">
-            <span class="notice-text">
-              <span class="notice-title">Weekend Clash is cancelled</span>
-              <span class="notice-body">This Free Fire squad tournament will not be played.</span>
-              <span class="notice-time">2 Dec, 6:15 PM</span>
-            </span>
+          <a class="news-row" href="tournaments/detail.html?id=TRN-1005">
+            <img class="news-thumb" src="assets/images/events/zone.svg" alt="">
+            <span class="news-text"><span class="news-name">Weekend Clash is cancelled</span><span class="news-time">2 Dec, 6:15 PM</span></span>
+            <span class="icon icon-chevron-right" aria-hidden="true"></span>
           </a>
         </li>
       </ul>
@@ -87,7 +103,7 @@
     </nav>
   </div>
 
-  <script src="assets/js/ui.js?v=72"></script>
-  <script src="assets/js/home.js?v=72"></script>
+  <script src="assets/js/ui.js?v=73"></script>
+  <script src="assets/js/home.js?v=73"></script>
 </body>
 </html>
