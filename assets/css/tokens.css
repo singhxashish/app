@@ -14,20 +14,20 @@
   --color-success: #15803d;
   --color-on-primary: #ffffff;
 
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font: "Inter", sans-serif;
   --text-xs: 12px;
-  --text-sm: 14px;
-  --text-md: 16px;
-  --text-xl: 26px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-xl: 20px;
 
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
+  --space-5: 20px;
+  --space-6: 20px;
 
-  --radius: 12px;
-  --control-height: 52px;
+  --radius: 10px;
+  --control-height: 44px;
   --app-width: 430px;
 }

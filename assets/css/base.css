@@ -1,3 +1,7 @@
+/* The only font in the app: Inter (assets/fonts). */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("../fonts/inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("../fonts/inter-SemiBold.woff") format("woff"); }
+
 /* Reset: removes default browser behaviour so pages feel like a native app. */
 *, *::before, *::after {
   box-sizing: border-box;
