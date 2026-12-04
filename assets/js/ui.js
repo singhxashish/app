@@ -45,6 +45,8 @@ const UI = (() => {
 
   // Show / hide password
   document.querySelectorAll('[data-toggle-password]').forEach(btn => {
+    btn.addEventListener('pointerdown', e => e.preventDefault());
+    btn.addEventListener('mousedown', e => e.preventDefault());
     btn.addEventListener('click', () => {
       const input = btn.closest('.control').querySelector('input');
       const show = input.type === 'password';

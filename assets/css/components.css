@@ -184,3 +184,53 @@
   .cover { height: 52px; }
   .cover-logo { display: none; }
 }
+
+/* Slightly larger, easier to read */
+.title { font-size: 22px; }
+.icon, .control > .icon, .control .icon-btn .icon { width: 18px; height: 18px; }
+.box .icon { width: 12px; height: 12px; }
+.box { width: 18px; height: 18px; }
+.btn { height: var(--control-height); }
+
+/* Link sits right under the buttons, not at the bottom of the screen */
+.footer { margin-top: 0; padding-top: var(--space-4); }
+
+/* Google sign-in */
+.divider { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); color: var(--muted); font-size: var(--text-xs); }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.btn-outline { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
+.btn-outline:active { background: var(--soft); opacity: 1; }
+.divider + .btn { margin-top: var(--space-3); }
+
+/* Field states: border, icons and label follow focus and error */
+.field:focus-within .label { color: var(--accent); }
+.control:focus-within .icon { color: var(--accent); }
+.invalid .label, .invalid:focus-within .label { color: var(--danger); }
+.invalid .control, .invalid .control:focus-within { border-color: var(--danger); }
+.invalid .control .icon, .invalid .control:focus-within .icon,
+.invalid .control .icon-btn { color: var(--danger); }
+.invalid .error { display: flex; align-items: center; gap: var(--space-1); }
+.error::before { content: ""; flex: none; width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: url("../icons/exclamation-circle.svg") center / contain no-repeat;
+  mask: url("../icons/exclamation-circle.svg") center / contain no-repeat; }
+
+/* Password eye: no circle or highlight left behind after a tap */
+.control .icon-btn, .control .icon-btn:active, .control .icon-btn:focus { background: transparent; }
+
+@media (max-height: 700px) {
+  .cover { height: 88px; }
+  .cover-logo { left: auto; right: var(--space-5); bottom: 30px; width: 32px; height: 32px; }
+  .sheet { padding-top: var(--space-4); }
+  .footer { padding-top: var(--space-3); }
+}
+@media (max-height: 480px) {
+  .cover { height: 52px; }
+  .cover-logo { display: none; }
+}
+@media (min-height: 481px) and (max-height: 660px) {
+  .cover { height: 68px; }
+  .cover-back { top: calc(var(--space-2) + env(safe-area-inset-top)); }
+  .cover-logo { bottom: 28px; }
+  .field { margin-bottom: var(--space-1); }
+  .footer { padding-top: var(--space-2); }
+}

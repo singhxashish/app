@@ -14,6 +14,7 @@
 .icon-user { --icon: url("../icons/user.svg"); }
 .icon-envelope { --icon: url("../icons/envelope.svg"); }
 .icon-lock-closed { --icon: url("../icons/lock-closed.svg"); }
+.icon-exclamation-circle { --icon: url("../icons/exclamation-circle.svg"); }
 .icon-eye { --icon: url("../icons/eye.svg"); }
 .icon-eye-slash { --icon: url("../icons/eye-slash.svg"); }
 .icon-check { --icon: url("../icons/check.svg"); }
