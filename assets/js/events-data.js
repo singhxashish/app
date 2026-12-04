@@ -11,6 +11,7 @@ const EVENTS = [
     ],
     id: 'TRN-1001',
     prizes: [25000, 15000, 7000, 3000], title: 'Winter Squad Showdown', game: 'BGMI', mode: 'Squad', map: 'Erangel', startTime: '2026-12-19T18:00:00+05:30', prizePool: 50000, status: 'Upcoming', image: 'target', featured: true,
+    room: { id: '51930274', key: 'WSS719' },
     invites: [{ team: 'Iron Hawks', by: 'Dev', slot: 2 }, { team: 'Zone Breakers', by: 'Meera', slot: 1 }] },
   { about: 'A fast duo cup on Bermuda. Grab your partner and play for the top spot.',
     slots: 48, roles: ['IGL', 'Rusher'],
@@ -21,6 +22,8 @@ const EVENTS = [
     ],
     id: 'TRN-1002',
     prizes: [8000, 5000, 2000], title: 'Duo Rush Cup', game: 'Free Fire', mode: 'Duo', map: 'Bermuda', startTime: '2026-12-13T20:00:00+05:30', prizePool: 15000, status: 'Upcoming', image: 'zone',
+    // Demo values. roomOpen shows the room right away, so it can be tested before match day
+    room: { id: '74821936', key: 'RUSH42' }, roomOpen: true,
     invites: [{ team: 'Rush Mates', by: 'Sahil', slot: 1 }] },
   { about: 'Five-versus-five tactical matches on Ascent, played live tonight.',
     slots: 40, roles: ['IGL', 'Duelist', 'Controller', 'Sentinel', 'Initiator'],

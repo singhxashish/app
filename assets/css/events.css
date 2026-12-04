@@ -193,3 +193,12 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .invite-body { padding: var(--space-3); }
 .invite-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-top: var(--space-3); }
 .invite-actions .btn { height: 38px; margin: 0; font-size: var(--text-sm); }
+
+/* Room details */
+.room-value { font-size: var(--text-md); font-weight: 600; letter-spacing: .04em; -webkit-user-select: text; user-select: text; }
+.copy-btn { display: flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border: 1px solid var(--outline); border-radius: var(--radius); background: var(--white); color: var(--ink); }
+.copy-btn .icon { width: 17px; height: 17px; }
+.copy-btn.copied { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+.room-locked { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); }
+.room-locked > .icon { flex: none; width: 22px; height: 22px; color: var(--muted); }
+.room-locked .player-name { white-space: normal; }

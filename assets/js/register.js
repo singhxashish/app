@@ -140,6 +140,61 @@
     showInvites();
   }
 
+  // Room details: only for a confirmed registration, from 15 minutes before the start
+  const unlockAt = new Date(event.startTime).getTime() - 15 * 60 * 1000;
+  const roomUnlocked = () => Boolean(event.roomOpen) || event.status === 'Ongoing' || Date.now() >= unlockAt;
+
+  function roomRow(label, value) {
+    const row = make('li', '');
+    const text = make('div', 'player-info');
+    text.append(make('p', 'info-sub', label), make('p', 'room-value', value));
+    const copy = make('button', 'copy-btn');
+    copy.type = 'button';
+    copy.setAttribute('aria-label', 'Copy ' + label);
+    copy.innerHTML = EventUI.icon('square-2-stack');
+    let timer;
+    const state = done => {
+      copy.classList.toggle('copied', done);
+      copy.innerHTML = EventUI.icon(done ? 'clipboard-document-check' : 'square-2-stack');
+    };
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        state(true);
+        clearTimeout(timer);
+        timer = setTimeout(() => state(false), 2000);
+        UI.toast(label + ' copied', 'success');
+      } catch (error) {
+        UI.toast('Could not copy the ' + label, 'error');
+      }
+    });
+    row.append(text, copy);
+    return row;
+  }
+
+  function roomCard() {
+    const card = make('article', 'team room');
+    const head = make('header', 'team-head');
+    head.append(make('h3', 'team-name', 'Room Details'));
+    card.append(head);
+    if (roomUnlocked()) {
+      const list = make('ul', 'players');
+      list.append(roomRow('Room ID', event.room.id), roomRow('Room Key', event.room.key));
+      card.append(list);
+      return card;
+    }
+    const locked = make('div', 'room-locked');
+    locked.innerHTML = EventUI.icon('lock-closed');
+    const from = { startTime: new Date(unlockAt).toISOString() };
+    const text = make('div', 'player-info');
+    text.append(make('p', 'player-name', 'Unlocks 15 minutes before the match'),
+      make('p', 'info-sub', EventUI.date(from) + ', ' + EventUI.time(from)));
+    locked.append(text);
+    card.append(locked);
+    return card;
+  }
+  let unlockTimer;
+
   // Replaces the form with the registration state and the team.
   // The badge at the top keeps showing the tournament's own status.
   let viewer = null;
@@ -188,7 +243,11 @@
     });
 
     card.append(head, list);
-    $('fields').replaceChildren(state, card);
+    const hasRoom = complete && event.room && (event.status === 'Upcoming' || event.status === 'Ongoing');
+    $('fields').replaceChildren(...(hasRoom ? [state, roomCard(), card] : [state, card]));
+    // A page left open unlocks the room by itself
+    clearInterval(unlockTimer);
+    if (hasRoom && !roomUnlocked()) unlockTimer = setInterval(() => { if (roomUnlocked()) showTeam(entry, me); }, 15000);
     // Nothing left to submit; the back button on the cover leads to the tournament
     form.querySelector('.book-bar')?.remove();
     $('back').href = detail;
