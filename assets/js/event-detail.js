@@ -70,6 +70,12 @@
     const me = UI.store.get('name');
     const mine = me ? me + ' (You)' : 'You';
 
+    const total = (event.teams ? event.teams.reduce((sum, t) => sum + t.players.length, 0) : event.players.length) + (joined ? 1 : 0);
+    text('joinedCount', total + ' / ' + event.slots);
+    $('fill').style.width = Math.min(100, total / event.slots * 100) + '%';
+    $('track').setAttribute('aria-valuemax', event.slots);
+    $('track').setAttribute('aria-valuenow', total);
+
     if (event.teams) {
       const teams = event.teams.slice();
       if (joined) teams.push({ name: 'Your team', players: [[mine, event.roles[0]]] });

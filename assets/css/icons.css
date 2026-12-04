@@ -29,5 +29,6 @@
 .icon-hashtag { --icon: url("../icons/hashtag.svg"); }
 .icon-user-group { --icon: url("../icons/user-group.svg"); }
 .icon-square-2-stack { --icon: url("../icons/square-2-stack.svg"); }
-.icon-calendar { --icon: url("../icons/calendar.svg"); }
-.icon-map-pin { --icon: url("../icons/map-pin.svg"); }
+.icon-map { --icon: url("../icons/map.svg"); }
+.icon-clock { --icon: url("../icons/clock.svg"); }
+.icon-beaker { --icon: url("../icons/beaker.svg"); }
