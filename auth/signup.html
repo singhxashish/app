@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#2563EB">
   <title>Sign up</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=15">
-  <link rel="stylesheet" href="../assets/css/base.css?v=15">
-  <link rel="stylesheet" href="../assets/css/components.css?v=15">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=15">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=16">
+  <link rel="stylesheet" href="../assets/css/base.css?v=16">
+  <link rel="stylesheet" href="../assets/css/components.css?v=16">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=16">
 </head>
 <body>
   <div class="app">
     <header class="cover">
       <a class="cover-back" href="login.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
-      <img class="cover-logo" src="../assets/images/logo-light.svg?v=15" alt="">
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=16" alt="">
     </header>
 
     <main class="screen sheet">
@@ -75,8 +75,8 @@
     </main>
   </div>
 
-  <script src="../assets/js/ui.js?v=15"></script>
-  <script src="../assets/js/validate.js?v=15"></script>
+  <script src="../assets/js/ui.js?v=16"></script>
+  <script src="../assets/js/validate.js?v=16"></script>
   <script>
     const form = document.getElementById('signupForm');
     const terms = document.getElementById('terms');
@@ -85,6 +85,8 @@
       terms.setAttribute('aria-checked', terms.getAttribute('aria-checked') !== 'true');
       UI.setError(terms, '');
     });
+
+    Validate.watch(form, () => terms.getAttribute('aria-checked') === 'true');
 
     form.addEventListener('submit', e => {
       e.preventDefault();

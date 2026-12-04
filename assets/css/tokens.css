@@ -14,6 +14,7 @@
   --line: #ECEFF4;
   --soft: #F7F8FB;
   --white: #FFFFFF;
+  --focus: #7DA2F4; /* soft accent for the focused input border */
   --outline: #D5DAE3; /* input border: darker than --line so the label notch is visible */
 
   --font: "Chakra Petch", sans-serif;
