@@ -9,3 +9,9 @@
 .faq-q[aria-expanded="true"] { color: var(--accent); }
 .faq-q[aria-expanded="true"] .icon { color: var(--accent); transform: rotate(180deg); }
 .faq-a { padding: 0 var(--space-3) var(--space-3); color: var(--body); font-size: var(--text-sm); line-height: 1.6; }
+
+/* Call to action after the last question */
+.contact { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); text-align: center; }
+.contact-title { font-size: var(--text-md); font-weight: 600; }
+.contact-text { color: var(--body); font-size: var(--text-sm); }
+.contact .btn { display: flex; align-items: center; justify-content: center; margin-top: var(--space-3); }

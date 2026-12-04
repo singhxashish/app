@@ -1,0 +1,11 @@
+/* Help and Support page. Each way of reaching us is its own card. */
+.screen.help { display: block; }
+.supports { list-style: none; margin-top: var(--space-4); }
+.supports li + li { margin-top: var(--space-3); }
+.support { display: flex; align-items: center; gap: var(--space-3); width: 100%; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sheet); background: var(--white); text-align: left; }
+.support-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); }
+.support-text { display: block; flex: 1; min-width: 0; }
+.support-name, .support-info { display: block; }
+.support-name { font-size: var(--text-sm); font-weight: 600; }
+.support-info { color: var(--body); font-size: var(--text-xs); }
+.support > .icon { flex: none; width: 16px; height: 16px; color: var(--muted); }

@@ -43,3 +43,7 @@
 .icon-arrow-right-on-rectangle { --icon: url("../icons/arrow-right-on-rectangle.svg"); }
 .icon-chevron-right { --icon: url("../icons/chevron-right.svg"); }
 .icon-chevron-down { --icon: url("../icons/chevron-down.svg"); }
+.icon-chat-bubble-oval-left-ellipsis { --icon: url("../icons/chat-bubble-oval-left-ellipsis.svg"); }
+.icon-play-circle { --icon: url("../icons/play-circle.svg"); }
+.icon-camera { --icon: url("../icons/camera.svg"); }
+.icon-chat-bubble-left-right { --icon: url("../icons/chat-bubble-left-right.svg"); }
