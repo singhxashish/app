@@ -1,7 +1,8 @@
 /* FAQs page. Uses the same tokens and cover as the other pages. */
 .screen.faqs { display: block; }
-.faq-list { list-style: none; margin-top: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-sheet); }
-.faq + .faq { border-top: 1px solid var(--line); }
+.faq-list { list-style: none; margin-top: var(--space-4); }
+.faq { border: 1px solid var(--line); border-radius: var(--radius-sheet); }
+.faq + .faq { margin-top: var(--space-3); }
 .faq-q { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--field-height); padding: var(--space-3); background: transparent; text-align: left; font-size: var(--text-sm); font-weight: 600; line-height: 1.4; }
 .faq-q > span:first-child { flex: 1; }
 .faq-q .icon { flex: none; width: 16px; height: 16px; color: var(--muted); transition: transform .2s; }
