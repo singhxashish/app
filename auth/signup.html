@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Sign up</title>
   <link rel="icon" href="../assets/images/logo.svg">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/icons.css">
 </head>
 <body>
   <div class="app">
     <header class="app-bar">
-      <a class="icon-btn" href="login.html" aria-label="Back"><span data-icon="back"></span></a>
+      <a class="icon-btn" href="login.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
     </header>
 
     <main class="screen">
@@ -24,7 +25,7 @@
         <div class="field">
           <label class="label" for="name">Full name</label>
           <div class="control">
-            <span data-icon="user"></span>
+            <span class="icon icon-user" aria-hidden="true"></span>
             <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" data-rule="name">
           </div>
           <p class="error" role="alert"></p>
@@ -32,6 +33,7 @@
         <div class="field">
           <label class="label" for="mobile">Mobile number</label>
           <div class="control">
+            <span class="icon icon-device-phone-mobile" aria-hidden="true"></span>
             <span class="prefix">+91</span>
             <input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" data-digits data-rule="mobile">
           </div>
@@ -40,7 +42,7 @@
         <div class="field">
           <label class="label" for="email">Email</label>
           <div class="control">
-            <span data-icon="mail"></span>
+            <span class="icon icon-envelope" aria-hidden="true"></span>
             <input id="email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" data-rule="email">
           </div>
           <p class="error" role="alert"></p>
@@ -48,16 +50,16 @@
         <div class="field">
           <label class="label" for="password">Password</label>
           <div class="control">
-            <span data-icon="lock"></span>
+            <span class="icon icon-lock-closed" aria-hidden="true"></span>
             <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" data-rule="password">
-            <button type="button" class="icon-btn" data-toggle-password aria-label="Show password"><span data-icon="eye"></span></button>
+            <button type="button" class="icon-btn" data-toggle-password aria-label="Show password"><span class="icon icon-eye" aria-hidden="true"></span></button>
           </div>
           <p class="error" role="alert"></p>
         </div>
 
         <div class="field" id="termsField">
           <button type="button" class="check" id="terms" role="checkbox" aria-checked="false">
-            <span class="box"><span data-icon="check"></span></span>
+            <span class="box"><span class="icon icon-check" aria-hidden="true"></span></span>
             <span>I agree to the Terms of Service and Privacy Policy</span>
           </button>
           <p class="error" role="alert"></p>
@@ -70,7 +72,6 @@
     </main>
   </div>
 
-  <script src="../assets/js/icons.js"></script>
   <script src="../assets/js/ui.js"></script>
   <script src="../assets/js/validate.js"></script>
   <script>

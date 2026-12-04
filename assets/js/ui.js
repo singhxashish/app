@@ -5,6 +5,12 @@ const UI = (() => {
   document.addEventListener('dragstart', e => e.preventDefault());
   document.addEventListener('gesturestart', e => e.preventDefault());
 
+  // Stop the page from sliding: touch scroll works only when content is taller than the screen.
+  document.addEventListener('touchmove', e => {
+    const screen = e.target.closest('.screen');
+    if (!screen || screen.scrollHeight <= screen.clientHeight) e.preventDefault();
+  }, { passive: false });
+
   let timer;
   function toast(message, type) {
     let el = document.querySelector('.toast');
@@ -50,7 +56,7 @@ const UI = (() => {
       const input = btn.closest('.control').querySelector('input');
       const show = input.type === 'password';
       input.type = show ? 'text' : 'password';
-      btn.innerHTML = icon(show ? 'eyeOff' : 'eye');
+      btn.querySelector('.icon').className = 'icon ' + (show ? 'icon-eye-slash' : 'icon-eye');
       btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
     });
   });

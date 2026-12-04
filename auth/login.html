@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Log in</title>
   <link rel="icon" href="../assets/images/logo.svg">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/icons.css">
 </head>
 <body>
   <div class="app">
@@ -23,6 +24,7 @@
         <div class="field">
           <label class="label" for="mobile">Mobile number</label>
           <div class="control">
+            <span class="icon icon-device-phone-mobile" aria-hidden="true"></span>
             <span class="prefix">+91</span>
             <input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" data-digits data-rule="mobile">
           </div>
@@ -31,9 +33,9 @@
         <div class="field">
           <label class="label" for="password">Password</label>
           <div class="control">
-            <span data-icon="lock"></span>
+            <span class="icon icon-lock-closed" aria-hidden="true"></span>
             <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" data-rule="password">
-            <button type="button" class="icon-btn" data-toggle-password aria-label="Show password"><span data-icon="eye"></span></button>
+            <button type="button" class="icon-btn" data-toggle-password aria-label="Show password"><span class="icon icon-eye" aria-hidden="true"></span></button>
           </div>
           <p class="error" role="alert"></p>
         </div>
@@ -46,7 +48,6 @@
     </main>
   </div>
 
-  <script src="../assets/js/icons.js"></script>
   <script src="../assets/js/ui.js"></script>
   <script src="../assets/js/validate.js"></script>
   <script>
