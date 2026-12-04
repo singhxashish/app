@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#FFFFFF">
   <title>Tournament details</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=25">
-  <link rel="stylesheet" href="../assets/css/base.css?v=25">
-  <link rel="stylesheet" href="../assets/css/components.css?v=25">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=25">
-  <link rel="stylesheet" href="../assets/css/events.css?v=25">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=26">
+  <link rel="stylesheet" href="../assets/css/base.css?v=26">
+  <link rel="stylesheet" href="../assets/css/components.css?v=26">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=26">
+  <link rel="stylesheet" href="../assets/css/events.css?v=26">
 </head>
 <body>
   <div class="app">
@@ -30,31 +30,31 @@
       <h1 class="title" id="title"></h1>
       <div class="infos">
         <div class="info">
-          <span class="info-icon"><span class="icon icon-puzzle-piece" aria-hidden="true"></span></span>
-          <div class="info-text"><p class="info-main" id="game"></p><p class="info-sub">Game</p></div>
+          <span class="info-icon" role="img" aria-label="Game"><span class="icon icon-puzzle-piece" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="game"></p></div>
         </div>
         <div class="info">
-          <span class="info-icon"><span class="icon icon-beaker" aria-hidden="true"></span></span>
-          <div class="info-text"><p class="info-main" id="mode"></p><p class="info-sub">Mode</p></div>
+          <span class="info-icon" role="img" aria-label="Mode"><span class="icon icon-beaker" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="mode"></p></div>
         </div>
         <div class="info">
-          <span class="info-icon"><span class="icon icon-map" aria-hidden="true"></span></span>
-          <div class="info-text"><p class="info-main" id="map"></p><p class="info-sub">Map</p></div>
+          <span class="info-icon" role="img" aria-label="Map"><span class="icon icon-map" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="map"></p></div>
         </div>
         <div class="info">
-          <span class="info-icon"><span class="icon icon-trophy" aria-hidden="true"></span></span>
-          <div class="info-text"><p class="info-main" id="pool"></p><p class="info-sub">Prize pool</p></div>
+          <span class="info-icon" role="img" aria-label="Prize pool"><span class="icon icon-trophy" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="pool"></p></div>
         </div>
         <div class="info wide">
-          <span class="info-icon"><span class="icon icon-clock" aria-hidden="true"></span></span>
-          <div class="info-text"><p class="info-main" id="start"></p><p class="info-sub">Start time</p></div>
+          <span class="info-icon" role="img" aria-label="Start time"><span class="icon icon-clock" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="start"></p></div>
         </div>
       </div>
 
       <div class="progress">
         <span class="info-icon"><span class="icon icon-user-group" aria-hidden="true"></span></span>
         <div class="progress-body">
-          <div class="progress-head"><p class="info-main">Players</p><p class="progress-count" id="joinedCount"></p></div>
+          <p class="info-main" id="joinedCount"></p>
           <div class="progress-track" id="track" role="progressbar" aria-label="Players joined" aria-valuemin="0"><div class="progress-fill" id="fill"></div></div>
         </div>
       </div>
@@ -77,16 +77,12 @@
     </main>
 
     <footer class="book-bar">
-      <div>
-        <p class="info-sub">Prize pool</p>
-        <p class="book-price"><span class="icon icon-trophy" aria-hidden="true"></span><span id="prize"></span></p>
-      </div>
-      <button type="button" class="btn" id="join">Join now</button>
+      <button type="button" class="btn" id="join">Register Now</button>
     </footer>
   </div>
 
-  <script src="../assets/js/ui.js?v=25"></script>
-  <script src="../assets/js/events-data.js?v=25"></script>
-  <script src="../assets/js/event-detail.js?v=25"></script>
+  <script src="../assets/js/ui.js?v=26"></script>
+  <script src="../assets/js/events-data.js?v=26"></script>
+  <script src="../assets/js/event-detail.js?v=26"></script>
 </body>
 </html>

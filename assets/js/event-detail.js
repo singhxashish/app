@@ -18,7 +18,6 @@
   text('mode', event.mode);
   text('map', event.map);
   text('start', EventUI.startTime(event));
-  text('prize', EventUI.prize(event));
   text('pool', EventUI.prize(event));
   text('about', event.about);
 
@@ -131,19 +130,19 @@
     }
   });
 
-  // Only upcoming tournaments can be joined. Joining is a demo kept in this browser tab.
+  // Registration is open only for upcoming tournaments. Demo: kept in this browser tab.
   const join = $('join');
   const key = 'joined-' + event.id;
   const lock = label => { join.disabled = true; join.textContent = label; };
   if (event.status === 'Ongoing') lock('Match is live');
   else if (event.status !== 'Upcoming') lock(event.status);
-  else if (UI.store.get(key)) lock('Joined');
+  else if (UI.store.get(key)) lock('Registered');
   join.addEventListener('click', () => {
     UI.load(join, () => {
       UI.store.set(key, '1');
-      lock('Joined');
+      lock('Registered');
       showPlayers();
-      UI.toast('Tournament joined (demo)', 'success');
+      UI.toast('Registration successful (demo)', 'success');
     });
   });
 })();
