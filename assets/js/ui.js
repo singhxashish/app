@@ -64,5 +64,25 @@ const UI = (() => {
     el.addEventListener('click', () => toast(el.dataset.soon + ' coming soon'));
   });
 
-  return { toast, setError, store };
+  // Shows a spinner on a button (demo delay), then runs the next step. Blocks double taps.
+  function load(button, done) {
+    if (button.classList.contains('loading')) return;
+    button.classList.add('loading');
+    button.setAttribute('aria-busy', 'true');
+    setTimeout(() => { reset(button); done(); }, 700);
+  }
+  function reset(button) {
+    button.classList.remove('loading');
+    button.removeAttribute('aria-busy');
+  }
+
+  // Keyboard "next" key moves to the next field instead of sending the form early
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.getAttribute('enterkeyhint') !== 'next') return;
+    e.preventDefault();
+    const inputs = [...e.target.form.querySelectorAll('input')];
+    inputs[inputs.indexOf(e.target) + 1].focus();
+  });
+
+  return { toast, setError, store, load };
 })();

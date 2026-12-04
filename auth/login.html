@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#2563EB">
   <title>Log in</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=12">
-  <link rel="stylesheet" href="../assets/css/base.css?v=12">
-  <link rel="stylesheet" href="../assets/css/components.css?v=12">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=12">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=14">
+  <link rel="stylesheet" href="../assets/css/base.css?v=14">
+  <link rel="stylesheet" href="../assets/css/components.css?v=14">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=14">
 </head>
 <body>
   <div class="app">
     <header class="cover">
-      <img class="cover-logo" src="../assets/images/logo-light.svg?v=12" alt="">
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=14" alt="">
     </header>
 
     <main class="screen sheet">
@@ -25,7 +25,7 @@
         <div class="field">
           <div class="control">
             <span class="icon icon-envelope" aria-hidden="true"></span>
-            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-rule="email" placeholder=" ">
+            <input id="email" name="email" enterkeyhint="next" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-rule="email" placeholder=" ">
             <label class="label" for="email">Email</label>
           </div>
           <p class="error" role="alert"></p>
@@ -33,7 +33,7 @@
         <div class="field">
           <div class="control">
             <span class="icon icon-lock-closed" aria-hidden="true"></span>
-            <input id="password" name="password" type="password" autocomplete="current-password" data-rule="password" placeholder=" ">
+            <input id="password" name="password" enterkeyhint="go" type="password" autocomplete="current-password" data-rule="password" placeholder=" ">
             <label class="label" for="password">Password</label>
             <button type="button" class="icon-btn" data-toggle-password aria-label="Show password" aria-pressed="false"><span class="icon icon-eye-slash" aria-hidden="true"></span><span class="icon icon-eye" aria-hidden="true"></span></button>
           </div>
@@ -50,8 +50,8 @@
     </main>
   </div>
 
-  <script src="../assets/js/ui.js?v=12"></script>
-  <script src="../assets/js/validate.js?v=12"></script>
+  <script src="../assets/js/ui.js?v=14"></script>
+  <script src="../assets/js/validate.js?v=14"></script>
   <script>
     const form = document.getElementById('loginForm');
     const saved = UI.store.get('email');
@@ -59,7 +59,9 @@
 
     form.addEventListener('submit', e => {
       e.preventDefault();
-      if (Validate.form(form)) UI.toast('Login successful (demo)', 'success');
+      if (!Validate.form(form)) return;
+      document.activeElement.blur();
+      UI.load(form.querySelector('[type=submit]'), () => UI.toast('Login successful (demo)', 'success'));
     });
   </script>
 </body>

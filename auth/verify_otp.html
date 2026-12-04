@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#2563EB">
   <title>Verify OTP</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=12">
-  <link rel="stylesheet" href="../assets/css/base.css?v=12">
-  <link rel="stylesheet" href="../assets/css/components.css?v=12">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=12">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=14">
+  <link rel="stylesheet" href="../assets/css/base.css?v=14">
+  <link rel="stylesheet" href="../assets/css/components.css?v=14">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=14">
 </head>
 <body>
   <div class="app">
     <header class="cover">
       <a class="cover-back" href="signup.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
-      <img class="cover-logo" src="../assets/images/logo-light.svg?v=12" alt="">
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=14" alt="">
     </header>
 
     <main class="screen sheet">
@@ -25,12 +25,12 @@
       <form class="form" id="otpForm" novalidate>
         <div class="field">
           <div class="otp" id="otp">
-            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
-            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 2" autocomplete="off">
-            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 3" autocomplete="off">
-            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 4" autocomplete="off">
-            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 5" autocomplete="off">
-            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 6" autocomplete="off">
+            <input type="tel" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 1" autocomplete="one-time-code">
+            <input type="tel" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 2" autocomplete="off">
+            <input type="tel" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 3" autocomplete="off">
+            <input type="tel" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 4" autocomplete="off">
+            <input type="tel" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 5" autocomplete="off">
+            <input type="tel" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Digit 6" autocomplete="off">
           </div>
           <p class="error" role="alert"></p>
         </div>
@@ -45,7 +45,7 @@
     </main>
   </div>
 
-  <script src="../assets/js/ui.js?v=12"></script>
+  <script src="../assets/js/ui.js?v=14"></script>
   <script>
     const form = document.getElementById('otpForm');
     const boxes = [...document.querySelectorAll('#otp input')];
@@ -57,7 +57,7 @@
     if (email) document.getElementById('sentTo').textContent = email;
 
     const code = () => boxes.map(b => b.value).join('');
-    const refresh = () => { verify.disabled = code().length !== 6; };
+    const refresh = () => { verify.disabled = done || code().length !== 6; };
 
     // Spreads typed, pasted or auto-filled digits across the boxes
     function fill(start, text) {
@@ -90,15 +90,16 @@
     boxes[0].maxLength = 6;
     boxes[0].addEventListener('input', () => { boxes[0].value = boxes[0].value.slice(0, 1); });
 
+    let done = false;
     let timer;
     function startTimer() {
       let seconds = 30;
       resend.disabled = true;
-      count.textContent = 'in ' + seconds + 's';
+      count.textContent = 'in 0:' + String(seconds).padStart(2, '0');
       clearInterval(timer);
       timer = setInterval(() => {
         seconds -= 1;
-        count.textContent = 'in ' + seconds + 's';
+        count.textContent = 'in 0:' + String(seconds).padStart(2, '0');
         if (seconds <= 0) {
           clearInterval(timer);
           resend.disabled = false;
@@ -115,9 +116,13 @@
         UI.setError(boxes[0], 'Incorrect OTP. Please try again.');
         return;
       }
-      verify.disabled = true;
-      UI.toast('Email verified', 'success');
-      setTimeout(() => { location.href = 'login.html'; }, 1200);
+      if (verify.classList.contains('loading') || done) return;
+      UI.load(verify, () => {
+        done = true;
+        verify.disabled = true;
+        UI.toast('Email verified', 'success');
+        setTimeout(() => { location.href = 'login.html'; }, 1200);
+      });
     });
   </script>
 </body>

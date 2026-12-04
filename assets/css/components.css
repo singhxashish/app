@@ -146,7 +146,20 @@
   color: var(--white);
   font-weight: 600;
 }
-.btn:disabled { opacity: .5; }
+.btn:disabled { background: var(--soft); color: var(--muted); }
+/* Loading state while a form is being sent */
+.btn.loading { position: relative; background: var(--accent); color: transparent; pointer-events: none; }
+.btn.loading::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--white);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 .btn-outline { background: var(--white); color: var(--ink); border: 1px solid var(--outline); }
 .link { color: var(--accent); font-weight: 600; font-size: var(--text-sm); }
 .link:disabled { color: var(--muted); }
@@ -180,11 +193,12 @@
   text-align: center;
   font-size: 18px;
   font-weight: 600;
-  background: var(--soft);
-  border: 1px solid var(--line);
+  background: var(--white);
+  border: 1px solid var(--outline);
   border-radius: var(--radius);
 }
-.otp input:focus { border-color: var(--accent); background: var(--white); }
+.otp input:not(:placeholder-shown) { border-color: var(--ink); }
+.otp input:focus { border-color: var(--accent); box-shadow: inset 0 0 0 .5px var(--accent); }
 .otp input::selection { background: transparent; color: var(--ink); }
 .note { text-align: center; color: var(--body); font-size: var(--text-xs); }
 .resend { margin-top: var(--space-5); text-align: center; color: var(--body); font-size: var(--text-sm); }
@@ -241,4 +255,13 @@
 @media (max-height: 480px) {
   .cover { height: 52px; }
   .cover-logo { display: none; }
+}
+
+/* Soft screen entrance */
+.sheet > * { animation: enter .25s ease-out both; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+.terms-link { color: var(--ink); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .sheet > * { animation: none; }
 }

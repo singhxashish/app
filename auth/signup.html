@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#2563EB">
   <title>Sign up</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=12">
-  <link rel="stylesheet" href="../assets/css/base.css?v=12">
-  <link rel="stylesheet" href="../assets/css/components.css?v=12">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=12">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=14">
+  <link rel="stylesheet" href="../assets/css/base.css?v=14">
+  <link rel="stylesheet" href="../assets/css/components.css?v=14">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=14">
 </head>
 <body>
   <div class="app">
     <header class="cover">
       <a class="cover-back" href="login.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
-      <img class="cover-logo" src="../assets/images/logo-light.svg?v=12" alt="">
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=14" alt="">
     </header>
 
     <main class="screen sheet">
@@ -26,7 +26,7 @@
         <div class="field">
           <div class="control">
             <span class="icon icon-user" aria-hidden="true"></span>
-            <input id="name" name="name" type="text" autocomplete="name" data-rule="name" placeholder=" ">
+            <input id="name" name="name" enterkeyhint="next" type="text" autocomplete="name" data-rule="name" placeholder=" ">
             <label class="label" for="name">Name</label>
           </div>
           <p class="error" role="alert"></p>
@@ -34,7 +34,7 @@
         <div class="field">
           <div class="control">
             <span class="icon icon-envelope" aria-hidden="true"></span>
-            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-rule="email" placeholder=" ">
+            <input id="email" name="email" enterkeyhint="next" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-rule="email" placeholder=" ">
             <label class="label" for="email">Email</label>
           </div>
           <p class="error" role="alert"></p>
@@ -42,7 +42,7 @@
         <div class="field">
           <div class="control">
             <span class="icon icon-lock-closed" aria-hidden="true"></span>
-            <input id="password" name="password" type="password" autocomplete="new-password" data-rule="password" placeholder=" ">
+            <input id="password" name="password" enterkeyhint="next" type="password" autocomplete="new-password" data-rule="password" placeholder=" ">
             <label class="label" for="password">Password</label>
             <button type="button" class="icon-btn" data-toggle-password aria-label="Show password" aria-pressed="false"><span class="icon icon-eye-slash" aria-hidden="true"></span><span class="icon icon-eye" aria-hidden="true"></span></button>
           </div>
@@ -51,7 +51,7 @@
         <div class="field">
           <div class="control">
             <span class="icon icon-lock-closed" aria-hidden="true"></span>
-            <input id="confirm" name="confirm" type="password" autocomplete="new-password" data-rule="confirm" placeholder=" ">
+            <input id="confirm" name="confirm" enterkeyhint="go" type="password" autocomplete="new-password" data-rule="confirm" placeholder=" ">
             <label class="label" for="confirm">Confirm password</label>
             <button type="button" class="icon-btn" data-toggle-password aria-label="Show password" aria-pressed="false"><span class="icon icon-eye-slash" aria-hidden="true"></span><span class="icon icon-eye" aria-hidden="true"></span></button>
           </div>
@@ -60,7 +60,7 @@
         <div class="field" id="termsField">
           <button type="button" class="check" id="terms" role="checkbox" aria-checked="false">
             <span class="box"><span class="icon icon-check" aria-hidden="true"></span></span>
-            <span>I agree to the Terms and Privacy Policy</span>
+            <span>I agree to the <span class="terms-link">Terms</span> and <span class="terms-link">Privacy Policy</span></span>
           </button>
           <p class="error" role="alert"></p>
         </div>
@@ -75,8 +75,8 @@
     </main>
   </div>
 
-  <script src="../assets/js/ui.js?v=12"></script>
-  <script src="../assets/js/validate.js?v=12"></script>
+  <script src="../assets/js/ui.js?v=14"></script>
+  <script src="../assets/js/validate.js?v=14"></script>
   <script>
     const form = document.getElementById('signupForm');
     const terms = document.getElementById('terms');
@@ -92,8 +92,10 @@
       const agreed = terms.getAttribute('aria-checked') === 'true';
       UI.setError(terms, agreed ? '' : 'Please accept the terms to continue');
       if (!fieldsOk || !agreed) return;
-      UI.store.set('email', form.email.value.trim());
-      location.href = 'verify_otp.html';
+      UI.load(form.querySelector('[type=submit]'), () => {
+        UI.store.set('email', form.email.value.trim());
+        location.href = 'verify_otp.html';
+      });
     });
   </script>
 </body>
