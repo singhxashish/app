@@ -1,6 +1,6 @@
-/* The only font in the app: Inter (assets/fonts). */
-@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("../fonts/inter-Regular.woff") format("woff"); }
-@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("../fonts/inter-SemiBold.woff") format("woff"); }
+/* The only font in the app: Chakra Petch (assets/fonts). */
+@font-face { font-family: "Chakra Petch"; font-weight: 400; font-display: swap; src: url("../fonts/chakra-petch-Regular.woff") format("woff"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url("../fonts/chakra-petch-SemiBold.woff") format("woff"); }
 
 /* Reset: removes default browser behaviour so pages feel like a native app. */
 *, *::before, *::after {
@@ -44,9 +44,14 @@ input { -webkit-user-select: text; user-select: text; caret-color: var(--accent)
 input::placeholder { color: var(--muted); }
 input::-ms-reveal, input::-ms-clear { display: none; }
 input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; }
-input:-webkit-autofill {
+/* Autofill: stop the browser painting its own box inside the field */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
   -webkit-text-fill-color: var(--ink);
-  -webkit-box-shadow: 0 0 0 100px var(--soft) inset;
+  caret-color: var(--accent);
+  transition: background-color 999999s linear 0s, color 999999s linear 0s;
 }
 button { cursor: default; }
 a { color: inherit; text-decoration: none; -webkit-user-drag: none; }
