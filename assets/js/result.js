@@ -18,6 +18,9 @@
     pool: EventUI.prize(event), date: EventUI.date(event), time: EventUI.time(event) };
   Object.entries(info).forEach(([key, value]) => { $(key).textContent = value; });
 
+  $('tid').textContent = event.id;
+  EventUI.copyId($('copy'), event.id);
+
   const prize = i => event.prizes[i] ? EventUI.money(event.prizes[i]) : '';
   $('winner').textContent = event.results[0].name;
   $('winnerPrize').textContent = prize(0);

@@ -69,6 +69,25 @@ const EventUI = {
   money: amount => amount.toLocaleString('en-IN'),
   prize(e) { return this.money(e.prizePool); },
   art: e => '../assets/images/events/' + e.image + '.svg',
+  // The ID chip: after copying, it shows a green check for a moment
+  copyId(button, id) {
+    let timer;
+    const state = done => {
+      button.classList.toggle('copied', done);
+      button.querySelector('.icon').className = 'icon icon-' + (done ? 'clipboard-document-check' : 'square-2-stack');
+    };
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(id);
+        state(true);
+        clearTimeout(timer);
+        timer = setTimeout(() => state(false), 2000);
+        UI.toast('ID copied', 'success');
+      } catch (error) {
+        UI.toast('Could not copy the ID', 'error');
+      }
+    });
+  },
   // Background colour of each cover art, for headers that show the whole picture
   artColor: e => ({ target: '#2563EB', zone: '#0B1220', shield: '#1D4ED8', cup: '#0B1220' })[e.image],
   badge: e => '<span class="badge badge-' + e.status.toLowerCase() + '">' + e.status + '</span>',

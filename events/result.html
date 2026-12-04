@@ -6,21 +6,24 @@
   <meta name="theme-color" content="#FFFFFF">
   <title>Results</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=44">
-  <link rel="stylesheet" href="../assets/css/base.css?v=44">
-  <link rel="stylesheet" href="../assets/css/components.css?v=44">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=44">
-  <link rel="stylesheet" href="../assets/css/events.css?v=44">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=45">
+  <link rel="stylesheet" href="../assets/css/base.css?v=45">
+  <link rel="stylesheet" href="../assets/css/components.css?v=45">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=45">
+  <link rel="stylesheet" href="../assets/css/events.css?v=45">
 </head>
 <body>
   <div class="app">
-    <header class="hero hero-small" id="cover">
+    <header class="hero hero-full" id="cover">
       <img id="art" alt="">
       <a class="hero-btn hero-back" id="back" href="index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
     </header>
 
     <main class="screen sheet register result">
-      <div class="top-row"><span class="badge" id="status"></span></div>
+      <div class="top-row">
+        <span class="badge" id="status"></span>
+        <button type="button" class="id-chip" id="copy" aria-label="Copy tournament ID"><span id="tid"></span><span class="icon icon-square-2-stack" aria-hidden="true"></span></button>
+      </div>
       <h1 class="title" id="title"></h1>
       <div class="infos">
         <div class="info">
@@ -63,8 +66,8 @@
     </main>
   </div>
 
-  <script src="../assets/js/ui.js?v=44"></script>
-  <script src="../assets/js/events-data.js?v=44"></script>
-  <script src="../assets/js/result.js?v=44"></script>
+  <script src="../assets/js/ui.js?v=45"></script>
+  <script src="../assets/js/events-data.js?v=45"></script>
+  <script src="../assets/js/result.js?v=45"></script>
 </body>
 </html>

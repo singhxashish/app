@@ -123,24 +123,7 @@
     });
   }));
 
-  // After copying, the button shows a green check for a moment
-  const copy = $('copy');
-  let copyTimer;
-  const copyState = done => {
-    copy.classList.toggle('copied', done);
-    copy.querySelector('.icon').className = 'icon icon-' + (done ? 'clipboard-document-check' : 'square-2-stack');
-  };
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(event.id);
-      copyState(true);
-      clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => copyState(false), 2000);
-      UI.toast('ID copied', 'success');
-    } catch (error) {
-      UI.toast('Could not copy the ID', 'error');
-    }
-  });
+  EventUI.copyId($('copy'), event.id);
 
   $('share').addEventListener('click', async () => {
     try {
