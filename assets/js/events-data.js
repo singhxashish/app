@@ -10,6 +10,7 @@ const EVENTS = [
       { name: 'Desert Kings', players: [['SandStorm', 'IGL'], ['QuickScope', 'Rusher'], ['Medic07', 'Sniper'], ['Falcon', 'Support']] }
     ],
     id: 'TRN-1001',
+    sponsor: 'voltix',
     rewards: ['headset', 'mouse', 'keyboard', 'mousepad'],
     prizes: [25000, 15000, 7000, 3000], title: 'Winter Squad Showdown', game: 'BGMI', mode: 'Squad', map: 'Erangel', startTime: '2026-12-19T18:00:00+05:30', prizePool: 50000, status: 'Upcoming', image: 'target', featured: true,
     room: { id: '51930274', key: 'WSS719' },
@@ -22,6 +23,7 @@ const EVENTS = [
       { name: 'Sky Hawks', players: [['HawkEye', 'IGL'], ['SwiftFox', 'Rusher']] }
     ],
     id: 'TRN-1002',
+    sponsor: 'pixelforge',
     rewards: ['headset', 'mouse', 'mousepad'],
     prizes: [8000, 5000, 2000], title: 'Duo Rush Cup', game: 'Free Fire', mode: 'Duo', map: 'Bermuda', startTime: '2026-12-13T20:00:00+05:30', prizePool: 15000, status: 'Upcoming', image: 'zone',
     // Demo values. roomOpen shows the room right away, so it can be tested before match day
@@ -34,6 +36,7 @@ const EVENTS = [
       { name: 'Zero Hour', players: [['Onyx', 'IGL'], ['Blink', 'Duelist'], ['Haze', 'Controller'], ['Warden', 'Sentinel'], ['Pulse', 'Initiator']] }
     ],
     id: 'TRN-1003',
+    sponsor: 'pixelforge',
     rewards: ['keyboard', 'headset', 'mouse'],
     prizes: [15000, 7000, 3000], title: 'Tactical Night League', game: 'Valorant', mode: '5v5', map: 'Ascent', startTime: '2026-12-04T20:30:00+05:30', prizePool: 25000, status: 'Ongoing', image: 'shield',
     // Demo values: the user's team in this live match, so the room credentials can be seen
@@ -50,6 +53,7 @@ const EVENTS = [
       { name: 'Storm', kills: 2, points: 5 }, { name: 'Ranger', kills: 1, points: 3 }
     ],
     id: 'TRN-1004',
+    sponsor: 'voltix',
     rewards: ['headset', 'mouse', 'mousepad'],
     prizes: [5000, 3000, 2000], title: 'Solo Survivor Series', game: 'BGMI', mode: 'Solo', map: 'Miramar', startTime: '2026-11-28T19:00:00+05:30', prizePool: 10000, status: 'Completed', image: 'cup' },
   { about: 'Weekend squad battles on Purgatory.',
@@ -59,12 +63,16 @@ const EVENTS = [
       { name: 'Wild Cards', players: [['Joker', 'IGL'], ['Maverick', 'Rusher'], ['Comet', 'Sniper'], ['Bolt', 'Support']] }
     ],
     id: 'TRN-1005',
+    sponsor: 'voltix',
     rewards: ['headset', 'mouse', 'mousepad'],
     prizes: [4000, 2500, 1500], title: 'Weekend Clash', game: 'Free Fire', mode: 'Squad', map: 'Purgatory', startTime: '2026-12-06T17:00:00+05:30', prizePool: 8000, status: 'Cancelled', image: 'zone' }
 ];
 
 /* Prize items. An event lists them best rank first in `rewards` */
 const REWARDS = { headset: 'Gaming Headset', mouse: 'Gaming Mouse', keyboard: 'Mechanical Keyboard', mousepad: 'Mouse Pad' };
+
+/* Made-up demo sponsors. The key is also the logo file name in images/sponsors */
+const SPONSORS = { voltix: 'Voltix', pixelforge: 'Pixel Forge' };
 
 /* Same rules for every demo tournament */
 const RULES = [

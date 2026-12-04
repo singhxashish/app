@@ -228,3 +228,9 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .reward-logo { flex: none; width: 40px; height: 40px; border-radius: var(--radius); }
 .reward-rank { flex: none; color: var(--ink); font-size: var(--text-sm); }
 .reward-name { flex: 1; min-width: 0; text-align: right; color: var(--body); font-size: var(--text-sm); }
+
+/* Sponsor */
+.sponsor { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4); padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sheet); }
+.sponsor-label { flex: 1; color: var(--body); font-size: var(--text-sm); }
+.sponsor-logo { flex: none; width: 28px; height: 28px; border-radius: var(--radius); }
+.sponsor-name { font-size: var(--text-sm); font-weight: 600; }

@@ -22,6 +22,12 @@
   text('pool', EventUI.prize(event));
   text('about', event.about);
 
+  if (event.sponsor) {
+    $('sponsorLogo').src = '../assets/images/sponsors/' + event.sponsor + '.svg';
+    text('sponsorName', SPONSORS[event.sponsor]);
+    $('sponsor').hidden = false;
+  }
+
   // One row per rank: item picture, 1st Place ... and the item name at the end
   const suffix = ['st', 'nd', 'rd'];
   event.rewards.forEach((key, i) => {
