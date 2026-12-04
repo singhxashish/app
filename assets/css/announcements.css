@@ -1,0 +1,13 @@
+/* Announcements page. Each update is its own card. */
+.screen.announcements { display: block; }
+.notices { list-style: none; margin-top: var(--space-4); }
+.notices li + li { margin-top: var(--space-3); }
+.notice { display: flex; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sheet); }
+.notice-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); }
+.notice-icon.success { background: var(--success-soft); color: var(--success); }
+.notice-icon.danger { background: var(--danger-soft); color: var(--danger); }
+.notice-text { display: block; flex: 1; min-width: 0; }
+.notice-title, .notice-body, .notice-time { display: block; }
+.notice-title { font-size: var(--text-sm); font-weight: 600; line-height: 1.4; }
+.notice-body { margin-top: 2px; color: var(--body); font-size: var(--text-xs); line-height: 1.6; }
+.notice-time { margin-top: var(--space-1); color: var(--muted); font-size: var(--text-xs); }
