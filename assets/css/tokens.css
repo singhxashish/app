@@ -1,0 +1,33 @@
+/* Design tokens: colour, spacing, size. Change here, every page updates. */
+:root {
+  --color-primary: #0e7490;
+  --color-primary-pressed: #155e75;
+  --color-primary-soft: #ecfeff;
+  --color-bg: #ffffff;
+  --color-canvas: #e5e7eb;
+  --color-field: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-muted: #64748b;
+  --color-placeholder: #94a3b8;
+  --color-danger: #dc2626;
+  --color-success: #15803d;
+  --color-on-primary: #ffffff;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-xl: 26px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius: 12px;
+  --control-height: 52px;
+  --app-width: 430px;
+}

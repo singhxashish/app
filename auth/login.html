@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Log in</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-bar"></header>
+
+    <main class="screen">
+      <img class="logo" src="../assets/images/logo.svg" alt="">
+      <h1 class="title">Welcome back</h1>
+      <p class="subtitle">Log in to continue.</p>
+
+      <form class="form" id="loginForm" novalidate>
+        <div class="field">
+          <label class="label" for="mobile">Mobile number</label>
+          <div class="control">
+            <span class="prefix">+91</span>
+            <input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" data-digits data-rule="mobile">
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <div class="control">
+            <span data-icon="lock"></span>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" data-rule="password">
+            <button type="button" class="icon-btn" data-toggle-password aria-label="Show password"><span data-icon="eye"></span></button>
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+
+        <div class="row-end"><button type="button" class="link" data-soon="Password reset">Forgot password?</button></div>
+        <button type="submit" class="btn">Log in</button>
+      </form>
+
+      <p class="footer">New here? <a class="link" href="signup.html">Create account</a></p>
+    </main>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/validate.js"></script>
+  <script>
+    const form = document.getElementById('loginForm');
+    const saved = UI.store.get('mobile');
+    if (saved) form.mobile.value = saved;
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (Validate.form(form)) UI.toast('Login successful (demo)', 'success');
+    });
+  </script>
+</body>
+</html>

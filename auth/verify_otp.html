@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Verify OTP</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-bar">
+      <a class="icon-btn" href="signup.html" aria-label="Back"><span data-icon="back"></span></a>
+    </header>
+
+    <main class="screen">
+      <h1 class="title">Verify OTP</h1>
+      <p class="subtitle">Enter the 6-digit code sent to <strong id="number">your mobile number</strong></p>
+
+      <form class="form" id="otpForm" novalidate>
+        <div class="field">
+          <div class="otp" id="otp">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 2" autocomplete="off">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 3" autocomplete="off">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 4" autocomplete="off">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 5" autocomplete="off">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 6" autocomplete="off">
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+
+        <p class="note">Demo OTP: <strong>123456</strong></p>
+        <button type="submit" class="btn" id="verify" disabled>Verify</button>
+      </form>
+
+      <p class="resend">Didn't get the code? <button type="button" class="link" id="resend" disabled>Resend</button> <span id="count"></span></p>
+
+      <p class="footer">Wrong number? <a class="link" href="signup.html">Change it</a></p>
+    </main>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    const form = document.getElementById('otpForm');
+    const boxes = [...document.querySelectorAll('#otp input')];
+    const verify = document.getElementById('verify');
+    const resend = document.getElementById('resend');
+    const count = document.getElementById('count');
+
+    const mobile = UI.store.get('mobile');
+    if (mobile) document.getElementById('number').textContent = '+91 ' + mobile;
+
+    const code = () => boxes.map(b => b.value).join('');
+    const refresh = () => { verify.disabled = code().length !== 6; };
+
+    // Spreads typed, pasted or auto-filled digits across the boxes
+    function fill(start, text) {
+      const digits = text.replace(/\D/g, '').slice(0, 6);
+      if (digits.length === 6) start = 0;
+      let i = start;
+      for (const d of digits) if (boxes[i]) boxes[i++].value = d;
+      if (digits) boxes[Math.min(i, 5)].focus();
+      else boxes[start].value = '';
+      refresh();
+    }
+
+    boxes.forEach((box, i) => {
+      box.addEventListener('focus', () => box.select());
+      box.addEventListener('input', () => fill(i, box.value));
+      box.addEventListener('paste', e => {
+        e.preventDefault();
+        fill(i, e.clipboardData.getData('text'));
+      });
+      box.addEventListener('keydown', e => {
+        if (e.key === 'Backspace' && !box.value && i > 0) {
+          e.preventDefault();
+          boxes[i - 1].value = '';
+          boxes[i - 1].focus();
+          refresh();
+        }
+      });
+    });
+    // Allow all 6 digits to arrive in the first box (SMS auto-fill)
+    boxes[0].maxLength = 6;
+    boxes[0].addEventListener('input', () => { boxes[0].value = boxes[0].value.slice(0, 1); });
+
+    let timer;
+    function startTimer() {
+      let seconds = 30;
+      resend.disabled = true;
+      count.textContent = 'in ' + seconds + 's';
+      clearInterval(timer);
+      timer = setInterval(() => {
+        seconds -= 1;
+        count.textContent = 'in ' + seconds + 's';
+        if (seconds <= 0) {
+          clearInterval(timer);
+          resend.disabled = false;
+          count.textContent = '';
+        }
+      }, 1000);
+    }
+    resend.addEventListener('click', () => { UI.toast('OTP sent again (demo)'); startTimer(); });
+    startTimer();
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (code() !== '123456') {
+        UI.setError(boxes[0], 'Incorrect OTP. Please try again.');
+        return;
+      }
+      verify.disabled = true;
+      UI.toast('Mobile number verified', 'success');
+      setTimeout(() => { location.href = 'login.html'; }, 1200);
+    });
+  </script>
+</body>
+</html>
