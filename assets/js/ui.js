@@ -7,6 +7,7 @@ const UI = (() => {
 
   // Stop the page from sliding: touch scroll works only when content is taller than the screen.
   document.addEventListener('touchmove', e => {
+    if (e.target.closest('[data-scroll-x]')) return;
     const screen = e.target.closest('.screen');
     if (!screen || screen.scrollHeight <= screen.clientHeight) e.preventDefault();
   }, { passive: false });

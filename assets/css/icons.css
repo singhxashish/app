@@ -20,3 +20,11 @@
 .icon-eye { --icon: url("../icons/eye.svg"); }
 .icon-eye-slash { --icon: url("../icons/eye-slash.svg"); }
 .icon-check { --icon: url("../icons/check.svg"); }
+.icon-home-solid { --icon: url("../icons/home-solid.svg"); }
+.icon-magnifying-glass { --icon: url("../icons/magnifying-glass.svg"); }
+.icon-ticket { --icon: url("../icons/ticket.svg"); }
+.icon-bell { --icon: url("../icons/bell.svg"); }
+.icon-map-pin { --icon: url("../icons/map-pin.svg"); }
+.icon-calendar { --icon: url("../icons/calendar.svg"); }
+.icon-heart { --icon: url("../icons/heart.svg"); }
+.icon-heart-solid { --icon: url("../icons/heart-solid.svg"); }
