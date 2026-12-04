@@ -67,18 +67,11 @@
       : repeated(v, '[data-id]') ? 'This Riot ID is already used in your team' : ''
   });
 
-  const terms = $('terms');
-  const agreed = () => terms.getAttribute('aria-checked') === 'true';
-  terms.addEventListener('click', () => {
-    terms.setAttribute('aria-checked', !agreed());
-    UI.setError(terms, '');
-  });
-
-  Validate.watch(form, agreed);
+  Validate.watch(form);
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!Validate.form(form) || !agreed()) return;
+    if (!Validate.form(form)) return;
     document.activeElement.blur();
     UI.load(form.querySelector('[type=submit]'), () => {
       const players = roles.map((role, i) => [$('name' + i).value.trim(), role, $('uid' + i).value.trim()]);
