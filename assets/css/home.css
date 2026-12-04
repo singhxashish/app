@@ -1,0 +1,13 @@
+/* Home page: swipeable banners and the latest news */
+.banners { display: flex; gap: var(--space-3); margin: var(--space-2) calc(-1 * var(--space-5)) 0; padding: 0 var(--space-5); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--space-5); scrollbar-width: none; }
+.banners::-webkit-scrollbar { display: none; }
+.banner { display: block; flex: 0 0 88%; border: 1px solid var(--line); border-radius: var(--radius-sheet); overflow: hidden; scroll-snap-align: start; }
+.banner:last-child { scroll-snap-align: end; }
+.banner-image { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.banner-text, .banner-title, .banner-body { display: block; }
+.banner-text { padding: var(--space-3); }
+.banner-title { font-size: var(--text-md); font-weight: 600; line-height: 1.3; }
+.banner-body { color: var(--body); font-size: var(--text-xs); line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.news-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-5); }
+.news-title { font-size: var(--text-md); font-weight: 600; }
+.news-head + .notices { margin-top: var(--space-3); }

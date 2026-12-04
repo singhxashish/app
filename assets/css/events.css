@@ -240,4 +240,3 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .explore .tabs + #list { margin-top: var(--space-3); }
 .card-art .badge { position: absolute; top: var(--space-3); right: var(--space-3); margin: 0; }
 .card-big .card-art { height: auto; aspect-ratio: 2 / 1; }
-.main-home #featured .section-title { margin-top: var(--space-4); }
