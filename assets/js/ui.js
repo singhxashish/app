@@ -37,13 +37,6 @@ const UI = (() => {
     get(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
   };
 
-  // Digits-only inputs
-  document.querySelectorAll('[data-digits]').forEach(input => {
-    input.addEventListener('input', () => {
-      input.value = input.value.replace(/\D/g, '');
-    });
-  });
-
   // Clear a field's error as soon as the user edits it
   document.addEventListener('input', e => {
     const field = e.target.closest('.field');

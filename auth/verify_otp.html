@@ -6,20 +6,21 @@
   <meta name="theme-color" content="#ffffff">
   <title>Verify OTP</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=6">
-  <link rel="stylesheet" href="../assets/css/base.css?v=6">
-  <link rel="stylesheet" href="../assets/css/components.css?v=6">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=6">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=7">
+  <link rel="stylesheet" href="../assets/css/base.css?v=7">
+  <link rel="stylesheet" href="../assets/css/components.css?v=7">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=7">
 </head>
 <body>
   <div class="app">
-    <header class="app-bar">
-      <a class="icon-btn" href="signup.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
+    <header class="cover">
+      <a class="cover-back" href="signup.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=7" alt="">
     </header>
 
-    <main class="screen">
+    <main class="screen sheet">
       <h1 class="title">Verify OTP</h1>
-      <p class="subtitle">Enter the 6-digit code sent to <strong id="number">your mobile number</strong></p>
+      <p class="subtitle">Enter the 6-digit code sent to <strong id="sentTo">your email</strong></p>
 
       <form class="form" id="otpForm" novalidate>
         <div class="field">
@@ -40,11 +41,11 @@
 
       <p class="resend">Didn't get the code? <button type="button" class="link" id="resend" disabled>Resend</button> <span id="count"></span></p>
 
-      <p class="footer">Wrong number? <a class="link" href="signup.html">Change it</a></p>
+      <p class="footer">Wrong email? <a class="link" href="signup.html">Change it</a></p>
     </main>
   </div>
 
-  <script src="../assets/js/ui.js?v=6"></script>
+  <script src="../assets/js/ui.js?v=7"></script>
   <script>
     const form = document.getElementById('otpForm');
     const boxes = [...document.querySelectorAll('#otp input')];
@@ -52,8 +53,8 @@
     const resend = document.getElementById('resend');
     const count = document.getElementById('count');
 
-    const mobile = UI.store.get('mobile');
-    if (mobile) document.getElementById('number').textContent = mobile;
+    const email = UI.store.get('email');
+    if (email) document.getElementById('sentTo').textContent = email;
 
     const code = () => boxes.map(b => b.value).join('');
     const refresh = () => { verify.disabled = code().length !== 6; };
@@ -115,7 +116,7 @@
         return;
       }
       verify.disabled = true;
-      UI.toast('Mobile number verified', 'success');
+      UI.toast('Email verified', 'success');
       setTimeout(() => { location.href = 'login.html'; }, 1200);
     });
   </script>

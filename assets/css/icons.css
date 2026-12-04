@@ -12,7 +12,6 @@
 }
 .icon-chevron-left { --icon: url("../icons/chevron-left.svg"); }
 .icon-user { --icon: url("../icons/user.svg"); }
-.icon-device-phone-mobile { --icon: url("../icons/device-phone-mobile.svg"); }
 .icon-envelope { --icon: url("../icons/envelope.svg"); }
 .icon-lock-closed { --icon: url("../icons/lock-closed.svg"); }
 .icon-eye { --icon: url("../icons/eye.svg"); }
