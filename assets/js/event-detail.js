@@ -72,7 +72,9 @@
     const mine = me ? me + ' (You)' : 'You';
 
     const total = (event.teams ? event.teams.reduce((sum, t) => sum + t.players.length, 0) : event.players.length) + (joined ? 1 : 0);
-    text('joinedCount', total + ' / ' + event.slots);
+    const strong = document.createElement('strong');
+    strong.textContent = total;
+    $('joinedCount').replaceChildren(strong, ' / ' + event.slots);
     $('fill').style.width = Math.min(100, total / event.slots * 100) + '%';
     $('track').setAttribute('aria-valuemax', event.slots);
     $('track').setAttribute('aria-valuenow', total);
