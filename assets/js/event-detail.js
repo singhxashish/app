@@ -159,12 +159,6 @@
   else if (UI.store.get(key)) lock('Registered');
   join.addEventListener('click', () => { location.href = 'register.html?id=' + event.id; });
 
-  // Message left by the registration page
-  const flash = UI.store.get('flash');
-  if (flash) {
-    UI.store.set('flash', '');
-    UI.toast(flash, 'success');
-  }
   // A page restored with the back button must show the latest registration
   window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 })();

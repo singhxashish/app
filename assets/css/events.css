@@ -169,3 +169,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .register .info-icon .icon { width: 15px; height: 15px; }
 .register .info-main { font-size: var(--text-xs); }
 .register .infos + #fields .member:first-child { margin-top: var(--space-4); }
+
+/* Registration confirmed */
+.badge-confirmed { background: var(--success-soft); color: var(--success); }
+.register .team { margin-top: var(--space-4); }
+.player-info { flex: 1; min-width: 0; }

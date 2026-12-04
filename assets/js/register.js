@@ -5,7 +5,10 @@
   const event = EVENTS.find(e => e.id === id);
   if (!event) { location.replace('index.html'); return; }
   const detail = 'detail.html?id=' + event.id;
-  if (event.status !== 'Upcoming' || UI.store.get('joined-' + event.id)) { location.replace(detail); return; }
+  let saved = null;
+  try { saved = JSON.parse(UI.store.get('registration-' + event.id)); } catch (error) {}
+  // Without a saved registration, the form is only for upcoming tournaments not yet joined
+  if (!saved && (event.status !== 'Upcoming' || UI.store.get('joined-' + event.id))) { location.replace(detail); return; }
 
   const $ = x => document.getElementById(x);
   const form = $('regForm');
@@ -21,6 +24,49 @@
   Object.entries(info).forEach(([key, value]) => { $(key).textContent = value; });
 
   const isTeam = Boolean(event.teams);
+
+  function make(tag, className, content) {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (content !== undefined) el.textContent = content;
+    return el;
+  }
+
+  // Replaces the form with the confirmed status and the registered players
+  function showConfirmed(entry) {
+    status.textContent = 'Confirmed';
+    status.className = 'badge badge-confirmed';
+
+    const card = make('article', 'team');
+    const head = make('header', 'team-head');
+    const count = entry.players.length;
+    head.append(make('h2', 'team-name', entry.team || 'Your details'),
+      make('span', 'info-sub', count + (count === 1 ? ' player' : ' players')));
+
+    const list = make('ul', 'players');
+    entry.players.forEach(([name, role, uid], i) => {
+      const li = make('li', '');
+      const text = make('div', 'player-info');
+      text.append(make('p', 'player-name', name + (i === 0 ? ' (You)' : '')),
+        make('p', 'info-sub', (event.game === 'Valorant' ? 'Riot ID ' : 'UID ') + uid));
+      li.append(make('span', 'avatar', name.charAt(0).toUpperCase()), text);
+      if (role) li.append(make('span', 'role' + (role === 'IGL' ? ' role-lead' : ''), role));
+      list.append(li);
+    });
+
+    card.append(head, list);
+    $('fields').replaceChildren(card);
+
+    // A fresh button, so the form checks no longer control it
+    const old = form.querySelector('.book-bar .btn');
+    const done = make('button', 'btn', 'Back to Tournament');
+    done.type = 'button';
+    done.addEventListener('click', () => location.replace(detail));
+    old.replaceWith(done);
+    form.querySelector('.screen').scrollTop = 0;
+  }
+
+  if (saved) { showConfirmed(saved); return; }
   const riot = event.game === 'Valorant';
   const idLabel = riot ? 'Riot ID (name#tag)' : 'Game UID';
   const idAttrs = riot ? 'data-rule="riotId" maxlength="22"' : 'data-rule="gameUid" inputmode="numeric" maxlength="12"';
@@ -75,10 +121,11 @@
     document.activeElement.blur();
     UI.load(form.querySelector('[type=submit]'), () => {
       const players = roles.map((role, i) => [$('name' + i).value.trim(), role, $('uid' + i).value.trim()]);
-      UI.store.set('registration-' + event.id, JSON.stringify({ team: isTeam ? $('team').value.trim() : '', players }));
+      const entry = { team: isTeam ? $('team').value.trim() : '', players };
+      UI.store.set('registration-' + event.id, JSON.stringify(entry));
       UI.store.set('joined-' + event.id, '1');
-      UI.store.set('flash', 'Registration successful (demo)');
-      location.replace(detail);
+      showConfirmed(entry);
+      UI.toast('Registration successful (demo)', 'success');
     });
   });
 })();
