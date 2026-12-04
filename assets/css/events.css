@@ -168,7 +168,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .register .info-icon { width: 28px; height: 28px; }
 .register .info-icon .icon { width: 15px; height: 15px; }
 .register .info-main { font-size: var(--text-xs); }
-.register .infos + #fields .member:first-child { margin-top: var(--space-4); }
+.register #fields .member:first-child { margin-top: var(--space-4); }
 
 /* Registration confirmed */
 .confirmed { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); padding: var(--space-3); border-radius: var(--radius-sheet); background: var(--success-soft); }
@@ -183,3 +183,13 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .register .open-slot .player-name { color: var(--ink); font-weight: 600; }
 .invite-note + .member { margin-top: var(--space-4); }
 .hint { margin-top: var(--space-3); }
+
+/* Registration tabs and invitations */
+.tabs.reg-tabs { grid-template-columns: 1fr 1fr; top: calc(-1 * var(--space-3)); margin-top: 0; }
+.register .infos { border-bottom: 0; padding-bottom: var(--space-2); }
+.register .infos:has(+ .reg-tabs[hidden]) { border-bottom: 1px solid var(--line); padding-bottom: var(--space-3); }
+.tab-count { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: var(--text-xs); line-height: 18px; }
+#invitations { padding-top: var(--space-1); }
+.invite-body { padding: var(--space-3); }
+.invite-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-top: var(--space-3); }
+.invite-actions .btn { height: 38px; margin: 0; font-size: var(--text-sm); }

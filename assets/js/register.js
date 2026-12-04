@@ -63,6 +63,74 @@
     }
   }
 
+  // Invitations: the demo ones of this tournament plus the invite links opened in this browser
+  const readList = name => { try { return JSON.parse(UI.keep.get(name + '-' + event.id)) || []; } catch (error) { return []; } };
+  const writeList = (name, list) => UI.keep.set(name + '-' + event.id, JSON.stringify(list));
+  const inviteId = item => item.team + '|' + item.slot;
+  if (joining && !saved) {
+    const link = { team: inviteTeam, by: inviter, slot };
+    writeList('invites', readList('invites').filter(i => inviteId(i) !== inviteId(link)).concat(link));
+    writeList('declined', readList('declined').filter(x => x !== inviteId(link)));
+  }
+  function openInvites() {
+    const declined = readList('declined');
+    const all = new Map((event.invites || []).concat(readList('invites')).map(i => [inviteId(i), i]));
+    return [...all.values()].filter(i => !declined.includes(inviteId(i)) && i.slot > 0 && i.slot < roles.length);
+  }
+
+  function inviteCard(item) {
+    const card = make('article', 'team');
+    const head = make('header', 'team-head');
+    head.append(make('h3', 'team-name', item.team), make('span', 'role', roles[item.slot]));
+    const body = make('div', 'invite-body');
+    const actions = make('div', 'invite-actions');
+    const decline = make('button', 'btn btn-outline', 'Decline');
+    const accept = make('button', 'btn', 'Accept');
+    decline.type = accept.type = 'button';
+    decline.addEventListener('click', () => {
+      writeList('declined', readList('declined').concat(inviteId(item)));
+      showInvites();
+      UI.toast('Invitation declined');
+    });
+    // Accepting opens the join form, the same one an invite link opens
+    accept.addEventListener('click', () => {
+      location.href = 'register.html?' + new URLSearchParams({ id: event.id, team: item.team, slot: item.slot, by: item.by });
+    });
+    actions.append(decline, accept);
+    body.append(make('p', 'info-sub', item.by ? 'Invited by ' + item.by : 'You are invited to this team'), actions);
+    card.append(head, body);
+    return card;
+  }
+
+  function showInvites() {
+    const items = saved || event.status !== 'Upcoming' ? [] : openInvites();
+    const message = saved ? 'You are already in a team for this tournament.' : 'No invitations yet.';
+    $('invitations').replaceChildren(...(items.length ? items.map(inviteCard) : [make('p', 'empty', message)]));
+    $('inviteCount').textContent = items.length;
+    $('inviteCount').hidden = !items.length;
+  }
+
+  const tabs = [$('tab-team'), $('tab-invites')];
+  function openTab(tab) {
+    tabs.forEach(t => {
+      t.setAttribute('aria-selected', t === tab);
+      $(t.getAttribute('aria-controls')).hidden = t !== tab;
+    });
+    const bar = form.querySelector('.book-bar');
+    if (bar) bar.hidden = tab !== tabs[0];
+    document.activeElement.blur();
+    form.querySelector('.screen').scrollTop = 0;
+  }
+  tabs.forEach(tab => tab.addEventListener('click', () => openTab(tab)));
+
+  // Team modes get the two tabs; the first one is renamed once there is a team
+  function showTabs(label) {
+    if (!isTeam) return;
+    tabs[0].textContent = label;
+    $('regTabs').hidden = false;
+    showInvites();
+  }
+
   // Replaces the form with the registration state and the team.
   // The badge at the top keeps showing the tournament's own status.
   let viewer = null;
@@ -114,12 +182,14 @@
     $('fields').replaceChildren(state, card);
     // Nothing left to submit; the back button on the cover leads to the tournament
     form.querySelector('.book-bar')?.remove();
+    $('back').href = detail;
+    showTabs('My Team');
   }
 
   // Another tab of this browser changed the team (an invited player joined)
   window.addEventListener('storage', e => {
     const entry = e.key === key && viewer !== null && load();
-    if (entry) showTeam(entry, viewer);
+    if (entry) { saved = entry; showTeam(entry, viewer); }
   });
 
   if (saved && !joining) {
@@ -186,6 +256,14 @@
 
   Validate.watch(form);
 
+  if (joining) {
+    // Going back from the join form returns to the invitations
+    if (!saved) $('back').href = 'register.html?id=' + event.id + '&tab=invites';
+  } else {
+    showTabs('Create Team');
+    if (isTeam && params.get('tab') === 'invites') openTab(tabs[1]);
+  }
+
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!Validate.form(form)) return;
@@ -201,6 +279,7 @@
       }
       entry.players[mine] = me;
       save(entry);
+      saved = entry;
       showTeam(entry, mine);
       form.querySelector('.screen').scrollTop = 0;
       UI.toast(joining ? 'You joined the team (demo)' : isTeam ? 'Team created. Invite your players' : 'Registration successful (demo)', 'success');

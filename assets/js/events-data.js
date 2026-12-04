@@ -10,7 +10,8 @@ const EVENTS = [
       { name: 'Desert Kings', players: [['SandStorm', 'IGL'], ['QuickScope', 'Rusher'], ['Medic07', 'Sniper'], ['Falcon', 'Support']] }
     ],
     id: 'TRN-1001',
-    prizes: [25000, 15000, 7000, 3000], title: 'Winter Squad Showdown', game: 'BGMI', mode: 'Squad', map: 'Erangel', startTime: '2026-12-19T18:00:00+05:30', prizePool: 50000, status: 'Upcoming', image: 'target', featured: true },
+    prizes: [25000, 15000, 7000, 3000], title: 'Winter Squad Showdown', game: 'BGMI', mode: 'Squad', map: 'Erangel', startTime: '2026-12-19T18:00:00+05:30', prizePool: 50000, status: 'Upcoming', image: 'target', featured: true,
+    invites: [{ team: 'Iron Hawks', by: 'Dev', slot: 2 }, { team: 'Zone Breakers', by: 'Meera', slot: 1 }] },
   { about: 'A fast duo cup on Bermuda. Grab your partner and play for the top spot.',
     slots: 48, roles: ['IGL', 'Rusher'],
     teams: [
@@ -19,7 +20,8 @@ const EVENTS = [
       { name: 'Sky Hawks', players: [['HawkEye', 'IGL'], ['SwiftFox', 'Rusher']] }
     ],
     id: 'TRN-1002',
-    prizes: [8000, 5000, 2000], title: 'Duo Rush Cup', game: 'Free Fire', mode: 'Duo', map: 'Bermuda', startTime: '2026-12-13T20:00:00+05:30', prizePool: 15000, status: 'Upcoming', image: 'zone' },
+    prizes: [8000, 5000, 2000], title: 'Duo Rush Cup', game: 'Free Fire', mode: 'Duo', map: 'Bermuda', startTime: '2026-12-13T20:00:00+05:30', prizePool: 15000, status: 'Upcoming', image: 'zone',
+    invites: [{ team: 'Rush Mates', by: 'Sahil', slot: 1 }] },
   { about: 'Five-versus-five tactical matches on Ascent, played live tonight.',
     slots: 40, roles: ['IGL', 'Duelist', 'Controller', 'Sentinel', 'Initiator'],
     teams: [
