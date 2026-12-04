@@ -238,3 +238,5 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 /* Explore: cover, search, status tabs and the list */
 .screen.explore { display: block; }
 .explore .tabs + #list { margin-top: var(--space-3); }
+.explore .card-art .badge { position: absolute; top: var(--space-3); right: var(--space-3); margin: 0; }
+.explore .card-art { height: auto; aspect-ratio: 2 / 1; }

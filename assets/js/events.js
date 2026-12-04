@@ -20,9 +20,9 @@
   const { icon, art, startTime } = EventUI;
   const prize = e => EventUI.prize(e);
   const status = e => '<span class="state state-' + e.status.toLowerCase() + '">' + e.status + '</span>';
-  const bigCard = e => `
+  const bigCard = (e, withStatus) => `
     <article class="card card-big" data-event="${e.id}">
-      <div class="card-art"><img src="${art(e)}" alt=""><span class="tag">${e.game}</span></div>
+      <div class="card-art"><img src="${art(e)}" alt=""><span class="tag">${e.game}</span>${withStatus ? EventUI.badge(e) : ''}</div>
       <div class="card-body">
         <h3 class="card-title">${e.title}</h3>
         <p class="meta">${icon('clock')}${startTime(e)}</p>
@@ -54,7 +54,8 @@
       featured.hidden = !top;
       featured.querySelector('.slot').innerHTML = top ? bigCard(top) : '';
     }
-    list.querySelector('.slot').innerHTML = rest.map(rowCard).join('');
+    // Explore shows every tournament with its large cover and status; Home uses compact rows
+    list.querySelector('.slot').innerHTML = rest.map(e => group ? bigCard(e, true) : rowCard(e)).join('');
     list.hidden = !rest.length;
     empty.hidden = found.length > 0;
   }
