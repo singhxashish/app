@@ -14,6 +14,7 @@
   --line: #ECEFF4;
   --soft: #F7F8FB;
   --white: #FFFFFF;
+  --outline: #D5DAE3; /* input border: darker than --line so the label notch is visible */
 
   --font: "Chakra Petch", sans-serif;
   --text-xs: 12px;
@@ -31,6 +32,6 @@
   --radius: 6px;
   --radius-sheet: 12px;
   --control-height: 44px;
-  --field-height: 52px;
+  --field-height: 48px;
   --app-width: 390px;
 }

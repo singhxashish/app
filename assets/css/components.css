@@ -59,9 +59,9 @@
 /* Icons */
 .icon { width: 18px; height: 18px; }
 
-/* Fields with floating label */
-.form { margin-top: var(--space-4); }
-.field { margin-bottom: var(--space-2); }
+/* Outlined fields: the label floats up and sits on the border line */
+.form { margin-top: var(--space-5); }
+.field { margin-bottom: var(--space-3); }
 .control {
   position: relative;
   display: flex;
@@ -69,31 +69,35 @@
   gap: var(--space-2);
   height: var(--field-height);
   padding: 0 var(--space-3);
-  background: var(--soft);
-  border: 1px solid var(--line);
+  background: var(--white);
+  border: 1px solid var(--outline);
   border-radius: var(--radius);
 }
 .control > .icon { color: var(--muted); }
-.control input { flex: 1; min-width: 0; height: 100%; padding-top: 15px; }
+.control input { flex: 1; min-width: 0; height: 100%; }
 .label {
   position: absolute;
-  left: calc(var(--space-3) + 18px + var(--space-2));
+  left: calc(var(--space-3) + 18px + var(--space-2) - 4px);
   top: 50%;
   transform: translateY(-50%);
+  padding: 0 4px;
+  background: var(--white);
   color: var(--muted);
   font-size: var(--text-md);
-  line-height: 1;
+  line-height: 1.2;
+  white-space: nowrap;
   pointer-events: none;
-  transition: top .15s, transform .15s, font-size .15s;
+  transition: top .15s, left .15s, font-size .15s;
 }
 .control input:focus ~ .label,
 .control input:not(:placeholder-shown) ~ .label,
 .control input:-webkit-autofill ~ .label {
-  top: 9px;
-  transform: none;
+  top: -.5px;
+  left: var(--space-2);
   font-size: var(--text-xs);
 }
-.control:focus-within { border-color: var(--accent); background: var(--white); }
+/* 1px border plus a 1px inner line: thicker when focused, without moving anything */
+.control:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 .5px var(--accent); }
 .control:focus-within > .icon,
 .control input:focus ~ .label { color: var(--accent); }
 
@@ -123,7 +127,8 @@
   mask: url("../icons/exclamation-circle.svg") center / contain no-repeat;
 }
 .invalid .error { display: flex; }
-.invalid .control, .invalid .otp input { border-color: var(--danger); background: var(--danger-soft); }
+.invalid .control { border-color: var(--danger); box-shadow: none; }
+.invalid .otp input { border-color: var(--danger); background: var(--danger-soft); }
 .invalid .control > .icon, .invalid .control input ~ .label { color: var(--danger); }
 .invalid .box { border-color: var(--danger); }
 
@@ -142,7 +147,7 @@
   font-weight: 600;
 }
 .btn:disabled { opacity: .5; }
-.btn-outline { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
+.btn-outline { background: var(--white); color: var(--ink); border: 1px solid var(--outline); }
 .link { color: var(--accent); font-weight: 600; font-size: var(--text-sm); }
 .link:disabled { color: var(--muted); }
 .row-end { display: flex; justify-content: flex-end; }
@@ -227,7 +232,9 @@
   .cover { height: 64px; }
   .cover-back { top: calc(var(--space-2) + env(safe-area-inset-top)); }
   .cover-logo { bottom: 24px; }
-  .field { margin-bottom: var(--space-1); }
+  :root { --field-height: 46px; }
+  .form { margin-top: var(--space-4); }
+  .field { margin-bottom: 9px; }
   .footer { padding-top: var(--space-2); }
 }
 /* Keyboard open: give the form the room */
