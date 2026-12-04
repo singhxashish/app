@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#FFFFFF">
   <title>Tournament details</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=21">
-  <link rel="stylesheet" href="../assets/css/base.css?v=21">
-  <link rel="stylesheet" href="../assets/css/components.css?v=21">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=21">
-  <link rel="stylesheet" href="../assets/css/events.css?v=21">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=22">
+  <link rel="stylesheet" href="../assets/css/base.css?v=22">
+  <link rel="stylesheet" href="../assets/css/components.css?v=22">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=22">
+  <link rel="stylesheet" href="../assets/css/events.css?v=22">
 </head>
 <body>
   <div class="app">
@@ -19,7 +19,6 @@
       <a class="hero-btn hero-back" href="index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
       <div class="hero-actions">
         <button type="button" class="hero-btn" id="share" aria-label="Share tournament"><span class="icon icon-share" aria-hidden="true"></span></button>
-        <button type="button" class="hero-btn" id="save" aria-label="Save tournament" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
       </div>
     </header>
 
@@ -55,7 +54,11 @@
         <button type="button" class="tab-btn" role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="false">Rules</button>
         <button type="button" class="tab-btn" role="tab" id="tab-players" aria-controls="panel-players" aria-selected="false">Players</button>
       </div>
-      <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about"><p class="about" id="about"></p></section>
+      <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+        <p class="about" id="about"></p>
+        <h2 class="section-title">Prize pool breakdown</h2>
+        <ul class="prizes" id="prizes"></ul>
+      </section>
       <section class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden><ul class="highlights" id="rules"></ul></section>
       <section class="panel" id="panel-players" role="tabpanel" aria-labelledby="tab-players" hidden>
         <p class="info-sub" id="count"></p>
@@ -72,8 +75,8 @@
     </footer>
   </div>
 
-  <script src="../assets/js/ui.js?v=21"></script>
-  <script src="../assets/js/events-data.js?v=21"></script>
-  <script src="../assets/js/event-detail.js?v=21"></script>
+  <script src="../assets/js/ui.js?v=22"></script>
+  <script src="../assets/js/events-data.js?v=22"></script>
+  <script src="../assets/js/event-detail.js?v=22"></script>
 </body>
 </html>

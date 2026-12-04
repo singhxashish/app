@@ -21,6 +21,15 @@
   text('prize', EventUI.prize(event));
   text('about', event.about);
 
+  const ranks = ['1st', '2nd', '3rd'];
+  event.prizes.forEach((amount, i) => {
+    const rank = ranks[i] || (i + 1) + 'th';
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="rank">' + (i + 1) + '</span><span class="rank-name">' + rank +
+      ' place</span><span class="rank-prize">' + EventUI.money(amount) + '</span>';
+    $('prizes').append(li);
+  });
+
   RULES.forEach(rule => {
     const li = document.createElement('li');
     li.innerHTML = EventUI.icon('check');
@@ -69,15 +78,6 @@
       UI.toast('Could not copy the ID', 'error');
     }
   });
-
-  const save = $('save');
-  const paint = () => {
-    const on = EventUI.saved().has(event.id);
-    save.setAttribute('aria-pressed', on);
-    save.innerHTML = EventUI.icon(on ? 'heart-solid' : 'heart');
-  };
-  save.addEventListener('click', () => { EventUI.toggleSaved(event.id); paint(); });
-  paint();
 
   $('share').addEventListener('click', async () => {
     try {
