@@ -2,7 +2,7 @@
 .screen.faqs { display: block; }
 .faq-list { list-style: none; margin-top: var(--space-4); }
 .faq { border: 1px solid var(--line); border-radius: var(--radius-sheet); }
-.faq + .faq { margin-top: var(--space-3); }
+.faq:not([hidden]) ~ .faq { margin-top: var(--space-3); }
 .faq-q { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--field-height); padding: var(--space-3); background: transparent; text-align: left; font-size: var(--text-sm); font-weight: 600; line-height: 1.4; }
 .faq-q > span:first-child { flex: 1; }
 .faq-q .icon { flex: none; width: 16px; height: 16px; color: var(--muted); transition: transform .2s; }
@@ -15,3 +15,9 @@
 .contact-title { font-size: var(--text-md); font-weight: 600; }
 .contact-text { color: var(--body); font-size: var(--text-sm); }
 .contact .btn { display: flex; align-items: center; justify-content: center; margin-top: var(--space-3); }
+
+/* Category tabs: underline style, sliding sideways on narrow phones, staying on top while scrolling */
+.faq-tabs { position: sticky; z-index: 1; top: calc(-1 * var(--space-4)); display: flex; margin: var(--space-3) calc(-1 * var(--space-5)) 0; padding: 0 var(--space-3); border-bottom: 1px solid var(--line); background: var(--white); overflow-x: auto; scrollbar-width: none; }
+.faq-tabs::-webkit-scrollbar { display: none; }
+.faq-tab { flex: 1 0 auto; height: 44px; padding: 0 var(--space-2); border-bottom: 2px solid transparent; background: transparent; color: var(--body); font-size: var(--text-sm); font-weight: 600; }
+.faq-tab[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--accent); }

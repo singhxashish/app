@@ -6,49 +6,57 @@
   <meta name="theme-color" content="#2563EB">
   <title>FAQs</title>
   <link rel="icon" href="assets/images/logo.svg">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=63">
-  <link rel="stylesheet" href="assets/css/base.css?v=63">
-  <link rel="stylesheet" href="assets/css/components.css?v=63">
-  <link rel="stylesheet" href="assets/css/icons.css?v=63">
-  <link rel="stylesheet" href="assets/css/faqs.css?v=63">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=64">
+  <link rel="stylesheet" href="assets/css/base.css?v=64">
+  <link rel="stylesheet" href="assets/css/components.css?v=64">
+  <link rel="stylesheet" href="assets/css/icons.css?v=64">
+  <link rel="stylesheet" href="assets/css/faqs.css?v=64">
 </head>
 <body>
   <div class="app">
     <header class="cover">
       <a class="cover-back" href="profile/index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
-      <img class="cover-logo" src="assets/images/logo-light.svg?v=63" alt="">
+      <img class="cover-logo" src="assets/images/logo-light.svg?v=64" alt="">
     </header>
 
     <main class="screen sheet faqs">
       <h1 class="title">FAQs</h1>
       <p class="subtitle">Quick answers to common questions.</p>
 
+      <div class="faq-tabs" id="tabs" role="group" aria-label="FAQ categories" data-scroll-x>
+        <button type="button" class="faq-tab" aria-pressed="true">All</button>
+        <button type="button" class="faq-tab" aria-pressed="false">Registration</button>
+        <button type="button" class="faq-tab" aria-pressed="false">Team</button>
+        <button type="button" class="faq-tab" aria-pressed="false">Match</button>
+        <button type="button" class="faq-tab" aria-pressed="false">Account</button>
+      </div>
+
       <ul class="faq-list">
-        <li class="faq">
+        <li class="faq" data-category="Registration">
           <button type="button" class="faq-q" aria-expanded="false" aria-controls="a0"><span>How do I register for a tournament?</span><span class="icon icon-chevron-down" aria-hidden="true"></span></button>
           <p class="faq-a" id="a0" hidden>Open an upcoming tournament and tap Register Now. Fill in your in-game details and submit.</p>
         </li>
-        <li class="faq">
+        <li class="faq" data-category="Team">
           <button type="button" class="faq-q" aria-expanded="false" aria-controls="a1"><span>How do I create a team?</span><span class="icon icon-chevron-down" aria-hidden="true"></span></button>
           <p class="faq-a" id="a1" hidden>On the registration page, enter your team name and your own in-game name and UID, then tap Create Team. You become the IGL.</p>
         </li>
-        <li class="faq">
+        <li class="faq" data-category="Team">
           <button type="button" class="faq-q" aria-expanded="false" aria-controls="a2"><span>How do my teammates join?</span><span class="icon icon-chevron-down" aria-hidden="true"></span></button>
           <p class="faq-a" id="a2" hidden>The IGL taps Invite next to an empty role and shares the link. Each player accepts and fills in their own details.</p>
         </li>
-        <li class="faq">
+        <li class="faq" data-category="Registration">
           <button type="button" class="faq-q" aria-expanded="false" aria-controls="a3"><span>When is my registration confirmed?</span><span class="icon icon-chevron-down" aria-hidden="true"></span></button>
           <p class="faq-a" id="a3" hidden>Solo players are confirmed right away. A team is confirmed once every role has been filled.</p>
         </li>
-        <li class="faq">
+        <li class="faq" data-category="Match">
           <button type="button" class="faq-q" aria-expanded="false" aria-controls="a4"><span>Where do I find the Room ID and Key?</span><span class="icon icon-chevron-down" aria-hidden="true"></span></button>
           <p class="faq-a" id="a4" hidden>They appear on your team page 15 minutes before the match starts. Only confirmed players can see them.</p>
         </li>
-        <li class="faq">
+        <li class="faq" data-category="Match">
           <button type="button" class="faq-q" aria-expanded="false" aria-controls="a5"><span>Where can I see the results?</span><span class="icon icon-chevron-down" aria-hidden="true"></span></button>
           <p class="faq-a" id="a5" hidden>Open a completed tournament and tap View Results.</p>
         </li>
-        <li class="faq">
+        <li class="faq" data-category="Account">
           <button type="button" class="faq-q" aria-expanded="false" aria-controls="a6"><span>How do I change my password?</span><span class="icon icon-chevron-down" aria-hidden="true"></span></button>
           <p class="faq-a" id="a6" hidden>Go to Profile, tap Edit profile and use the Change password section.</p>
         </li>
@@ -62,7 +70,7 @@
     </main>
   </div>
 
-  <script src="assets/js/ui.js?v=63"></script>
-  <script src="assets/js/faqs.js?v=63"></script>
+  <script src="assets/js/ui.js?v=64"></script>
+  <script src="assets/js/faqs.js?v=64"></script>
 </body>
 </html>
