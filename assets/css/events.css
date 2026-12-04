@@ -149,3 +149,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .member-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
 .member-title { font-size: var(--text-md); font-weight: 600; }
 .register #termsField { margin-top: var(--space-4); }
+
+/* Registration: shorter cover that still shows the whole art */
+.hero.hero-small { height: 108px; }
+.hero.hero-small img { object-fit: contain; }
+@media (max-height: 480px) {
+  .hero.hero-small { height: 58px; }
+}

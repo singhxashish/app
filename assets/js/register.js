@@ -11,9 +11,14 @@
   const form = $('regForm');
   $('back').href = detail;
   $('art').src = EventUI.art(event);
-  $('title').textContent = event.title;
-  $('facts').textContent = [event.game, event.mode, event.map].join(' \u00B7 ');
-  $('when').textContent = EventUI.date(event) + ' \u00B7 ' + EventUI.time(event);
+  // The whole cover art stays visible, so the space around it takes the art's own colour
+  $('cover').style.background = { target: '#2563EB', zone: '#0B1220', shield: '#1D4ED8', cup: '#0B1220' }[event.image];
+  const status = $('status');
+  status.textContent = event.status;
+  status.className = 'badge badge-' + event.status.toLowerCase();
+  const info = { title: event.title, game: event.game, mode: event.mode, map: event.map,
+    pool: EventUI.prize(event), date: EventUI.date(event), time: EventUI.time(event) };
+  Object.entries(info).forEach(([key, value]) => { $(key).textContent = value; });
 
   const isTeam = Boolean(event.teams);
   const riot = event.game === 'Valorant';
