@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#ffffff">
   <title>Sign up</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=10">
-  <link rel="stylesheet" href="../assets/css/base.css?v=10">
-  <link rel="stylesheet" href="../assets/css/components.css?v=10">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=10">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=11">
+  <link rel="stylesheet" href="../assets/css/base.css?v=11">
+  <link rel="stylesheet" href="../assets/css/components.css?v=11">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=11">
 </head>
 <body>
   <div class="app">
     <header class="cover">
       <a class="cover-back" href="login.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
-      <img class="cover-logo" src="../assets/images/logo-light.svg?v=10" alt="">
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=11" alt="">
     </header>
 
     <main class="screen sheet">
@@ -24,35 +24,35 @@
 
       <form class="form" id="signupForm" novalidate>
         <div class="field">
-          <label class="label" for="name">Name</label>
           <div class="control">
             <span class="icon icon-user" aria-hidden="true"></span>
-            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" data-rule="name">
+            <input id="name" name="name" type="text" autocomplete="name" data-rule="name" placeholder=" ">
+            <label class="label" for="name">Name</label>
           </div>
           <p class="error" role="alert"></p>
         </div>
         <div class="field">
-          <label class="label" for="email">Email</label>
           <div class="control">
             <span class="icon icon-envelope" aria-hidden="true"></span>
-            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" data-rule="email">
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-rule="email" placeholder=" ">
+            <label class="label" for="email">Email</label>
           </div>
           <p class="error" role="alert"></p>
         </div>
         <div class="field">
-          <label class="label" for="password">Password</label>
           <div class="control">
             <span class="icon icon-lock-closed" aria-hidden="true"></span>
-            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" data-rule="password">
+            <input id="password" name="password" type="password" autocomplete="new-password" data-rule="password" placeholder=" ">
+            <label class="label" for="password">Password</label>
             <button type="button" class="icon-btn" data-toggle-password aria-label="Show password" aria-pressed="false"><span class="icon icon-eye-slash" aria-hidden="true"></span><span class="icon icon-eye" aria-hidden="true"></span></button>
           </div>
           <p class="error" role="alert"></p>
         </div>
         <div class="field">
-          <label class="label" for="confirm">Confirm password</label>
           <div class="control">
             <span class="icon icon-lock-closed" aria-hidden="true"></span>
-            <input id="confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter password" data-rule="confirm">
+            <input id="confirm" name="confirm" type="password" autocomplete="new-password" data-rule="confirm" placeholder=" ">
+            <label class="label" for="confirm">Confirm password</label>
             <button type="button" class="icon-btn" data-toggle-password aria-label="Show password" aria-pressed="false"><span class="icon icon-eye-slash" aria-hidden="true"></span><span class="icon icon-eye" aria-hidden="true"></span></button>
           </div>
           <p class="error" role="alert"></p>
@@ -75,8 +75,8 @@
     </main>
   </div>
 
-  <script src="../assets/js/ui.js?v=10"></script>
-  <script src="../assets/js/validate.js?v=10"></script>
+  <script src="../assets/js/ui.js?v=11"></script>
+  <script src="../assets/js/validate.js?v=11"></script>
   <script>
     const form = document.getElementById('signupForm');
     const terms = document.getElementById('terms');

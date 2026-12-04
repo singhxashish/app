@@ -19,7 +19,7 @@
   --text-xs: 12px;
   --text-sm: 13px;
   --text-md: 15px;
-  --text-xl: 18px;
+  --text-title: 22px;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -31,5 +31,6 @@
   --radius: 6px;
   --radius-sheet: 12px;
   --control-height: 44px;
+  --field-height: 52px;
   --app-width: 390px;
 }
