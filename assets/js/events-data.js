@@ -32,7 +32,11 @@ const EVENTS = [
       { name: 'Zero Hour', players: [['Onyx', 'IGL'], ['Blink', 'Duelist'], ['Haze', 'Controller'], ['Warden', 'Sentinel'], ['Pulse', 'Initiator']] }
     ],
     id: 'TRN-1003',
-    prizes: [15000, 7000, 3000], title: 'Tactical Night League', game: 'Valorant', mode: '5v5', map: 'Ascent', startTime: '2026-12-04T20:30:00+05:30', prizePool: 25000, status: 'Ongoing', image: 'shield' },
+    prizes: [15000, 7000, 3000], title: 'Tactical Night League', game: 'Valorant', mode: '5v5', map: 'Ascent', startTime: '2026-12-04T20:30:00+05:30', prizePool: 25000, status: 'Ongoing', image: 'shield',
+    // Demo values: the user's team in this live match, so the room credentials can be seen
+    room: { id: '63058214', key: 'NIGHT7' },
+    demoEntry: { team: 'Night Owls', mine: 0, players: [['Ashish', 'IGL', 'Ashish#IN01'], ['Viper', 'Duelist', 'Viper#4521'],
+      ['Mist', 'Controller', 'Mist#7788'], ['Sage', 'Sentinel', 'Sage#1290'], ['Flint', 'Initiator', 'Flint#3345']] } },
   { about: 'Solo players dropped into Miramar. Only the best survivor takes the series.',
     slots: 100, players: ['LoneStar','DesertFox','Hawk','Viper','Ranger','Ghost','Falcon','Storm'],
     // Final standings, best first. Prizes go to the ranks in order
@@ -69,6 +73,10 @@ const EventUI = {
   money: amount => amount.toLocaleString('en-IN'),
   prize(e) { return this.money(e.prizePool); },
   art: e => '../assets/images/events/' + e.image + '.svg',
+  // The user's own registration for a tournament, or null
+  registration(e) {
+    try { return JSON.parse(UI.keep.get('registration-' + e.id)) || e.demoEntry || null; } catch (error) { return e.demoEntry || null; }
+  },
   // The ID chip: after copying, it shows a green check for a moment
   copyId(button, id) {
     let timer;

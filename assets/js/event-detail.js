@@ -76,10 +76,9 @@
   }
 
   function showPlayers() {
-    const joined = Boolean(UI.keep.get('joined-' + event.id));
+    const entry = EventUI.registration(event);
+    const joined = Boolean(entry || UI.keep.get('joined-' + event.id));
     const me = UI.store.get('name');
-    let entry = null;
-    try { entry = JSON.parse(UI.keep.get('registration-' + event.id)); } catch (error) {}
     const own = entry ? entry.mine || 0 : 0;
     const mine = entry ? entry.players[own][0] + ' (You)' : me ? me + ' (You)' : 'You';
 
@@ -134,17 +133,31 @@
     }
   });
 
-  // Registration is open only for upcoming tournaments; completed ones lead to the results.
+  // The buttons follow the tournament status:
+  // Upcoming: Register Now / View Team, Ongoing: View Room Credentials and Watch Stream, Completed: View Results
   const join = $('join');
+  const stream = $('stream');
+  const registered = Boolean(EventUI.registration(event) || UI.keep.get('joined-' + event.id));
+  let target = 'register.html?id=' + event.id;
   const lock = label => { join.disabled = true; join.textContent = label; };
-  if (event.status === 'Ongoing') lock('Match is live');
-  else if (event.results && event.status === 'Completed') join.textContent = 'View Results';
-  else if (event.status !== 'Upcoming') lock(event.status);
-  else if (UI.keep.get('joined-' + event.id)) join.textContent = event.teams ? 'View Team' : 'View Registration';
-  join.addEventListener('click', () => {
-    location.href = (event.status === 'Completed' ? 'result.html?id=' : 'register.html?id=') + event.id;
-  });
-
+  if (event.status === 'Upcoming') {
+    if (registered) join.textContent = event.teams ? 'View Team' : 'View Registration';
+  } else if (event.status === 'Ongoing') {
+    stream.hidden = false;
+    // Room credentials are only for registered players
+    if (EventUI.registration(event)) {
+      join.textContent = 'View Room Credentials';
+      join.parentElement.classList.add('two');
+    } else {
+      join.hidden = true;
+      stream.classList.remove('btn-outline');
+    }
+  } else if (event.status === 'Completed' && event.results) {
+    join.textContent = 'View Results';
+    target = 'result.html?id=' + event.id;
+  } else lock(event.status);
+  join.addEventListener('click', () => { location.href = target; });
+  stream.addEventListener('click', () => UI.toast('Live stream coming soon'));
   // A page restored with the back button must show the latest registration
   window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 })();

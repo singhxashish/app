@@ -10,7 +10,7 @@
   const isTeam = Boolean(event.teams);
   const roles = isTeam ? event.roles : [''];
   const key = 'registration-' + event.id;
-  const load = () => { try { return JSON.parse(UI.keep.get(key)); } catch (error) { return null; } };
+  const load = () => EventUI.registration(event);
   const save = entry => { UI.keep.set(key, JSON.stringify(entry)); UI.keep.set('joined-' + event.id, '1'); };
   let saved = load();
 
