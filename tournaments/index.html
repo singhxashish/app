@@ -3,37 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#FFFFFF">
-  <title>Tournaments</title>
+  <meta name="theme-color" content="#2563EB">
+  <title>Explore</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=67">
-  <link rel="stylesheet" href="../assets/css/base.css?v=67">
-  <link rel="stylesheet" href="../assets/css/components.css?v=67">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=67">
-  <link rel="stylesheet" href="../assets/css/events.css?v=67">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=68">
+  <link rel="stylesheet" href="../assets/css/base.css?v=68">
+  <link rel="stylesheet" href="../assets/css/components.css?v=68">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=68">
+  <link rel="stylesheet" href="../assets/css/events.css?v=68">
 </head>
 <body>
   <div class="app">
-    <header class="home-bar">
-      <div class="home-hello">
-        <p class="hello">Browse and join</p>
-        <h1 class="home-title">All tournaments</h1>
-      </div>
-      <a class="bell" href="../announcements.html" aria-label="Announcements"><span class="icon icon-bell" aria-hidden="true"></span></a>
+    <header class="cover">
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=68" alt="">
     </header>
 
-    <main class="screen home">
+    <main class="screen sheet explore">
       <label class="search">
         <span class="icon icon-magnifying-glass" aria-hidden="true"></span>
         <input id="search" type="search" placeholder="Search tournament, game or map" aria-label="Search tournaments" autocomplete="off" enterkeyhint="search">
         <button type="button" class="clear" data-clear aria-label="Clear search" hidden><span class="icon icon-x-mark" aria-hidden="true"></span></button>
       </label>
 
-      <div class="chips" id="chips" data-scroll-x>
-        <button type="button" class="chip" aria-pressed="true">All</button>
-        <button type="button" class="chip" aria-pressed="false">BGMI</button>
-        <button type="button" class="chip" aria-pressed="false">Free Fire</button>
-        <button type="button" class="chip" aria-pressed="false">Valorant</button>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" data-group="Ongoing" aria-selected="true">Ongoing</button>
+        <button type="button" class="tab-btn" role="tab" data-group="Upcoming" aria-selected="false">Upcoming</button>
+        <button type="button" class="tab-btn" role="tab" data-group="Ended" aria-selected="false">Ended</button>
       </div>
 
       <section id="list">
@@ -51,8 +46,8 @@
     </nav>
   </div>
 
-  <script src="../assets/js/ui.js?v=67"></script>
-  <script src="../assets/js/events-data.js?v=67"></script>
-  <script src="../assets/js/events.js?v=67"></script>
+  <script src="../assets/js/ui.js?v=68"></script>
+  <script src="../assets/js/events-data.js?v=68"></script>
+  <script src="../assets/js/events.js?v=68"></script>
 </body>
 </html>

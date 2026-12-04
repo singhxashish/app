@@ -1,4 +1,4 @@
-/* Home page and tournament list: greeting, search and game filter.
+/* Home page (greeting, search, game filter) and Explore page (search, status tabs).
    <body data-base> is the way from the page to the tournaments folder. */
 (() => {
   const list = document.getElementById('list');
@@ -6,6 +6,11 @@
   const empty = document.getElementById('empty');
   const search = document.getElementById('search');
   let category = 'All';
+  // Explore only: the status tabs. The chosen one is remembered for the way back
+  const tabs = [...document.querySelectorAll('[data-group]')];
+  const GROUPS = { Ongoing: ['Ongoing'], Upcoming: ['Upcoming'], Ended: ['Completed', 'Cancelled'] };
+  const remembered = UI.store.get('exploreTab');
+  let group = tabs.length ? (GROUPS[remembered] ? remembered : 'Ongoing') : '';
 
   const name = (UI.store.get('name') || '').trim().split(' ')[0];
   const hello = document.getElementById('hello');
@@ -40,6 +45,7 @@
     const q = search.value.trim().toLowerCase();
     const found = EVENTS.filter(e =>
       (category === 'All' || e.game === category) &&
+      (!group || GROUPS[group].includes(e.status)) &&
       [e.id, e.title, e.game, e.mode, e.map].join(' ').toLowerCase().includes(q));
     const top = featured && category === 'All' && !q ? found.find(e => e.featured) : null;
     const rest = found.filter(e => e !== top);
@@ -55,7 +61,16 @@
 
   search.addEventListener('input', render);
 
-  document.getElementById('chips').addEventListener('click', e => {
+  const showTab = () => tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.group === group)));
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    group = tab.dataset.group;
+    UI.store.set('exploreTab', group);
+    showTab();
+    render();
+  }));
+  showTab();
+
+  document.getElementById('chips')?.addEventListener('click', e => {
     const chip = e.target.closest('.chip');
     if (!chip) return;
     category = chip.textContent;
