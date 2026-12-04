@@ -62,12 +62,8 @@
     card.append(head, list);
     $('fields').replaceChildren(confirmed, card);
 
-    // A fresh button, so the form checks no longer control it
-    const old = form.querySelector('.book-bar .btn');
-    const done = make('button', 'btn', 'Back to Tournament');
-    done.type = 'button';
-    done.addEventListener('click', () => location.replace(detail));
-    old.replaceWith(done);
+    // Nothing left to submit; the back button on the cover leads to the tournament
+    form.querySelector('.book-bar').remove();
     form.querySelector('.screen').scrollTop = 0;
   }
 
