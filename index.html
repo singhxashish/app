@@ -1,54 +1,65 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Website</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            max-width: 400px;
-            margin: auto;
-        }
-
-        button {
-            background: #0891b2;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Home</title>
+  <link rel="icon" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=67">
+  <link rel="stylesheet" href="assets/css/base.css?v=67">
+  <link rel="stylesheet" href="assets/css/components.css?v=67">
+  <link rel="stylesheet" href="assets/css/icons.css?v=67">
+  <link rel="stylesheet" href="assets/css/events.css?v=67">
 </head>
-<body>
+<body data-base="tournaments/">
+  <div class="app">
+    <header class="home-bar">
+      <img class="home-logo" src="assets/images/logo.svg?v=67" alt="">
+      <div class="home-hello">
+        <p class="hello" id="hello">Welcome</p>
+        <h1 class="home-title">Tournaments</h1>
+      </div>
+      <a class="bell" href="announcements.html" aria-label="Announcements"><span class="icon icon-bell" aria-hidden="true"></span></a>
+    </header>
 
-    <div class="card">
-        <h1>Hello, GitHub! 👋</h1>
-        <p>My first website is live.</p>
-        <button onclick="showMessage()">
-            Click Me
-        </button>
-        <p id="message"></p>
-    </div>
+    <main class="screen home">
+      <label class="search">
+        <span class="icon icon-magnifying-glass" aria-hidden="true"></span>
+        <input id="search" type="search" placeholder="Search tournament, game or map" aria-label="Search tournaments" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="clear" data-clear aria-label="Clear search" hidden><span class="icon icon-x-mark" aria-hidden="true"></span></button>
+      </label>
 
-    <script>
-        function showMessage() {
-            document.getElementById("message").innerText =
-                "GitHub Pages is working! 🚀";
-        }
-    </script>
+      <div class="chips" id="chips" data-scroll-x>
+        <button type="button" class="chip" aria-pressed="true">All</button>
+        <button type="button" class="chip" aria-pressed="false">BGMI</button>
+        <button type="button" class="chip" aria-pressed="false">Free Fire</button>
+        <button type="button" class="chip" aria-pressed="false">Valorant</button>
+      </div>
 
+      <section id="featured">
+        <h2 class="section-title">Featured</h2>
+        <div class="slot"></div>
+      </section>
+
+      <section id="list">
+        <h2 class="section-title">All tournaments</h2>
+        <div class="slot"></div>
+      </section>
+
+      <p class="empty" id="empty" hidden>No tournaments found. Try another search.</p>
+    </main>
+
+    <nav class="tabbar">
+      <a class="tab" href="index.html" aria-current="page"><span class="icon icon-home-solid" aria-hidden="true"></span>Home</a>
+      <a class="tab" href="tournaments/index.html"><span class="icon icon-magnifying-glass" aria-hidden="true"></span>Explore</a>
+      <button type="button" class="tab" data-soon="My matches"><span class="icon icon-trophy" aria-hidden="true"></span>Matches</button>
+      <a class="tab" href="profile/index.html"><span class="icon icon-user" aria-hidden="true"></span>Profile</a>
+    </nav>
+  </div>
+
+  <script src="assets/js/ui.js?v=67"></script>
+  <script src="assets/js/events-data.js?v=67"></script>
+  <script src="assets/js/events.js?v=67"></script>
 </body>
 </html>

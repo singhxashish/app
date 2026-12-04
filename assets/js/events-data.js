@@ -84,11 +84,13 @@ const RULES = [
 ];
 
 /* Helpers shared by the tournament pages */
+const ASSETS = new URL('../', document.currentScript.src).href; // the assets folder
+
 const EventUI = {
   icon: name => '<span class="icon icon-' + name + '" aria-hidden="true"></span>',
   money: amount => amount.toLocaleString('en-IN'),
   prize(e) { return this.money(e.prizePool); },
-  art: e => '../assets/images/events/' + e.image + '.svg',
+  art: e => ASSETS + 'images/events/' + e.image + '.svg',
   // The user's own registration for a tournament, or null
   registration(e) {
     try { return JSON.parse(UI.keep.get('registration-' + e.id)) || e.demoEntry || null; } catch (error) { return e.demoEntry || null; }

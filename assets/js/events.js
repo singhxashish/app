@@ -1,4 +1,5 @@
-/* Home page: greeting, search, category filter and game filter. */
+/* Home page and tournament list: greeting, search and game filter.
+   <body data-base> is the way from the page to the tournaments folder. */
 (() => {
   const list = document.getElementById('list');
   const featured = document.getElementById('featured');
@@ -7,7 +8,9 @@
   let category = 'All';
 
   const name = (UI.store.get('name') || '').trim().split(' ')[0];
-  if (name) document.getElementById('hello').textContent = 'Hi, ' + name;
+  const hello = document.getElementById('hello');
+  if (name && hello) hello.textContent = 'Hi, ' + name;
+  const base = document.body.dataset.base || '';
 
   const { icon, art, startTime } = EventUI;
   const prize = e => EventUI.prize(e);
@@ -38,11 +41,13 @@
     const found = EVENTS.filter(e =>
       (category === 'All' || e.game === category) &&
       [e.id, e.title, e.game, e.mode, e.map].join(' ').toLowerCase().includes(q));
-    const top = category === 'All' && !q ? found.find(e => e.featured) : null;
+    const top = featured && category === 'All' && !q ? found.find(e => e.featured) : null;
     const rest = found.filter(e => e !== top);
 
-    featured.hidden = !top;
-    featured.querySelector('.slot').innerHTML = top ? bigCard(top) : '';
+    if (featured) {
+      featured.hidden = !top;
+      featured.querySelector('.slot').innerHTML = top ? bigCard(top) : '';
+    }
     list.querySelector('.slot').innerHTML = rest.map(rowCard).join('');
     list.hidden = !rest.length;
     empty.hidden = found.length > 0;
@@ -61,7 +66,7 @@
   document.querySelector('.screen').addEventListener('click', e => {
     const card = e.target.closest('[data-event]');
     if (card) {
-      location.href = 'detail.html?id=' + card.dataset.event;
+      location.href = base + 'detail.html?id=' + card.dataset.event;
     }
   });
 

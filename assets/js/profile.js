@@ -15,7 +15,7 @@
 
   // Shares the app's home page, or copies the link where sharing is not available
   $('shareApp').addEventListener('click', async () => {
-    const url = new URL('../events/index.html', location.href).href;
+    const url = new URL('../index.html', location.href).href;
     try {
       if (navigator.share) await navigator.share({ title: 'Tournaments', text: 'Join tournaments with me', url });
       else { await navigator.clipboard.writeText(url); UI.toast('Link copied', 'success'); }

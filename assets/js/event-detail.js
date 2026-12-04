@@ -8,6 +8,8 @@
   const text = (x, value) => { $(x).textContent = value; };
 
   document.title = event.title;
+  // Back leads to the list it was opened from: this folder's list, otherwise home
+  if (document.referrer === new URL('index.html', location.href).href) $('back').href = 'index.html';
   $('art').src = EventUI.art(event);
   const status = $('status');
   status.textContent = event.status;
