@@ -171,6 +171,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .register .infos + #fields .member:first-child { margin-top: var(--space-4); }
 
 /* Registration confirmed */
-.badge-confirmed { background: var(--success-soft); color: var(--success); }
-.register .team { margin-top: var(--space-4); }
+.confirmed { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); padding: var(--space-3); border-radius: var(--radius-sheet); background: var(--success-soft); }
+.confirmed > .icon { flex: none; width: 28px; height: 28px; color: var(--success); }
+.confirmed-title { color: var(--success); font-size: var(--text-md); font-weight: 600; line-height: 1.3; }
 .player-info { flex: 1; min-width: 0; }

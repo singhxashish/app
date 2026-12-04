@@ -32,15 +32,20 @@
     return el;
   }
 
-  // Replaces the form with the confirmed status and the registered players
+  // Replaces the form with a "Confirmed" section and the registered players.
+  // The badge at the top keeps showing the tournament's own status.
   function showConfirmed(entry) {
-    status.textContent = 'Confirmed';
-    status.className = 'badge badge-confirmed';
+    const confirmed = make('div', 'confirmed');
+    confirmed.innerHTML = EventUI.icon('check-circle');
+    const note = make('div', 'confirmed-text');
+    note.append(make('h2', 'confirmed-title', 'Registration Confirmed'),
+      make('p', 'info-sub', entry.team ? 'Your team is registered' : 'You are registered'));
+    confirmed.append(note);
 
     const card = make('article', 'team');
     const head = make('header', 'team-head');
     const count = entry.players.length;
-    head.append(make('h2', 'team-name', entry.team || 'Your details'),
+    head.append(make('h3', 'team-name', entry.team || 'Your details'),
       make('span', 'info-sub', count + (count === 1 ? ' player' : ' players')));
 
     const list = make('ul', 'players');
@@ -55,7 +60,7 @@
     });
 
     card.append(head, list);
-    $('fields').replaceChildren(card);
+    $('fields').replaceChildren(confirmed, card);
 
     // A fresh button, so the form checks no longer control it
     const old = form.querySelector('.book-bar .btn');
