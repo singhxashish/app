@@ -28,7 +28,8 @@
   --space-5: 16px;
   --space-6: 16px;
 
-  --radius: 8px;
+  --radius: 6px;
+  --radius-sheet: 12px;
   --control-height: 44px;
   --app-width: 390px;
 }

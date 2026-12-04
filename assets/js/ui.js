@@ -12,18 +12,21 @@ const UI = (() => {
   }, { passive: false });
 
   let timer;
-  function toast(message, type) {
+  const TOAST_ICONS = { info: 'information-circle', success: 'check-circle', error: 'exclamation-circle' };
+  function toast(message, type = 'info') {
     let el = document.querySelector('.toast');
     if (!el) {
       el = document.createElement('div');
       el.setAttribute('role', 'status');
+      el.innerHTML = '<span class="icon" aria-hidden="true"></span><span class="toast-text"></span>';
       document.querySelector('.app').appendChild(el);
+      el.offsetHeight; // lets the first toast animate in
     }
-    el.className = 'toast' + (type ? ' ' + type : '');
-    el.textContent = message;
-    el.hidden = false;
+    el.querySelector('.icon').className = 'icon icon-' + TOAST_ICONS[type];
+    el.querySelector('.toast-text').textContent = message;
+    el.className = 'toast ' + type + ' show';
     clearTimeout(timer);
-    timer = setTimeout(() => { el.hidden = true; }, 2500);
+    timer = setTimeout(() => el.classList.remove('show'), 2500);
   }
 
   function setError(input, message) {

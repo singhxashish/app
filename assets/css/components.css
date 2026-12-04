@@ -83,7 +83,7 @@
 
 /* Checkbox */
 .check { display: flex; align-items: flex-start; gap: var(--space-3); width: 100%; text-align: left; font-size: var(--text-sm); color: var(--body); }
-.box { display: flex; align-items: center; justify-content: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 6px; color: transparent; }
+.box { display: flex; align-items: center; justify-content: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 3px; color: transparent; }
 .box .icon { width: 12px; height: 12px; }
 .check[aria-checked="true"] .box { background: var(--accent); border-color: var(--accent); color: var(--white); }
 
@@ -104,20 +104,33 @@
 .resend { margin-top: var(--space-5); text-align: center; color: var(--body); font-size: var(--text-sm); }
 .note { text-align: center; color: var(--body); font-size: var(--text-xs); }
 
-/* Toast (snackbar) */
+/* Toast: slides down from the top */
 .toast {
   position: absolute;
+  z-index: 10;
+  top: calc(var(--space-3) + env(safe-area-inset-top));
   left: var(--space-4);
   right: var(--space-4);
-  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius);
   background: var(--ink);
   color: var(--white);
   font-size: var(--text-sm);
-  text-align: center;
+  font-weight: 600;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+  pointer-events: none;
 }
-.toast.success { background: var(--success-soft); color: var(--success); font-weight: 600; }
+.toast.show { opacity: 1; visibility: visible; transform: none; }
+.toast.info .icon { color: var(--accent-soft); }
+.toast.success .icon { color: var(--success); }
+.toast.error .icon { color: var(--danger); }
 .otp input::selection { background: transparent; color: var(--ink); }
 .subtitle strong { white-space: nowrap; }
 .control > .icon, .control .icon-btn .icon { width: 18px; height: 18px; }
@@ -132,7 +145,7 @@
 .control { gap: var(--space-2); padding: 0 var(--space-3); }
 .control .icon-btn { width: 32px; height: 32px; margin-right: -6px; }
 .otp input { font-size: 16px; }
-.box { width: 16px; height: 16px; border-radius: 4px; }
+.box { width: 16px; height: 16px; border-radius: 3px; }
 .check { gap: var(--space-2); }
 .box .icon { width: 11px; height: 11px; }
 
@@ -156,7 +169,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius);
   background: var(--white);
   color: var(--ink);
 }
@@ -164,9 +177,9 @@
 .cover-logo { position: absolute; left: var(--space-5); bottom: 34px; width: 40px; height: 40px; }
 .sheet {
   position: relative;
-  margin-top: -20px;
+  margin-top: calc(-1 * var(--radius-sheet));
   padding-top: var(--space-5);
-  border-radius: 20px 20px 0 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--white);
 }
 .title { letter-spacing: -.02em; font-size: 20px; }
