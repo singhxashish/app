@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#FFFFFF">
-  <title>Event details</title>
+  <title>Tournament details</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=18">
-  <link rel="stylesheet" href="../assets/css/base.css?v=18">
-  <link rel="stylesheet" href="../assets/css/components.css?v=18">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=18">
-  <link rel="stylesheet" href="../assets/css/events.css?v=18">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=19">
+  <link rel="stylesheet" href="../assets/css/base.css?v=19">
+  <link rel="stylesheet" href="../assets/css/components.css?v=19">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=19">
+  <link rel="stylesheet" href="../assets/css/events.css?v=19">
 </head>
 <body>
   <div class="app">
@@ -18,45 +18,56 @@
       <img id="art" alt="">
       <a class="hero-btn hero-back" href="index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
       <div class="hero-actions">
-        <button type="button" class="hero-btn" id="share" aria-label="Share event"><span class="icon icon-share" aria-hidden="true"></span></button>
-        <button type="button" class="hero-btn" id="save" aria-label="Save event" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+        <button type="button" class="hero-btn" id="share" aria-label="Share tournament"><span class="icon icon-share" aria-hidden="true"></span></button>
+        <button type="button" class="hero-btn" id="save" aria-label="Save tournament" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
       </div>
     </header>
 
     <main class="screen sheet detail">
-      <span class="badge" id="category"></span>
+      <span class="badge" id="status"></span>
       <h1 class="title" id="title"></h1>
-      <div class="infos">
+      <h2 class="section-title">Tournament info</h2>
+      <dl class="infos">
         <div class="info">
-          <span class="info-icon"><span class="icon icon-calendar" aria-hidden="true"></span></span>
-          <div><p class="info-main" id="date"></p><p class="info-sub" id="time"></p></div>
+          <span class="info-icon"><span class="icon icon-hashtag" aria-hidden="true"></span></span>
+          <dt>ID</dt>
+          <dd id="tid"></dd>
+          <button type="button" class="copy" id="copy" aria-label="Copy tournament ID"><span class="icon icon-square-2-stack" aria-hidden="true"></span></button>
         </div>
         <div class="info">
-          <span class="info-icon"><span class="icon icon-map-pin" aria-hidden="true"></span></span>
-          <div><p class="info-main" id="place"></p><p class="info-sub" id="placeNote"></p></div>
+          <span class="info-icon"><span class="icon icon-puzzle-piece" aria-hidden="true"></span></span>
+          <dt>Game</dt>
+          <dd id="game"></dd>
         </div>
         <div class="info">
-          <span class="info-icon"><span class="icon icon-users" aria-hidden="true"></span></span>
-          <div><p class="info-main" id="organizer"></p><p class="info-sub" id="going"></p></div>
+          <span class="info-icon"><span class="icon icon-user-group" aria-hidden="true"></span></span>
+          <dt>Mode</dt>
+          <dd id="mode"></dd>
         </div>
-      </div>
-      <h2 class="section-title">About</h2>
-      <p class="about" id="about"></p>
-      <h2 class="section-title">Highlights</h2>
-      <ul class="highlights" id="highlights"></ul>
+        <div class="info">
+          <span class="info-icon"><span class="icon icon-map" aria-hidden="true"></span></span>
+          <dt>Map</dt>
+          <dd id="map"></dd>
+        </div>
+        <div class="info">
+          <span class="info-icon"><span class="icon icon-clock" aria-hidden="true"></span></span>
+          <dt>Start time</dt>
+          <dd id="start"></dd>
+        </div>
+      </dl>
     </main>
 
     <footer class="book-bar">
       <div>
-        <p class="info-sub">Price per ticket</p>
-        <p class="book-price" id="price"></p>
+        <p class="info-sub">Prize pool</p>
+        <p class="book-price"><span class="icon icon-trophy" aria-hidden="true"></span><span id="prize"></span></p>
       </div>
-      <button type="button" class="btn" id="book">Book ticket</button>
+      <button type="button" class="btn" id="join">Join now</button>
     </footer>
   </div>
 
-  <script src="../assets/js/ui.js?v=18"></script>
-  <script src="../assets/js/events-data.js?v=18"></script>
-  <script src="../assets/js/event-detail.js?v=18"></script>
+  <script src="../assets/js/ui.js?v=19"></script>
+  <script src="../assets/js/events-data.js?v=19"></script>
+  <script src="../assets/js/event-detail.js?v=19"></script>
 </body>
 </html>

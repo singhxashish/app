@@ -1,4 +1,4 @@
-/* Event details page. Opens with detail.html?id=<event id> */
+/* Tournament details page. Opens with detail.html?id=<tournament id> */
 (() => {
   const id = new URLSearchParams(location.search).get('id');
   const event = EVENTS.find(e => e.id === id);
@@ -9,30 +9,33 @@
 
   document.title = event.title;
   $('art').src = EventUI.art(event);
-  text('category', event.category);
+  const status = $('status');
+  status.textContent = event.status;
+  status.className = 'badge badge-' + event.status.toLowerCase();
   text('title', event.title);
-  text('date', event.date);
-  text('time', 'Starts at ' + event.time);
-  text('place', event.place);
-  text('placeNote', 'Venue');
-  text('organizer', event.organizer);
-  text('going', event.going.toLocaleString('en-IN') + ' people going');
-  text('about', event.about);
-  text('price', EventUI.price(event));
-  event.highlights.forEach(h => {
-    const li = document.createElement('li');
-    li.innerHTML = EventUI.icon('check');
-    li.append(h);
-    $('highlights').append(li);
+  text('tid', event.id);
+  text('game', event.game);
+  text('mode', event.mode);
+  text('map', event.map);
+  text('start', EventUI.startTime(event));
+  text('prize', EventUI.prize(event));
+
+  $('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(event.id);
+      UI.toast('ID copied', 'success');
+    } catch (error) {
+      UI.toast('Could not copy the ID', 'error');
+    }
   });
 
   const save = $('save');
   const paint = () => {
-    const on = EventUI.saved().has(event.title);
+    const on = EventUI.saved().has(event.id);
     save.setAttribute('aria-pressed', on);
     save.innerHTML = EventUI.icon(on ? 'heart-solid' : 'heart');
   };
-  save.addEventListener('click', () => { EventUI.toggleSaved(event.title); paint(); });
+  save.addEventListener('click', () => { EventUI.toggleSaved(event.id); paint(); });
   paint();
 
   $('share').addEventListener('click', async () => {
@@ -44,19 +47,18 @@
     }
   });
 
-  // Booking is a demo: it is only remembered in this browser tab
-  const book = $('book');
-  const key = 'booked-' + event.id;
-  const booked = () => {
-    book.disabled = true;
-    book.textContent = 'Booked';
-  };
-  if (UI.store.get(key)) booked();
-  book.addEventListener('click', () => {
-    UI.load(book, () => {
+  // Only upcoming tournaments can be joined. Joining is a demo kept in this browser tab.
+  const join = $('join');
+  const key = 'joined-' + event.id;
+  const lock = label => { join.disabled = true; join.textContent = label; };
+  if (event.status === 'Ongoing') lock('Match is live');
+  else if (event.status !== 'Upcoming') lock(event.status);
+  else if (UI.store.get(key)) lock('Joined');
+  join.addEventListener('click', () => {
+    UI.load(join, () => {
       UI.store.set(key, '1');
-      booked();
-      UI.toast('Ticket booked (demo)', 'success');
+      lock('Joined');
+      UI.toast('Tournament joined (demo)', 'success');
     });
   });
 })();

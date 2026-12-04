@@ -1,4 +1,4 @@
-/* Home page: greeting, search, category filter and saved events. */
+/* Home page: greeting, search, status filter and saved tournaments. */
 (() => {
   const list = document.getElementById('list');
   const featured = document.getElementById('featured');
@@ -9,20 +9,20 @@
   const name = (UI.store.get('name') || '').trim().split(' ')[0];
   if (name) document.getElementById('hello').textContent = 'Hi, ' + name;
 
-  const { icon, price, art } = EventUI;
+  const { icon, prize, art, badge, startTime } = EventUI;
   const heart = e => {
-    const on = EventUI.saved().has(e.title);
-    return '<button type="button" class="save" data-save="' + e.title + '" aria-pressed="' + on +
-      '" aria-label="Save event">' + icon(on ? 'heart-solid' : 'heart') + '</button>';
+    const on = EventUI.saved().has(e.id);
+    return '<button type="button" class="save" data-save="' + e.id + '" aria-pressed="' + on +
+      '" aria-label="Save tournament">' + icon(on ? 'heart-solid' : 'heart') + '</button>';
   };
 
   const bigCard = e => `
     <article class="card card-big" data-event="${e.id}">
-      <div class="card-art"><img src="${art(e)}" alt=""><span class="tag">${e.category}</span>${heart(e)}</div>
+      <div class="card-art"><img src="${art(e)}" alt="">${badge(e)}${heart(e)}</div>
       <div class="card-body">
         <h3 class="card-title">${e.title}</h3>
-        <p class="meta">${icon('calendar')}${e.date}, ${e.time}</p>
-        <div class="card-foot"><p class="meta">${icon('map-pin')}${e.place}</p><span class="price">${price(e)}</span></div>
+        <p class="meta">${icon('puzzle-piece')}${e.game} \u00B7 ${e.mode} \u00B7 ${e.map}</p>
+        <div class="card-foot"><p class="meta">${icon('clock')}${startTime(e)}</p><span class="price">${icon('trophy')}${prize(e)}</span></div>
       </div>
     </article>`;
 
@@ -31,9 +31,9 @@
       <img class="thumb" src="${art(e)}" alt="">
       <div class="card-body">
         <h3 class="card-title">${e.title}</h3>
-        <p class="meta">${icon('calendar')}${e.date}, ${e.time}</p>
-        <p class="meta">${icon('map-pin')}${e.place}</p>
-        <span class="price">${price(e)}</span>
+        <p class="meta">${icon('puzzle-piece')}${e.game} \u00B7 ${e.mode}</p>
+        <p class="meta">${icon('clock')}${startTime(e)}</p>
+        <div class="card-foot"><span class="price">${icon('trophy')}${prize(e)}</span>${badge(e)}</div>
       </div>
       ${heart(e)}
     </article>`;
@@ -41,8 +41,8 @@
   function render() {
     const q = search.value.trim().toLowerCase();
     const found = EVENTS.filter(e =>
-      (category === 'All' || e.category === category) &&
-      (e.title + ' ' + e.place).toLowerCase().includes(q));
+      (category === 'All' || e.status === category) &&
+      [e.id, e.title, e.game, e.mode, e.map].join(' ').toLowerCase().includes(q));
     const top = category === 'All' && !q ? found.find(e => e.featured) : null;
     const rest = found.filter(e => e !== top);
 
