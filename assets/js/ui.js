@@ -108,5 +108,12 @@ const UI = (() => {
     get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   };
 
+  // Back buttons that go to the previous page of this app; their href is used when there is none
+  document.querySelectorAll('[data-back]').forEach(link => link.addEventListener('click', e => {
+    if (history.length < 2 || !document.referrer.startsWith(location.origin + '/')) return;
+    e.preventDefault();
+    history.back();
+  }));
+
   return { toast, setError, store, keep, load };
 })();

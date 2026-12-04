@@ -9,3 +9,9 @@
 .support-name { font-size: var(--text-sm); font-weight: 600; }
 .support-info { color: var(--body); font-size: var(--text-xs); }
 .support > .icon { flex: none; width: 16px; height: 16px; color: var(--muted); }
+
+/* A few questions under the support links */
+.part-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-5); }
+.part-title { font-size: var(--text-md); font-weight: 600; }
+.part-head .link { font-size: var(--text-sm); }
+.part-head + .faq-list { margin-top: var(--space-3); }
