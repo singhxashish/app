@@ -24,6 +24,15 @@
     }
   });
 
+  // Message left by the edit page
+  const flash = UI.store.get('flash');
+  if (flash) {
+    UI.store.set('flash', '');
+    UI.toast(flash, 'success');
+  }
+  // A page restored with the back button must show the latest details
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+
   $('logout').addEventListener('click', () => {
     UI.store.set('name', '');
     UI.store.set('email', '');

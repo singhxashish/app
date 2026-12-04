@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2563EB">
+  <title>Edit profile</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=55">
+  <link rel="stylesheet" href="../assets/css/base.css?v=55">
+  <link rel="stylesheet" href="../assets/css/components.css?v=55">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=55">
+</head>
+<body>
+  <div class="app">
+    <header class="cover">
+      <a class="cover-back" href="index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=55" alt="">
+    </header>
+
+    <main class="screen sheet">
+      <h1 class="title">Edit profile</h1>
+      <p class="subtitle">Update your name and email.</p>
+
+      <form class="form" id="editForm" novalidate>
+        <div class="field">
+          <div class="control">
+            <span class="icon icon-user" aria-hidden="true"></span>
+            <input id="name" name="name" enterkeyhint="next" type="text" autocomplete="name" data-rule="name" placeholder=" ">
+            <label class="label" for="name">Name</label>
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+        <div class="field">
+          <div class="control">
+            <span class="icon icon-envelope" aria-hidden="true"></span>
+            <input id="email" name="email" enterkeyhint="done" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-rule="email" placeholder=" ">
+            <label class="label" for="email">Email</label>
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+
+        <button type="submit" class="btn" disabled>Save changes</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="../assets/js/ui.js?v=55"></script>
+  <script src="../assets/js/validate.js?v=55"></script>
+  <script src="../assets/js/profile-edit.js?v=55"></script>
+</body>
+</html>
