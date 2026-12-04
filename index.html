@@ -6,17 +6,17 @@
   <meta name="theme-color" content="#FFFFFF">
   <title>Home</title>
   <link rel="icon" href="assets/images/logo.svg">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=75">
-  <link rel="stylesheet" href="assets/css/base.css?v=75">
-  <link rel="stylesheet" href="assets/css/components.css?v=75">
-  <link rel="stylesheet" href="assets/css/icons.css?v=75">
-  <link rel="stylesheet" href="assets/css/events.css?v=75">
-  <link rel="stylesheet" href="assets/css/home.css?v=75">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=76">
+  <link rel="stylesheet" href="assets/css/base.css?v=76">
+  <link rel="stylesheet" href="assets/css/components.css?v=76">
+  <link rel="stylesheet" href="assets/css/icons.css?v=76">
+  <link rel="stylesheet" href="assets/css/events.css?v=76">
+  <link rel="stylesheet" href="assets/css/home.css?v=76">
 </head>
 <body>
   <div class="app">
     <header class="home-bar">
-      <img class="home-logo" src="assets/images/logo.svg?v=75" alt="">
+      <img class="home-logo" src="assets/images/logo.svg?v=76" alt="">
       <div class="home-hello">
         <p class="hello" id="hello">Welcome</p>
         <h1 class="home-title">What's new</h1>
@@ -40,7 +40,7 @@
         </a>
       </div>
 
-      <div class="dots" id="dots">
+      <div class="dots" data-for="banners">
         <button type="button" class="dot" aria-label="Banner 1" aria-current="true"></button>
         <button type="button" class="dot" aria-label="Banner 2" aria-current="false"></button>
         <button type="button" class="dot" aria-label="Banner 3" aria-current="false"></button>
@@ -72,6 +72,51 @@
         <button type="button" class="follow" data-support="instagram" data-name="Instagram"><span class="follow-icon"><span class="icon icon-camera" aria-hidden="true"></span></span>Instagram</button>
         <button type="button" class="follow" data-support="discord" data-name="Discord"><span class="follow-icon"><span class="icon icon-chat-bubble-left-right" aria-hidden="true"></span></span>Discord</button>
         <button type="button" class="follow" data-support="whatsapp" data-name="WhatsApp"><span class="follow-icon"><span class="icon icon-chat-bubble-oval-left-ellipsis" aria-hidden="true"></span></span>WhatsApp</button>
+      </div>
+
+      <h2 class="news-title follow-title">Recent winners</h2>
+      <div class="winners" id="winners" data-scroll-x>
+        <article class="winner-card">
+          <span class="sample">Sample</span>
+          <p class="winner-quote">The winner's own message will appear here.</p>
+          <div class="winner-who">
+            <span class="winner-avatar" aria-hidden="true">D</span>
+            <div class="winner-info">
+              <p class="winner-player">DesertFox</p>
+              <p class="winner-meta">Solo Survivor Series · 12 kills</p>
+            </div>
+            <span class="winner-place">1st Place</span>
+          </div>
+        </article>
+        <article class="winner-card">
+          <span class="sample">Sample</span>
+          <p class="winner-quote">The winner's own message will appear here.</p>
+          <div class="winner-who">
+            <span class="winner-avatar" aria-hidden="true">L</span>
+            <div class="winner-info">
+              <p class="winner-player">LoneStar</p>
+              <p class="winner-meta">Solo Survivor Series · 9 kills</p>
+            </div>
+            <span class="winner-place">2nd Place</span>
+          </div>
+        </article>
+        <article class="winner-card">
+          <span class="sample">Sample</span>
+          <p class="winner-quote">The winner's own message will appear here.</p>
+          <div class="winner-who">
+            <span class="winner-avatar" aria-hidden="true">G</span>
+            <div class="winner-info">
+              <p class="winner-player">Ghost</p>
+              <p class="winner-meta">Solo Survivor Series · 8 kills</p>
+            </div>
+            <span class="winner-place">3rd Place</span>
+          </div>
+        </article>
+      </div>
+      <div class="dots" data-for="winners">
+        <button type="button" class="dot" aria-label="Winner 1" aria-current="true"></button>
+        <button type="button" class="dot" aria-label="Winner 2" aria-current="false"></button>
+        <button type="button" class="dot" aria-label="Winner 3" aria-current="false"></button>
       </div>
 
       <div class="news-head">
@@ -111,8 +156,8 @@
     </nav>
   </div>
 
-  <script src="assets/js/ui.js?v=75"></script>
-  <script src="assets/js/home.js?v=75"></script>
-  <script src="assets/js/help.js?v=75"></script>
+  <script src="assets/js/ui.js?v=76"></script>
+  <script src="assets/js/home.js?v=76"></script>
+  <script src="assets/js/help.js?v=76"></script>
 </body>
 </html>
