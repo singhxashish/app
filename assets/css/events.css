@@ -150,9 +150,23 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .member-title { font-size: var(--text-md); font-weight: 600; }
 .register #termsField { margin-top: var(--space-4); }
 
-/* Registration: shorter cover that still shows the whole art */
-.hero.hero-small { height: 108px; }
+/* Registration: medium cover that still shows the whole art */
+.hero.hero-small { height: 140px; }
 .hero.hero-small img { object-fit: contain; }
+@media (max-height: 660px) {
+  .hero.hero-small { height: 116px; }
+}
 @media (max-height: 480px) {
   .hero.hero-small { height: 58px; }
 }
+
+/* Compact tournament summary, so the form stays in focus */
+.screen.register { padding-top: var(--space-3); }
+.register .top-row { margin-bottom: 6px; }
+.register .top-row .badge { height: 22px; }
+.register .title { font-size: 17px; }
+.register .infos { gap: var(--space-2) var(--space-3); margin-top: var(--space-2); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+.register .info-icon { width: 28px; height: 28px; }
+.register .info-icon .icon { width: 15px; height: 15px; }
+.register .info-main { font-size: var(--text-xs); }
+.register .infos + #fields .member:first-child { margin-top: var(--space-4); }
