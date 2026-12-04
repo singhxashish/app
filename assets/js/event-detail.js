@@ -19,6 +19,7 @@
   text('map', event.map);
   text('start', EventUI.startTime(event));
   text('prize', EventUI.prize(event));
+  text('pool', EventUI.prize(event));
   text('about', event.about);
 
   const ranks = ['1st', '2nd', '3rd'];
@@ -102,9 +103,19 @@
     });
   }));
 
-  $('copy').addEventListener('click', async () => {
+  // After copying, the button shows a green check for a moment
+  const copy = $('copy');
+  let copyTimer;
+  const copyState = done => {
+    copy.classList.toggle('copied', done);
+    copy.querySelector('.icon').className = 'icon icon-' + (done ? 'clipboard-document-check' : 'square-2-stack');
+  };
+  copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(event.id);
+      copyState(true);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => copyState(false), 2000);
       UI.toast('ID copied', 'success');
     } catch (error) {
       UI.toast('Could not copy the ID', 'error');

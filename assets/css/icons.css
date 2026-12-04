@@ -26,9 +26,9 @@
 .icon-share { --icon: url("../icons/share.svg"); }
 .icon-trophy { --icon: url("../icons/trophy.svg"); }
 .icon-puzzle-piece { --icon: url("../icons/puzzle-piece.svg"); }
-.icon-hashtag { --icon: url("../icons/hashtag.svg"); }
 .icon-user-group { --icon: url("../icons/user-group.svg"); }
 .icon-square-2-stack { --icon: url("../icons/square-2-stack.svg"); }
 .icon-map { --icon: url("../icons/map.svg"); }
 .icon-clock { --icon: url("../icons/clock.svg"); }
 .icon-beaker { --icon: url("../icons/beaker.svg"); }
+.icon-clipboard-document-check { --icon: url("../icons/clipboard-document-check.svg"); }

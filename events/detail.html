@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#FFFFFF">
   <title>Tournament details</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=24">
-  <link rel="stylesheet" href="../assets/css/base.css?v=24">
-  <link rel="stylesheet" href="../assets/css/components.css?v=24">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=24">
-  <link rel="stylesheet" href="../assets/css/events.css?v=24">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=25">
+  <link rel="stylesheet" href="../assets/css/base.css?v=25">
+  <link rel="stylesheet" href="../assets/css/components.css?v=25">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=25">
+  <link rel="stylesheet" href="../assets/css/events.css?v=25">
 </head>
 <body>
   <div class="app">
@@ -23,13 +23,12 @@
     </header>
 
     <main class="screen sheet detail">
-      <span class="badge" id="status"></span>
+      <div class="top-row">
+        <span class="badge" id="status"></span>
+        <button type="button" class="id-chip" id="copy" aria-label="Copy tournament ID"><span id="tid"></span><span class="icon icon-square-2-stack" aria-hidden="true"></span></button>
+      </div>
       <h1 class="title" id="title"></h1>
       <div class="infos">
-        <div class="info wide">
-          <span class="info-icon"><span class="icon icon-clock" aria-hidden="true"></span></span>
-          <div class="info-text"><p class="info-main" id="start"></p><p class="info-sub">Start time</p></div>
-        </div>
         <div class="info">
           <span class="info-icon"><span class="icon icon-puzzle-piece" aria-hidden="true"></span></span>
           <div class="info-text"><p class="info-main" id="game"></p><p class="info-sub">Game</p></div>
@@ -43,9 +42,12 @@
           <div class="info-text"><p class="info-main" id="map"></p><p class="info-sub">Map</p></div>
         </div>
         <div class="info">
-          <span class="info-icon"><span class="icon icon-hashtag" aria-hidden="true"></span></span>
-          <div class="info-text"><p class="info-main" id="tid"></p><p class="info-sub">ID</p></div>
-          <button type="button" class="copy" id="copy" aria-label="Copy tournament ID"><span class="icon icon-square-2-stack" aria-hidden="true"></span></button>
+          <span class="info-icon"><span class="icon icon-trophy" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="pool"></p><p class="info-sub">Prize pool</p></div>
+        </div>
+        <div class="info wide">
+          <span class="info-icon"><span class="icon icon-clock" aria-hidden="true"></span></span>
+          <div class="info-text"><p class="info-main" id="start"></p><p class="info-sub">Start time</p></div>
         </div>
       </div>
 
@@ -83,8 +85,8 @@
     </footer>
   </div>
 
-  <script src="../assets/js/ui.js?v=24"></script>
-  <script src="../assets/js/events-data.js?v=24"></script>
-  <script src="../assets/js/event-detail.js?v=24"></script>
+  <script src="../assets/js/ui.js?v=25"></script>
+  <script src="../assets/js/events-data.js?v=25"></script>
+  <script src="../assets/js/event-detail.js?v=25"></script>
 </body>
 </html>
