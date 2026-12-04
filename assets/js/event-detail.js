@@ -22,12 +22,12 @@
   text('pool', EventUI.prize(event));
   text('about', event.about);
 
-  // One row per rank: item picture, 01st Place ... and the item name at the end
+  // One row per rank: item picture, 1st Place ... and the item name at the end
   const suffix = ['st', 'nd', 'rd'];
   event.rewards.forEach((key, i) => {
     const li = document.createElement('li');
     li.innerHTML = '<img class="reward-logo" src="../assets/images/prizes/' + key + '.svg" alt="">' +
-      '<span class="reward-rank">' + String(i + 1).padStart(2, '0') + (suffix[i] || 'th') + ' Place</span>' +
+      '<span class="reward-rank">' + (i + 1) + (suffix[i] || 'th') + ' Place</span>' +
       '<span class="reward-name">' + REWARDS[key] + '</span>';
     $('prizes').append(li);
   });
