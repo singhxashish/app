@@ -18,6 +18,12 @@
     return el;
   };
 
+  // A team's logo: the first letters of its name
+  const logo = name => {
+    const el = make('span', 'team-logo', name.split(/\s+/).slice(0, 2).map(word => word.charAt(0)).join('').toUpperCase());
+    el.setAttribute('aria-hidden', 'true');
+    return el;
+  };
   // Kicking is possible until the match is over
   const open = () => item.status === 'Upcoming' || item.status === 'Ongoing';
   const smallButton = (label, className, spoken, click) => {
@@ -45,6 +51,7 @@
     $('kickedCard').hidden = !list.length;
     $('kicked').replaceChildren(...list.map(k => {
       const el = row(k.name, [k.size > 1 ? `${k.size} players` : 'Solo', k.reason].filter(Boolean).join(' · '));
+      if (k.size > 1) el.prepend(logo(k.name));
       if (open()) el.append(smallButton('Add back', 'btn-back', `Add ${k.name} back`,
         () => {
           // Total players may have been lowered since the kick
@@ -67,9 +74,14 @@
         const list = make('ul', 'history');
         list.append(...players.map(([name, role]) => row(name, '', role)));
         const head = make('div', 'team-head');
-        head.append(make('h4', 'team-name', team.name));
+        const info = make('div', 'user-info');
+        info.append(make('h4', 'team-name', team.name), make('p', 'user-email', `${team.players.length} players`));
+        head.append(logo(team.name), info);
         if (open()) head.append(kickButton(team.name, team.players.length));
-        return [head, list];
+        // Each team sits in its own box
+        const box = make('section', 'team');
+        box.append(head, list);
+        return [box];
       });
     } else {
       const names = (event.players || []).filter(name => !out.includes(name) && has(name));

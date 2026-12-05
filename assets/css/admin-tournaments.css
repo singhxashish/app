@@ -85,7 +85,9 @@ label.form-label { display: block; }
 .add-placing { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 32px; margin-bottom: var(--field-gap); }
 
 /* Teams on the detail page, and kicking them */
-.team-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 48px; padding: var(--space-2) var(--space-4); border-top: 1px solid var(--line); background: var(--soft); }
-.team-name { min-width: 0; font-size: var(--text-sm); font-weight: 600; overflow-wrap: anywhere; }
+.team { margin: 0 var(--space-4) var(--space-4); border: 1px solid var(--outline); border-radius: var(--radius-sheet); overflow: hidden; }
+.team-head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--soft); }
+.team-logo { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius); background: var(--accent); color: var(--white); font-size: var(--text-sm); font-weight: 600; }
+.team-name { font-size: var(--text-md); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .btn.btn-small.btn-outline.btn-kick { flex: none; border-color: var(--danger); color: var(--danger); }
 .btn.btn-small.btn-outline.btn-back { flex: none; }
