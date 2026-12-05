@@ -127,3 +127,13 @@ a.btn.btn-small, a.btn.btn-outline { display: flex; }
 .account-page .panel-form .btn { margin-bottom: 0; }
 .account-page .pill { flex: none; }
 .form-title { margin-bottom: var(--space-4); font-size: var(--text-md); font-weight: 600; }
+
+/* Settings: a name, a short line about it and its switch */
+.account-page > .panel-form:first-child { margin-top: 0; }
+.account-page > .btn { margin: var(--space-4) 0 0; }
+.account-page .panel-form .field:last-child { margin-bottom: 0; }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.setting:last-child { padding-bottom: 0; }
+.setting-text { min-width: 0; }
+.setting-name { font-size: var(--text-sm); font-weight: 600; }
+.setting-hint { color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
