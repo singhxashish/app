@@ -32,8 +32,9 @@
       Rewards.claim(reward);
       UI.store.set('rewardTab', 'claimed');
       UI.store.set('rewardFlash', 'Claim submitted (demo)');
-      const list = new URL('index.html', location.href).href;
-      if (document.referrer.split(/[?#]/)[0] === list) history.back();
+      // Go back to whichever rewards page opened this one
+      const from = document.referrer.split(/[?#]/)[0];
+      if (['index.html', 'detail.html'].some(page => from === new URL(page, location.href).href)) history.back();
       else location.replace('index.html');
     });
   });

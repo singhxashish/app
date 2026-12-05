@@ -11,8 +11,11 @@
 
   const card = r => {
     const el = make('li', 'reward');
-    const top = make('div', 'reward-top');
-    top.append(...Rewards.summary(r));
+    const top = make('a', 'reward-top');
+    top.href = 'detail.html?id=' + r.id;
+    const arrow = make('span', 'icon icon-chevron-right reward-arrow');
+    arrow.setAttribute('aria-hidden', 'true');
+    top.append(...Rewards.summary(r), arrow);
     el.append(top);
     const status = Rewards.status(r);
     if (!status) {

@@ -2,15 +2,15 @@
    Only the claim status is kept in this browser; the delivery details are never stored. */
 const Rewards = (() => {
   const list = [
-    { id: 'RW-1', image: 'keyboard', prize: 'Mechanical Keyboard', event: 'Night Ops Cup', place: '1st Place', date: '28 Nov' },
-    { id: 'RW-2', image: 'mouse', prize: 'Gaming Mouse', event: 'Rush Hour Duo', place: '2nd Place', date: '21 Nov' },
-    { id: 'RW-3', image: 'mousepad', prize: 'Mouse Pad', event: 'Monsoon Solo Clash', place: '3rd Place', date: '2 Nov', status: 'Delivered' }
+    { id: 'RW-1', image: 'keyboard', prize: 'Mechanical Keyboard', event: 'Night Ops Cup', game: 'BGMI', mode: 'Squad', place: '1st Place', date: '28 Nov' },
+    { id: 'RW-2', image: 'mouse', prize: 'Gaming Mouse', event: 'Rush Hour Duo', game: 'Free Fire', mode: 'Duo', place: '2nd Place', date: '21 Nov' },
+    { id: 'RW-3', image: 'mousepad', prize: 'Mouse Pad', event: 'Monsoon Solo Clash', game: 'BGMI', mode: 'Solo', place: '3rd Place', date: '2 Nov', status: 'Delivered' }
   ];
   // '' = waiting to be claimed, otherwise 'Processing' or 'Delivered'
   const status = r => r.status || (UI.keep.get('claimed-' + r.id) ? 'Processing' : '');
   const claim = r => UI.keep.set('claimed-' + r.id, '1');
 
-  // Picture, prize name, tournament and place: the same on both pages
+  // Picture, prize name, tournament and place: used on the list and claim pages
   const summary = r => {
     const make = (tag, className, text) => {
       const el = document.createElement(tag);
