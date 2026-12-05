@@ -82,7 +82,6 @@
   form.addEventListener('click', showMissing);
 
   if (item) {
-    field('season').value = item.season;
     field('title').value = item.title;
     field('map').value = item.map;
     field('date').value = Tournaments.inputDate(item);
@@ -91,7 +90,6 @@
     field('prize').value = item.prizePool;
     field('roomId').value = item.room.id;
     field('roomKey').value = item.room.key;
-    field('about').value = item.about || '';
     field('rules').value = item.rules.join('\n');
     field('sponsor').value = item.sponsor;
   }
@@ -105,7 +103,6 @@
   shape('time', d => [d.slice(0, 2), d.slice(2, 4)].filter(Boolean).join(':'));
   if (updating) shape('slots', d => d.slice(0, 4));
   shape('prize', d => d.slice(0, 8));
-  shape('season', d => d.replace(/^0+/, '').slice(0, 3));
   if (updating) shape('roomId', d => d.slice(0, 12));
 
   // "19-12-2026" to "2026-12-19", or '' if there is no such day
@@ -133,7 +130,7 @@
       return !updating && isoDay(field('date').value) && new Date(startTime()) <= Date.now() ? 'This time has passed' : '';
     },
     slots: v => !v ? '' : Number(v) < 2 ? 'At least 2 players' : Number(v) < joined ? `${joined} already joined` : '',
-    prize: v => v !== '' ? '' : 'Enter the prize pool',
+    prize: v => v !== '' ? '' : 'Enter the reward pool',
     // A logo needs the sponsor's name beside it
     sponsor: v => logo() && !v.trim() ? 'Enter the sponsor name' : '',
     roomId: v => !v || v.length >= 4 ? '' : 'At least 4 digits',
@@ -144,7 +141,6 @@
     title: field('title').value.trim(),
     game: picked.game,
     mode: picked.mode,
-    season: field('season').value,
     stage: picked.stage,
     placements: placements().map(v => v === '' ? '' : Number(v)),
     map: field('map').value.trim(),
@@ -153,7 +149,6 @@
     prizePool: Number(field('prize').value),
     status: picked.status,
     images: images(),
-    about: field('about').value.trim(),
     rules: field('rules').value.split('\n').map(r => r.trim()).filter(Boolean),
     sponsor: field('sponsor').value.trim(),
     sponsorLogo: logo(),

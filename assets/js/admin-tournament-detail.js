@@ -66,9 +66,8 @@
     }));
     showImage(0);
     $('mode').parentElement.hidden = !item.mode;
-    $('season').textContent = item.season && 'Season ' + item.season;
     $('stage').textContent = item.stage;
-    ['season', 'stage'].forEach(key => { $(key).parentElement.hidden = !item[key]; });
+    $('stage').parentElement.hidden = !item.stage;
     $('placements').replaceChildren(...item.placements.map((points, i) => row(Tournaments.ordinal(i + 1) + ' Place', '', points + ' points')));
     $('noPlacements').hidden = item.placements.length > 0;
     $('sponsorLine').hidden = !item.sponsor;
@@ -96,7 +95,6 @@
       $(key).classList.toggle('missing', !value);
       document.querySelector(`[data-copy="${key}"]`).hidden = !value;
     });
-    $('about').textContent = item.about || 'No description added.';
 
     const results = item.status === 'Completed' ? event.results || [] : [];
     $('resultsCard').hidden = !results.length;
