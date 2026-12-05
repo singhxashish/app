@@ -1,14 +1,6 @@
 /* Admin dashboard (demo): numbers and tables built from the demo tournament data */
 (() => {
   const $ = x => document.getElementById(x);
-  const email = UI.store.get('adminEmail');
-  if (!email) return location.replace('login.html');
-  // Coming back with the Back button after logging out must not show the panel again
-  window.addEventListener('pageshow', () => { if (!UI.store.get('adminEmail')) location.replace('login.html'); });
-
-  $('adminEmail').textContent = email;
-  $('avatar').textContent = email.charAt(0).toUpperCase();
-
   const cell = content => {
     const td = document.createElement('td');
     td.append(content);
@@ -60,19 +52,4 @@
     return tr;
   }));
   count();
-
-  // Side menu: always visible on wide screens, slides in on small ones
-  const menu = open => {
-    $('side').classList.toggle('open', open);
-    $('scrim').hidden = !open;
-    $('menu').setAttribute('aria-expanded', String(open));
-  };
-  $('menu').addEventListener('click', () => menu(true));
-  $('scrim').addEventListener('click', () => menu(false));
-  $('side').addEventListener('click', e => { if (e.target.closest('[data-soon]')) menu(false); });
-
-  $('logout').addEventListener('click', () => {
-    UI.store.set('adminEmail', '');
-    location.replace('login.html');
-  });
 })();

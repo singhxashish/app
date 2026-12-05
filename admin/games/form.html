@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Add game</title>
+  <link rel="icon" href="../../assets/images/logo.svg">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=85">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=85">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=85">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=85">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=85">
+  <link rel="stylesheet" href="../../assets/css/admin-games.css?v=85">
+</head>
+<body>
+  <div class="app adm adm-panel">
+    <aside class="side" id="side" data-scroll-x>
+      <div class="brand">
+        <img src="../../assets/images/logo.svg?v=85" alt="">
+        <span class="brand-tag">Admin</span>
+      </div>
+      <nav class="side-nav" aria-label="Admin">
+        <a class="side-link" href="../dashboard.html"><span class="icon icon-squares-2x2" aria-hidden="true"></span>Dashboard</a>
+        <a class="side-link" href="index.html" aria-current="page"><span class="icon icon-puzzle-piece" aria-hidden="true"></span>Games</a>
+        <button type="button" class="side-link" data-soon="Tournaments"><span class="icon icon-trophy" aria-hidden="true"></span>Tournaments</button>
+        <button type="button" class="side-link" data-soon="Registrations"><span class="icon icon-clipboard-document-list" aria-hidden="true"></span>Registrations</button>
+        <button type="button" class="side-link" data-soon="Players"><span class="icon icon-users" aria-hidden="true"></span>Players</button>
+        <button type="button" class="side-link" data-soon="Reward claims"><span class="icon icon-gift" aria-hidden="true"></span>Reward claims</button>
+        <button type="button" class="side-link" data-soon="Announcements"><span class="icon icon-megaphone" aria-hidden="true"></span>Announcements</button>
+        <button type="button" class="side-link" data-soon="Settings"><span class="icon icon-cog-6-tooth" aria-hidden="true"></span>Settings</button>
+      </nav>
+      <button type="button" class="side-link side-logout" id="logout"><span class="icon icon-arrow-right-on-rectangle" aria-hidden="true"></span>Log out</button>
+    </aside>
+    <button type="button" class="scrim" id="scrim" aria-label="Close menu" hidden></button>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span class="icon icon-bars-3" aria-hidden="true"></span></button>
+        <h1 class="page-title" id="heading">Add game</h1>
+        <span class="who"><span class="who-avatar" id="avatar" aria-hidden="true"></span><span class="who-email" id="adminEmail"></span></span>
+      </header>
+
+      <main class="screen content">
+        <form class="game-form" id="gameForm" novalidate>
+          <p class="form-label">Cover image</p>
+          <button type="button" class="cover-pick" id="pick">
+            <img id="preview" alt="" hidden>
+            <span class="cover-empty" id="coverEmpty"><span class="icon icon-photo" aria-hidden="true"></span>Choose an image</span>
+          </button>
+          <button type="button" class="link cover-change" id="change" hidden>Change image</button>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+          <div class="fields">
+          <div class="field">
+            <div class="control">
+              <span class="icon icon-puzzle-piece" aria-hidden="true"></span>
+              <input id="gameName" name="gameName" type="text" maxlength="40" autocapitalize="words" enterkeyhint="next" autocomplete="off" data-rule="gameName" placeholder=" ">
+              <label class="label" for="gameName">Game name</label>
+            </div>
+            <p class="error" role="alert"></p>
+          </div>
+          <div class="field">
+            <div class="control">
+              <span class="icon icon-map" aria-hidden="true"></span>
+              <input id="maps" name="maps" type="text" maxlength="200" enterkeyhint="done" autocomplete="off" data-rule="maps" placeholder=" ">
+              <label class="label" for="maps">Maps, separated by commas</label>
+            </div>
+            <p class="error" role="alert"></p>
+          </div>
+          </div>
+
+          <p class="form-label">Modes</p>
+          <div class="choices" role="group" aria-label="Modes">
+              <button type="button" class="choice" data-mode="Solo" aria-pressed="false">Solo</button>
+              <button type="button" class="choice" data-mode="Duo" aria-pressed="false">Duo</button>
+              <button type="button" class="choice" data-mode="Squad" aria-pressed="false">Squad</button>
+              <button type="button" class="choice" data-mode="5v5" aria-pressed="false">5v5</button>
+          </div>
+
+          <p class="form-label">Status</p>
+          <div class="choices" role="group" aria-label="Status">
+              <button type="button" class="choice" data-status="Active" aria-pressed="true">Active</button>
+              <button type="button" class="choice" data-status="Hidden" aria-pressed="false">Hidden</button>
+          </div>
+
+          <div class="form-actions">
+            <a class="btn btn-outline" data-back href="index.html">Cancel</a>
+            <button type="submit" class="btn" id="save" disabled>Create game</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/ui.js?v=85"></script>
+  <script src="../../assets/js/validate.js?v=85"></script>
+  <script src="../../assets/js/admin.js?v=85"></script>
+  <script src="../../assets/js/events-data.js?v=85"></script>
+  <script src="../../assets/js/admin-games-data.js?v=85"></script>
+  <script src="../../assets/js/admin-game-form.js?v=85"></script>
+</body>
+</html>
