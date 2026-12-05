@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Update tournament</title>
+  <link rel="icon" href="../../assets/images/logo.svg">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=89">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=89">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=89">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=89">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=89">
+  <link rel="stylesheet" href="../../assets/css/admin-tournaments.css?v=89">
+</head>
+<body>
+  <div class="app adm adm-panel">
+    <aside class="side" id="side" data-scroll-x>
+      <div class="brand">
+        <img src="../../assets/images/logo.svg?v=89" alt="">
+        <span class="brand-tag">Admin</span>
+      </div>
+      <nav class="side-nav" aria-label="Admin">
+        <a class="side-link" href="../dashboard.html"><span class="icon icon-squares-2x2" aria-hidden="true"></span>Dashboard</a>
+        <a class="side-link" href="../games/index.html"><span class="icon icon-puzzle-piece" aria-hidden="true"></span>Games</a>
+        <a class="side-link" href="index.html" aria-current="page"><span class="icon icon-trophy" aria-hidden="true"></span>Tournaments</a>
+        <button type="button" class="side-link" data-soon="Registrations"><span class="icon icon-clipboard-document-list" aria-hidden="true"></span>Registrations</button>
+        <a class="side-link" href="../users/index.html"><span class="icon icon-users" aria-hidden="true"></span>Users</a>
+        <button type="button" class="side-link" data-soon="Reward claims"><span class="icon icon-gift" aria-hidden="true"></span>Reward claims</button>
+        <button type="button" class="side-link" data-soon="Announcements"><span class="icon icon-megaphone" aria-hidden="true"></span>Announcements</button>
+        <button type="button" class="side-link" data-soon="Settings"><span class="icon icon-cog-6-tooth" aria-hidden="true"></span>Settings</button>
+      </nav>
+      <button type="button" class="side-link side-logout" id="logout"><span class="icon icon-arrow-right-on-rectangle" aria-hidden="true"></span>Log out</button>
+    </aside>
+    <button type="button" class="scrim" id="scrim" aria-label="Close menu" hidden></button>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span class="icon icon-bars-3" aria-hidden="true"></span></button>
+        <h1 class="page-title">Update tournament</h1>
+        <span class="who"><span class="who-avatar" id="avatar" aria-hidden="true"></span><span class="who-email" id="adminEmail"></span></span>
+      </header>
+
+      <main class="screen content">
+        <form class="panel-form" id="tourForm" novalidate>
+          <p class="form-label">Image</p>
+          <button type="button" class="cover-pick" id="pick">
+            <img id="preview" alt="" hidden>
+            <span class="cover-empty" id="coverEmpty"><span class="icon icon-photo" aria-hidden="true"></span>Choose an image</span>
+          </button>
+          <button type="button" class="link cover-change" id="change" hidden>Change image</button>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+          <div class="fields">
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-trophy" aria-hidden="true"></span>
+                <input id="title" name="title" type="text" autocomplete="off" maxlength="60" autocapitalize="words" enterkeyhint="done" data-rule="tourTitle" placeholder=" ">
+                <label class="label" for="title">Title</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+          </div>
+
+          <p class="form-label">Game</p>
+          <div class="filters picks" id="games" role="group" aria-label="Game"></div>
+          <p class="form-label">Mode</p>
+          <div class="filters picks" id="modes" role="group" aria-label="Mode"></div>
+
+          <div class="fields">
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-map" aria-hidden="true"></span>
+                <input id="map" name="map" type="text" autocomplete="off" maxlength="30" autocapitalize="words" enterkeyhint="next" data-rule="map" placeholder=" ">
+                <label class="label" for="map">Map</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+          <div class="pair">
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-calendar" aria-hidden="true"></span>
+                <input id="date" name="date" type="text" autocomplete="off" inputmode="numeric" maxlength="10" enterkeyhint="next" data-rule="date" placeholder=" ">
+                <label class="label" for="date">Date (DD-MM-YYYY)</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-clock" aria-hidden="true"></span>
+                <input id="time" name="time" type="text" autocomplete="off" inputmode="numeric" maxlength="5" enterkeyhint="next" data-rule="time" placeholder=" ">
+                <label class="label" for="time">Time (24 hour)</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+          </div>
+          <div class="pair">
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-user-group" aria-hidden="true"></span>
+                <input id="slots" name="slots" type="text" autocomplete="off" inputmode="numeric" maxlength="4" enterkeyhint="next" data-rule="slots" placeholder=" ">
+                <label class="label" for="slots">Total players</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-star" aria-hidden="true"></span>
+                <input id="prize" name="prize" type="text" autocomplete="off" inputmode="numeric" maxlength="8" enterkeyhint="done" data-rule="prize" placeholder=" ">
+                <label class="label" for="prize">Prize pool</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+          </div>
+          <div class="pair">
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-hashtag" aria-hidden="true"></span>
+                <input id="roomId" name="roomId" type="text" autocomplete="off" inputmode="numeric" maxlength="12" enterkeyhint="next" data-rule="roomId" placeholder=" ">
+                <label class="label" for="roomId">Room ID</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-lock-closed" aria-hidden="true"></span>
+                <input id="roomKey" name="roomKey" type="text" autocomplete="off" maxlength="20" autocapitalize="characters" spellcheck="false" enterkeyhint="done" data-rule="roomKey" placeholder=" ">
+                <label class="label" for="roomKey">Room Key</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+          </div>
+          </div>
+
+          <label class="form-label" for="about">About</label>
+          <textarea class="area" id="about" name="about" rows="3" maxlength="300"></textarea>
+
+          <p class="form-label">Status</p>
+          <div class="filters picks" id="statuses" role="group" aria-label="Status"></div>
+
+          <div class="form-actions">
+            <a class="btn btn-outline" data-back href="index.html">Cancel</a>
+            <button type="submit" class="btn" id="save" disabled>Save changes</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/ui.js?v=89"></script>
+  <script src="../../assets/js/validate.js?v=89"></script>
+  <script src="../../assets/js/admin.js?v=89"></script>
+  <script src="../../assets/js/events-data.js?v=89"></script>
+  <script src="../../assets/js/admin-games-data.js?v=89"></script>
+  <script src="../../assets/js/admin-tournaments-data.js?v=89"></script>
+  <script src="../../assets/js/admin-tournament-form.js?v=89"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* Admin: tournaments list and forms */
+.tours { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); margin-top: var(--space-4); list-style: none; }
+.tour { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-sheet); background: var(--white); overflow: hidden; }
+.tour-art { width: 100%; aspect-ratio: 2 / 1; background: var(--soft); object-fit: cover; }
+.tour-body { display: flex; flex: 1; flex-direction: column; padding: var(--space-4); }
+.tour-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.tour-id { color: var(--muted); font-size: var(--text-xs); }
+.tour-title { margin: var(--space-2) 0 var(--space-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-md); font-weight: 600; }
+.tour-meta { color: var(--body); font-size: var(--text-xs); line-height: 1.7; }
+.tour-body .btn.btn-small { width: 100%; margin-top: auto; }
+.tour-meta:last-of-type { margin-bottom: var(--space-3); }
+.no-tours { margin-top: 32px; color: var(--muted); font-size: var(--text-sm); text-align: center; }
+
+.filters.picks { margin: 0 0 var(--field-gap); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); column-gap: var(--space-3); }
+label.form-label { display: block; }
+.area { display: block; width: 100%; margin-bottom: var(--field-gap); padding: var(--space-3); border: 1px solid var(--outline); border-radius: var(--radius); background: var(--white); color: var(--ink); font: inherit; font-size: var(--text-sm); resize: none; outline: none; -webkit-appearance: none; appearance: none; -webkit-user-select: text; user-select: text; caret-color: var(--accent); }
+.area:focus { border-color: var(--focus); }

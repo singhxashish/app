@@ -20,7 +20,5 @@ const Games = (() => {
     UI.keep.set('admin-games', text);
     return UI.keep.get('admin-games') === text;
   };
-  // An uploaded picture is stored as data; the starting games use the app's artwork
-  const art = game => game.image.startsWith('data:image/') ? game.image : EventUI.art({ image: game.image || 'cup' });
-  return { all, save, art };
+  return { all, save };
 })();

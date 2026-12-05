@@ -38,5 +38,62 @@ const Admin = (() => {
     button.setAttribute('aria-checked', String(active));
     button.querySelector('.switch-text').textContent = active ? 'Active' : off;
   };
-  return { email, make, paint };
+  // Artwork: an uploaded picture is stored as data, the starting items use the app's own art
+  const art = image => image.startsWith('data:image/') ? image : EventUI.art({ image: image || 'cup' });
+
+  // The image box on a form: choose, crop to 2:1, shrink, preview
+  const picker = (form, start = '') => {
+    let image = start;
+    const show = () => {
+      $('preview').hidden = !image;
+      $('coverEmpty').hidden = Boolean(image);
+      $('change').hidden = !image;
+      if (image) $('preview').src = art(image);
+      $('pick').setAttribute('aria-label', image ? 'Change image' : 'Choose image');
+    };
+    [$('pick'), $('change')].forEach(b => b.addEventListener('click', () => $('file').click()));
+    $('file').addEventListener('change', () => {
+      const file = $('file').files[0];
+      $('file').value = '';
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const picture = new Image();
+      picture.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 320;
+        const scale = Math.max(640 / picture.width, 320 / picture.height);
+        const pen = canvas.getContext('2d');
+        pen.fillStyle = '#FFFFFF';
+        pen.fillRect(0, 0, 640, 320);
+        pen.drawImage(picture, (640 - picture.width * scale) / 2, (320 - picture.height * scale) / 2, picture.width * scale, picture.height * scale);
+        URL.revokeObjectURL(url);
+        image = canvas.toDataURL('image/jpeg', .82);
+        show();
+        form.dispatchEvent(new Event('input'));
+      };
+      picture.onerror = () => {
+        URL.revokeObjectURL(url);
+        UI.toast('This image could not be opened', 'error');
+      };
+      picture.src = url;
+    });
+    show();
+    return () => image;
+  };
+
+  // After saving on a form: back to the list, which shows the message
+  const toList = (key, message) => {
+    UI.store.set(key, message);
+    if (document.referrer.split(/[?#]/)[0] === new URL('index.html', location.href).href) history.back();
+    else location.replace('index.html');
+  };
+  // Shows a message left by a form, once
+  const flash = key => {
+    const message = UI.store.get(key);
+    if (!message) return;
+    UI.store.set(key, '');
+    UI.toast(message, 'success');
+  };
+  return { email, make, paint, art, picker, toList, flash };
 })();

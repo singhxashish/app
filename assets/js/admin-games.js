@@ -31,7 +31,7 @@
   const card = game => {
     const el = make('li', 'game');
     const image = make('img', 'game-art');
-    image.src = Games.art(game);
+    image.src = Admin.art(game.image);
     image.alt = '';
     const body = make('div', 'game-body');
     const head = make('div', 'game-head');
@@ -54,10 +54,6 @@
   // Runs on first load and when coming back from the form
   window.addEventListener('pageshow', () => {
     render();
-    const flash = UI.store.get('gameFlash');
-    if (flash) {
-      UI.store.set('gameFlash', '');
-      UI.toast(flash, 'success');
-    }
+    Admin.flash('gameFlash');
   });
 })();

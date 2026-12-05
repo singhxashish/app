@@ -1,4 +1,4 @@
-/* Admin dashboard (demo): numbers and tables built from the demo tournament data */
+/* Admin dashboard (demo): numbers and tables built from the tournament list */
 (() => {
   const $ = x => document.getElementById(x);
   const cell = content => {
@@ -18,15 +18,14 @@
     return tr;
   };
 
-  const joined = e => e.teams ? e.teams.reduce((sum, t) => sum + t.players.length, 0) : e.players.length;
-  $('statTournaments').textContent = EVENTS.length;
-  $('statLive').textContent = EVENTS.filter(e => e.status === 'Upcoming' || e.status === 'Ongoing').length;
-  $('statPlayers').textContent = EVENTS.reduce((sum, e) => sum + joined(e), 0);
+  const list = Tournaments.all();
+  $('statTournaments').textContent = list.length;
+  $('statLive').textContent = list.filter(t => t.status === 'Upcoming' || t.status === 'Ongoing').length;
+  $('statPlayers').textContent = list.reduce((sum, t) => sum + t.joined, 0);
 
-  const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
-  $('tournaments').replaceChildren(...EVENTS.map(e => row([
-    e.id, tag('cell-main', e.title), e.game, e.mode, day.format(new Date(e.startTime)),
-    `${joined(e)} / ${e.slots}`, EventUI.prize(e), tag('pill pill-' + e.status.toLowerCase(), e.status)
+  $('tournaments').replaceChildren(...list.map(t => row([
+    t.id, tag('cell-main', t.title), t.game, t.mode, Tournaments.date(t),
+    `${t.joined} / ${t.slots}`, EventUI.money(t.prizePool), tag('pill pill-' + t.status.toLowerCase(), t.status)
   ])));
 
   // Sample claims. Real ones would come from the server
@@ -52,4 +51,6 @@
     return tr;
   }));
   count();
+  // Coming back from another page may need newer numbers
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 })();

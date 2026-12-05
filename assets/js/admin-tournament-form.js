@@ -1,0 +1,116 @@
+/* Admin: the tournament form, used by create.html and update.html?id=TRN-1001 */
+(() => {
+  const $ = x => document.getElementById(x);
+  const updating = Boolean($('statuses'));
+  const id = new URLSearchParams(location.search).get('id');
+  const item = updating ? Tournaments.all().find(t => t.id === id) : null;
+  if (updating && !item) return location.replace('index.html');
+
+  const form = $('tourForm');
+  const field = name => form.elements.namedItem(name);
+  const picked = { game: item ? item.game : '', mode: item ? item.mode : '', status: item ? item.status : 'Upcoming' };
+  const image = Admin.picker(form, item ? item.image : '');
+
+  // One chip of the group is chosen at a time. The form's own click listener then updates the button
+  const chips = (box, key, names) => $(box).append(...names.map(name => {
+    const button = Admin.make('button', 'filter', name);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(picked[key] === name));
+    button.addEventListener('click', () => {
+      picked[key] = name;
+      [...$(box).children].forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    });
+    return button;
+  }));
+  // Active games, plus the tournament's own game if it was switched off later
+  const games = Games.all().filter(g => g.active).map(g => g.name);
+  if (item && !games.includes(item.game)) games.push(item.game);
+  chips('games', 'game', games);
+  chips('modes', 'mode', ['Solo', 'Duo', 'Squad', '5v5']);
+  if (updating) chips('statuses', 'status', ['Upcoming', 'Ongoing', 'Completed', 'Cancelled']);
+
+  if (item) {
+    field('title').value = item.title;
+    field('map').value = item.map;
+    field('date').value = Tournaments.inputDate(item);
+    field('time').value = Tournaments.time(item);
+    field('slots').value = item.slots;
+    field('prize').value = item.prizePool;
+    field('roomId').value = item.room.id;
+    field('roomKey').value = item.room.key;
+    field('about').value = item.about || '';
+  }
+
+  // Number boxes take digits only; the date and time add their own separators
+  const shape = (name, tidy) => field(name).addEventListener('input', () => {
+    const value = tidy(field(name).value.replace(/\D/g, ''));
+    if (value !== field(name).value) field(name).value = value;
+  });
+  shape('date', d => [d.slice(0, 2), d.slice(2, 4), d.slice(4, 8)].filter(Boolean).join('-'));
+  shape('time', d => [d.slice(0, 2), d.slice(2, 4)].filter(Boolean).join(':'));
+  shape('slots', d => d.slice(0, 4));
+  shape('prize', d => d.slice(0, 8));
+  if (updating) shape('roomId', d => d.slice(0, 12));
+
+  // "19-12-2026" to "2026-12-19", or '' if there is no such day
+  const isoDay = text => {
+    const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(text);
+    if (!m) return '';
+    const iso = `${m[3]}-${m[2]}-${m[1]}`;
+    const day = new Date(iso + 'T00:00:00Z');
+    return !isNaN(day) && day.toISOString().startsWith(iso) && Number(m[3]) >= 2000 ? iso : '';
+  };
+  const isTime = text => /^([01]\d|2[0-3]):[0-5]\d$/.test(text);
+  const startTime = () => `${isoDay(field('date').value)}T${field('time').value}:00+05:30`;
+  const joined = item ? item.joined : 0;
+
+  Object.assign(Validate, {
+    tourTitle: v => v.trim().length >= 3 ? '' : 'Enter the title',
+    map: v => v.trim().length >= 2 ? '' : 'Enter the map',
+    date: v => {
+      if (!isoDay(v)) return 'Enter a real date';
+      // A new tournament cannot start in the past
+      return !updating && new Date(isoDay(v) + 'T23:59:59+05:30') < Date.now() ? 'Choose today or later' : '';
+    },
+    time: v => {
+      if (!isTime(v)) return 'Use 00:00 to 23:59';
+      return !updating && isoDay(field('date').value) && new Date(startTime()) <= Date.now() ? 'This time has passed' : '';
+    },
+    slots: v => Number(v) < 2 ? 'At least 2 players' : Number(v) < joined ? `${joined} already joined` : '',
+    prize: v => v !== '' ? '' : 'Enter the prize pool',
+    roomId: v => !v || v.length >= 4 ? '' : 'At least 4 digits',
+    roomKey: v => !v || v.trim().length >= 4 ? '' : 'At least 4 characters'
+  });
+
+  const read = () => ({
+    title: field('title').value.trim(),
+    game: picked.game,
+    mode: picked.mode,
+    map: field('map').value.trim(),
+    startTime: isoDay(field('date').value) && isTime(field('time').value) ? startTime() : '',
+    slots: Number(field('slots').value),
+    prizePool: Number(field('prize').value),
+    status: picked.status,
+    image: image(),
+    about: field('about').value.trim(),
+    room: updating ? { id: field('roomId').value, key: field('roomKey').value.trim() } : { id: '', key: '' }
+  });
+  const before = JSON.stringify(read());
+  // Needs a picture, a game and a mode; an update also needs something changed
+  Validate.watch(form, () => Boolean(image() && picked.game && picked.mode) && (!updating || JSON.stringify(read()) !== before));
+
+  let saved = false;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (saved || $('save').disabled || !Validate.form(form)) return;
+    document.activeElement.blur();
+    UI.load($('save'), () => {
+      const next = { id: item ? item.id : Tournaments.nextId(), joined, ...read() };
+      if (!Tournaments.save(next)) return UI.toast('Could not save. Try a different image', 'error');
+      saved = true;
+      Admin.toList('tourFlash', updating ? 'Tournament updated (demo)' : 'Tournament created (demo)');
+    });
+  });
+  // Coming back to a form that was already saved starts it fresh
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+})();
