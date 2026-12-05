@@ -18,12 +18,7 @@
     return el;
   };
 
-  // A team's logo: the first letters of its name
-  const logo = name => {
-    const el = make('span', 'team-logo', name.split(/\s+/).slice(0, 2).map(word => word.charAt(0)).join('').toUpperCase());
-    el.setAttribute('aria-hidden', 'true');
-    return el;
-  };
+  const logo = Admin.teamLogo;
   // Kicking is possible until the match is over
   const open = () => item.status === 'Upcoming' || item.status === 'Ongoing';
   const smallButton = (label, className, spoken, click) => {
@@ -155,9 +150,13 @@
       document.querySelector(`[data-copy="${key}"]`).hidden = !value;
     });
 
-    const results = item.status === 'Completed' ? event.results || [] : [];
+    const record = item.status === 'Completed' ? Tournaments.result(id) : null;
+    const results = record ? record.rows : [];
     $('resultsCard').hidden = !results.length;
-    $('results').replaceChildren(...results.map((r, i) => row(`${i + 1}. ${r.name}`, `${r.kills} kills`, r.points + ' points')));
+    $('results').replaceChildren(...results.map(r => row(`${r.place}. ${r.name}`, `${r.kills} kills`, r.points + ' points')));
+    // Results are given once the match has started
+    $('resultLink').hidden = !(item.status === 'Ongoing' || item.status === 'Completed');
+    $('resultLink').href = 'result.html?id=' + encodeURIComponent(item.id);
     showPlayers();
     showKicked();
   };

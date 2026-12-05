@@ -148,3 +148,4 @@ a.btn.btn-small, a.btn.btn-outline { display: flex; }
 .dialog .form-actions { margin-top: 20px; }
 .dialog .btn { margin: 0; }
 .btn.btn-red { background: var(--danger); color: var(--white); }
+.btn.btn-blue { background: var(--accent); color: var(--white); }

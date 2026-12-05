@@ -46,7 +46,7 @@ const Admin = (() => {
   });
 
   // Our own "are you sure" box, in place of the browser's. Choosing a reason is optional
-  const confirm = ({ title, text, reasons = [], action, done }) => {
+  const confirm = ({ title, text, reasons = [], action, tone = 'btn-red', done }) => {
     const back = document.activeElement;
     const shade = make('div', 'dialog-shade');
     const box = make('div', 'dialog');
@@ -84,7 +84,7 @@ const Admin = (() => {
       if (back && back.isConnected) back.focus();
     };
     const cancel = button('btn btn-outline', 'Cancel', close);
-    const go = button('btn btn-red', action, () => {
+    const go = button('btn ' + tone, action, () => {
       close();
       done(reason);
     });
@@ -106,6 +106,12 @@ const Admin = (() => {
     window.addEventListener('pagehide', close);
     document.querySelector('.app').append(shade);
     cancel.focus();
+  };
+  // A team's logo: the first letters of its name
+  const teamLogo = name => {
+    const el = make('span', 'team-logo', name.split(/\s+/).slice(0, 2).map(word => word.charAt(0)).join('').toUpperCase());
+    el.setAttribute('aria-hidden', 'true');
+    return el;
   };
   // A new element with a class and plain text (never HTML)
   const make = (tag, className, text) => {
@@ -325,5 +331,5 @@ const Admin = (() => {
     UI.store.set(key, '');
     UI.toast(message, 'success');
   };
-  return { email, who, confirm, make, paint, toggle, statusSwitch, art, picker, gallery, logoArt, logoPicker, toList, flash };
+  return { email, who, confirm, teamLogo, make, paint, toggle, statusSwitch, art, picker, gallery, logoArt, logoPicker, toList, flash };
 })();

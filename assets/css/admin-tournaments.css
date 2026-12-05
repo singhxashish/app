@@ -93,3 +93,37 @@ label.form-label { display: block; }
 .team-name { font-size: var(--text-md); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .btn.btn-small.btn-outline.btn-kick { flex: none; border-color: var(--danger); color: var(--danger); }
 .btn.btn-small.btn-outline.btn-back { flex: none; }
+
+/* Result link on the detail page */
+.summary-edit[hidden] { display: none; }
+.result-link + .summary-edit { margin-top: var(--space-2); }
+
+/* Result page */
+.result-head { padding: var(--space-4); }
+.result-head .tour-meta { margin: 0; }
+.result-message { padding: var(--space-5); color: var(--body); font-size: var(--text-sm); text-align: center; }
+.standing-place { flex: none; width: 34px; font-size: var(--text-sm); font-weight: 600; }
+.standing-points { flex: none; font-size: var(--text-sm); font-weight: 600; }
+.standing.winner { background: var(--accent-soft); }
+.standing.winner .user-avatar { background: var(--white); }
+.standing .team-logo { width: 38px; height: 38px; }
+.result-actions { padding: var(--space-4); border-top: 1px solid var(--line); }
+.result-actions .btn { margin: 0; }
+.result-rules { padding: var(--space-4); }
+.per-kill { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.per-kill .score-input { flex: none; width: 80px; }
+.result-note { margin: var(--space-2) 0 var(--space-1); color: var(--body); font-size: var(--text-xs); line-height: 1.6; }
+.result-note.center { margin: var(--space-3) 0 0; text-align: center; }
+.scores { list-style: none; }
+.score { margin-top: var(--space-3); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-sheet); background: var(--white); }
+.score-head { display: flex; align-items: center; gap: var(--space-3); }
+.score-name { flex: 1; min-width: 0; font-size: var(--text-md); font-weight: 600; overflow-wrap: anywhere; }
+.score-total { flex: none; color: var(--accent); font-size: var(--text-sm); font-weight: 600; }
+.score-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-3); }
+.score-field { display: block; min-width: 0; }
+.score-label { display: block; margin-bottom: var(--space-1); color: var(--muted); font-size: var(--text-xs); }
+.score-input { width: 100%; height: 40px; padding: 0 var(--space-3); border: 1px solid var(--outline); border-radius: var(--radius); background: var(--white); font-size: var(--text-sm); }
+.score-input:focus { border-color: var(--focus); }
+.result-error { margin-top: var(--space-3); color: var(--danger); font-size: var(--text-sm); text-align: center; }
+#resultForm .form-actions { margin-top: var(--space-4); }
+#resultForm .form-actions .btn { margin: 0; }

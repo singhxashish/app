@@ -1,10 +1,11 @@
 /* Admin's tournament list (demo). Starts from the app's demo tournaments and is saved in this browser only */
 const Tournaments = (() => {
   const joined = e => e.teams ? e.teams.reduce((sum, t) => sum + t.players.length, 0) : (e.players || []).length;
+  const demoPlacements = e => (e && e.results || []).map(r => r.points - r.kills);
   const start = () => EVENTS.map(e => ({
     id: e.id, title: e.title, game: e.game, mode: e.mode, map: e.map, startTime: e.startTime, slots: e.slots, joined: joined(e),
     prizePool: e.prizePool, status: e.status, images: [e.image], rules: RULES, sponsor: SPONSORS[e.sponsor] || '', sponsorLogo: e.sponsor || '',
-    stage: '', placements: [], room: e.room || { id: '', key: '' }
+    stage: '', placements: demoPlacements(e), room: e.room || { id: '', key: '' }
   }));
   // Fills in what a tournament saved by an earlier version of the form does not have
   const complete = t => {
@@ -12,7 +13,7 @@ const Tournaments = (() => {
     const images = t.images || [t.image];
     return {
       ...t, images, image: images[0], mode: t.mode || '', slots: t.slots || 0,
-      stage: t.stage || '', placements: t.placements || [],
+      stage: t.stage || '', placements: t.placements || demoPlacements(event),
       rules: t.rules || (event ? RULES : []),
       sponsor: 'sponsor' in t ? t.sponsor : (event && SPONSORS[event.sponsor]) || '',
       // A demo sponsor's logo belongs to its name only
@@ -57,8 +58,33 @@ const Tournaments = (() => {
   const joinedNow = t => Math.max(0, t.joined - kicked(t.id).reduce((sum, k) => sum + k.size, 0));
   const players = t => t.slots ? `${joinedNow(t)} / ${t.slots}` : String(joinedNow(t));
 
+  // Who is playing: team names, or player names in Solo. Kicked ones are left out
+  const participants = id => {
+    const event = EVENTS.find(e => e.id === id) || {};
+    const out = kicked(id).map(k => k.name);
+    const names = event.teams ? event.teams.map(team => team.name) : event.players || [];
+    return { team: Boolean(event.teams), names: names.filter(name => !out.includes(name)) };
+  };
+  // A tournament's result: { perKill, rows: [{ name, place, kills, points }] }, or null
+  const results = () => {
+    try { return JSON.parse(UI.keep.get('admin-results')) || {}; } catch (error) { return {}; }
+  };
+  const result = id => {
+    const event = EVENTS.find(e => e.id === id);
+    const record = results()[id] || (event && event.results ? { perKill: 1, rows: event.results.map((r, i) => ({ ...r, place: i + 1 })) } : null);
+    if (!record) return null;
+    const out = kicked(id).map(k => k.name);
+    return { ...record, rows: record.rows.filter(r => !out.includes(r.name)).sort((a, b) => a.place - b.place) };
+  };
+  // False if the browser could not store it
+  const setResult = (id, record) => {
+    const text = JSON.stringify({ ...results(), [id]: record });
+    UI.keep.set('admin-results', text);
+    return UI.keep.get('admin-results') === text;
+  };
+
   // 1st, 2nd, 3rd, 4th … 11th, 12th, 13th, 21st
   const ordinal = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 
-  return { all, save, nextId, kicked, setKicked, joinedNow, players, ordinal, date, time, inputDate };
+  return { all, save, nextId, participants, result, setResult, kicked, setKicked, joinedNow, players, ordinal, date, time, inputDate };
 })();
