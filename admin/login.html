@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin log in</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=83">
+  <link rel="stylesheet" href="../assets/css/base.css?v=83">
+  <link rel="stylesheet" href="../assets/css/components.css?v=83">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=83">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=83">
+</head>
+<body>
+  <div class="app adm adm-auth">
+    <main class="screen auth">
+      <section class="auth-card">
+        <div class="brand">
+          <img src="../assets/images/logo.svg?v=83" alt="">
+          <span class="brand-tag">Admin</span>
+        </div>
+        <h1 class="title">Admin log in</h1>
+        <p class="subtitle">Manage tournaments, players and rewards.</p>
+
+        <form class="form" id="loginForm" novalidate>
+          <div class="field">
+            <div class="control">
+              <span class="icon icon-envelope" aria-hidden="true"></span>
+              <input id="email" name="email" type="email" inputmode="email" enterkeyhint="next" autocomplete="username" autocapitalize="off" spellcheck="false" data-rule="email" placeholder=" ">
+              <label class="label" for="email">Email</label>
+            </div>
+            <p class="error" role="alert"></p>
+          </div>
+          <div class="field">
+            <div class="control">
+              <span class="icon icon-lock-closed" aria-hidden="true"></span>
+              <input id="password" name="password" type="password" enterkeyhint="go" autocomplete="current-password" data-rule="password" placeholder=" ">
+              <label class="label" for="password">Password</label>
+              <button type="button" class="icon-btn" data-toggle-password aria-label="Show password" aria-pressed="false"><span class="icon icon-eye-slash" aria-hidden="true"></span><span class="icon icon-eye" aria-hidden="true"></span></button>
+            </div>
+            <p class="error" role="alert"></p>
+          </div>
+          <button type="submit" class="btn">Log in</button>
+        </form>
+        <p class="auth-note">Demo panel: any valid email with an 8 character password works.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/ui.js?v=83"></script>
+  <script src="../assets/js/validate.js?v=83"></script>
+  <script src="../assets/js/admin-login.js?v=83"></script>
+</body>
+</html>

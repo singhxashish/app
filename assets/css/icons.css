@@ -56,3 +56,9 @@
 .icon-gift-solid { --icon: url("../icons/gift-solid.svg"); }
 .icon-megaphone { --icon: url("../icons/megaphone.svg"); }
 .icon-star { --icon: url("../icons/star.svg"); }
+.icon-squares-2x2 { --icon: url("../icons/squares-2x2.svg"); }
+.icon-bars-3 { --icon: url("../icons/bars-3.svg"); }
+.icon-users { --icon: url("../icons/users.svg"); }
+.icon-clipboard-document-list { --icon: url("../icons/clipboard-document-list.svg"); }
+.icon-cog-6-tooth { --icon: url("../icons/cog-6-tooth.svg"); }
+.icon-plus { --icon: url("../icons/plus.svg"); }
