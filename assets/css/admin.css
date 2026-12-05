@@ -66,3 +66,7 @@
   .screen.content { padding: 24px; }
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* One-time code step */
+.auth-card .footer .link { font-size: var(--text-sm); }
+.adm .invalid .otp input { border-color: var(--danger); }
