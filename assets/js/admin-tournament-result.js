@@ -110,6 +110,32 @@
     return el;
   };
 
+  // Shows the entries that match the search. If only some players of a team match, only they are listed
+  const filter = () => {
+    const query = $('search').value.trim().toLowerCase();
+    const has = text => text.toLowerCase().includes(query);
+    const editing = !$('resultForm').hidden;
+    const rows = editing ? draft.rows : record.rows;
+    const cards = [...$(editing ? 'scores' : 'standings').children];
+    let found = 0;
+    rows.forEach((r, i) => {
+      const whole = has(r.name);
+      const players = playing.team && r.players || [];
+      const show = whole || players.some(p => has(p.name));
+      cards[i].hidden = !show;
+      cards[i].querySelectorAll('.kill-row, .standing-player').forEach((line, j) => { line.hidden = !whole && !has(players[j] ? players[j].name : r.name); });
+      if (show) found += 1;
+    });
+    $('noMatch').hidden = found > 0;
+    $('view').hidden = editing || !found;
+  };
+  // Each time the form or the standings open, the search starts empty
+  const searchable = () => {
+    $('searchRow').hidden = false;
+    $('search').value = '';
+    $('search').dispatchEvent(new Event('input'));
+  };
+
   const edit = () => {
     const saved = name => record && record.rows.find(r => r.name === name);
     // An update starts from the saved standings, best first
@@ -144,6 +170,7 @@
     $('view').hidden = true;
     $('resultForm').hidden = false;
     update();
+    searchable();
   };
 
   const render = () => {
@@ -164,18 +191,27 @@
     $('messageText').textContent = message;
     $('resultForm').hidden = true;
     $('view').hidden = true;
+    $('searchRow').hidden = true;
+    $('noMatch').hidden = true;
     if (message) return;
     if (!record) return edit();
     $('view').hidden = false;
     $('standings').replaceChildren(...record.rows.map(standing));
     $('change').hidden = !playing.names.length;
+    searchable();
   };
 
   $('perKill').addEventListener('input', () => {
     draft.perKill = $('perKill').value = $('perKill').value.replace(/\D/g, '').slice(0, 2);
     update();
   });
-  $('change').addEventListener('click', edit);
+  $('search').addEventListener('input', filter);
+  // The keyboard's Search key only closes the keyboard
+  $('search').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+  $('change').addEventListener('click', () => {
+    edit();
+    document.querySelector('.content').scrollTop = 0;
+  });
   // Cancel goes back to the standings, or to the tournament when there are none yet
   $('cancel').addEventListener('click', () => {
     if (record) return render();

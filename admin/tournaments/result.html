@@ -7,19 +7,19 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Result</title>
   <link rel="icon" href="../../assets/images/logo.svg">
-  <link rel="stylesheet" href="../../assets/css/tokens.css?v=109">
-  <link rel="stylesheet" href="../../assets/css/base.css?v=109">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=109">
-  <link rel="stylesheet" href="../../assets/css/icons.css?v=109">
-  <link rel="stylesheet" href="../../assets/css/admin.css?v=109">
-  <link rel="stylesheet" href="../../assets/css/admin-users.css?v=109">
-  <link rel="stylesheet" href="../../assets/css/admin-tournaments.css?v=109">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=110">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=110">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=110">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=110">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=110">
+  <link rel="stylesheet" href="../../assets/css/admin-users.css?v=110">
+  <link rel="stylesheet" href="../../assets/css/admin-tournaments.css?v=110">
 </head>
 <body>
   <div class="app adm adm-panel">
     <aside class="side" id="side" data-scroll-x>
       <div class="brand">
-        <img src="../../assets/images/logo.svg?v=109" alt="">
+        <img src="../../assets/images/logo.svg?v=110" alt="">
         <span class="brand-tag">Admin</span>
       </div>
       <nav class="side-nav" aria-label="Admin">
@@ -65,11 +65,21 @@
             <p class="result-message" id="messageText"></p>
           </section>
 
+          <div class="result-search" id="searchRow" hidden>
+            <label class="adm-search">
+              <span class="icon icon-magnifying-glass" aria-hidden="true"></span>
+              <input id="search" type="search" placeholder="Search player or team" aria-label="Search player or team" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+              <button type="button" class="clear" data-clear aria-label="Clear search" hidden><span class="icon icon-x-mark" aria-hidden="true"></span></button>
+            </label>
+          </div>
+
           <section class="panel-card" id="view" hidden>
             <h3 class="card-title">Final standings</h3>
             <ol class="history" id="standings"></ol>
             <div class="result-actions"><button type="button" class="btn" id="change">Update</button></div>
           </section>
+
+          <p class="panel-card result-message" id="noMatch" hidden>No player or team found.</p>
 
           <form id="resultForm" novalidate hidden>
             <section class="panel-card result-rules">
@@ -95,10 +105,10 @@
     </div>
   </div>
 
-  <script src="../../assets/js/ui.js?v=109"></script>
-  <script src="../../assets/js/admin.js?v=109"></script>
-  <script src="../../assets/js/events-data.js?v=109"></script>
-  <script src="../../assets/js/admin-tournaments-data.js?v=109"></script>
-  <script src="../../assets/js/admin-tournament-result.js?v=109"></script>
+  <script src="../../assets/js/ui.js?v=110"></script>
+  <script src="../../assets/js/admin.js?v=110"></script>
+  <script src="../../assets/js/events-data.js?v=110"></script>
+  <script src="../../assets/js/admin-tournaments-data.js?v=110"></script>
+  <script src="../../assets/js/admin-tournament-result.js?v=110"></script>
 </body>
 </html>

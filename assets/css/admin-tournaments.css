@@ -138,3 +138,11 @@ label.form-label { display: block; }
 .kill-list { margin-top: var(--space-2); list-style: none; }
 .kill-row { display: flex; align-items: center; gap: var(--space-3); padding-top: var(--space-2); }
 .kill-row .score-input { flex: none; width: 80px; text-align: right; }
+
+/* Search on the result page: it stays on top while the long list scrolls */
+.result-search { position: sticky; z-index: 1; top: calc(-1 * var(--space-5)); display: flex; margin-top: var(--space-1); padding: var(--space-2) 0; background: var(--soft); }
+.result-search[hidden] { display: none; }
+.result-search .adm-search { flex: 1; max-width: none; height: 44px; }
+@media (min-width: 900px) { .result-search { top: -24px; } }
+.score[hidden], .standing[hidden], .kill-row[hidden], .standing-player[hidden] { display: none; }
+p.result-message[hidden] { display: none; }
