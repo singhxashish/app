@@ -16,9 +16,9 @@
 .legend-count { font-weight: 600; }
 .legend-share { flex: none; width: 42px; color: var(--muted); text-align: right; }
 
-/* Chart colours, checked to stay apart for colour-blind readers */
+/* Chart colours come from the design tokens only; Completed is grey, like its label */
 .tone-blue { fill: var(--accent); background: var(--accent); }
 .tone-green { fill: var(--success); background: var(--success); }
-.tone-violet { fill: #7C3AED; background: #7C3AED; }
+.tone-grey { fill: var(--muted); background: var(--muted); }
 .tone-red { fill: var(--danger); background: var(--danger); }
 .tone-none { fill: var(--line); }

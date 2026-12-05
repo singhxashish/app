@@ -61,7 +61,7 @@
       { name: 'Banned', count: Users.list.length - active, tone: 'tone-red' }
     ]);
     const list = Tournaments.all();
-    draw('toursChart', 'tournament', [['Upcoming', 'tone-blue'], ['Ongoing', 'tone-green'], ['Completed', 'tone-violet'], ['Cancelled', 'tone-red']]
+    draw('toursChart', 'tournament', [['Upcoming', 'tone-blue'], ['Ongoing', 'tone-green'], ['Completed', 'tone-grey'], ['Cancelled', 'tone-red']]
       .map(([name, tone]) => ({ name, tone, count: list.filter(t => t.status === name).length })));
   };
   // Runs on first load and when coming back from another page, which may have changed the numbers
