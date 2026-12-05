@@ -7,34 +7,32 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Users</title>
   <link rel="icon" href="../../assets/images/logo.svg">
-  <link rel="stylesheet" href="../../assets/css/tokens.css?v=97">
-  <link rel="stylesheet" href="../../assets/css/base.css?v=97">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=97">
-  <link rel="stylesheet" href="../../assets/css/icons.css?v=97">
-  <link rel="stylesheet" href="../../assets/css/admin.css?v=97">
-  <link rel="stylesheet" href="../../assets/css/admin-users.css?v=97">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=98">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=98">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=98">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=98">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=98">
+  <link rel="stylesheet" href="../../assets/css/admin-users.css?v=98">
 </head>
 <body>
   <div class="app adm adm-panel">
     <aside class="side" id="side" data-scroll-x>
       <div class="brand">
-        <img src="../../assets/images/logo.svg?v=97" alt="">
+        <img src="../../assets/images/logo.svg?v=98" alt="">
         <span class="brand-tag">Admin</span>
       </div>
       <nav class="side-nav" aria-label="Admin">
         <a class="side-link" href="../dashboard.html"><span class="icon icon-squares-2x2" aria-hidden="true"></span>Dashboard</a>
+        <a class="side-link" href="index.html" aria-current="page"><span class="icon icon-users" aria-hidden="true"></span>Users</a>
         <a class="side-link" href="../games/index.html"><span class="icon icon-puzzle-piece" aria-hidden="true"></span>Games</a>
         <a class="side-link" href="../tournaments/index.html"><span class="icon icon-trophy" aria-hidden="true"></span>Tournaments</a>
-        <button type="button" class="side-link" data-soon="Registrations"><span class="icon icon-clipboard-document-list" aria-hidden="true"></span>Registrations</button>
-        <a class="side-link" href="index.html" aria-current="page"><span class="icon icon-users" aria-hidden="true"></span>Users</a>
-        <button type="button" class="side-link" data-soon="Reward claims"><span class="icon icon-gift" aria-hidden="true"></span>Reward claims</button>
         <a class="side-link" href="../banners/index.html"><span class="icon icon-photo" aria-hidden="true"></span>Banners</a>
         <a class="side-link" href="../announcements/index.html"><span class="icon icon-megaphone" aria-hidden="true"></span>Announcements</a>
-        <a class="side-link" href="../faqs/index.html"><span class="icon icon-question-mark-circle" aria-hidden="true"></span>FAQs</a>
         <a class="side-link" href="../support/index.html"><span class="icon icon-link" aria-hidden="true"></span>Support links</a>
+        <a class="side-link" href="../faqs/index.html"><span class="icon icon-question-mark-circle" aria-hidden="true"></span>FAQs</a>
+        <button type="button" class="side-link" data-soon="Pages"><span class="icon icon-document-text" aria-hidden="true"></span>Pages</button>
         <button type="button" class="side-link" data-soon="Settings"><span class="icon icon-cog-6-tooth" aria-hidden="true"></span>Settings</button>
       </nav>
-      <button type="button" class="side-link side-logout" id="logout"><span class="icon icon-arrow-right-on-rectangle" aria-hidden="true"></span>Log out</button>
     </aside>
     <button type="button" class="scrim" id="scrim" aria-label="Close menu" hidden></button>
 
@@ -42,7 +40,14 @@
       <header class="topbar">
         <button type="button" class="menu-btn" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span class="icon icon-bars-3" aria-hidden="true"></span></button>
         <h1 class="page-title">Users</h1>
-        <span class="who"><span class="who-avatar" id="avatar" aria-hidden="true"></span><span class="who-email" id="adminEmail"></span></span>
+        <div class="account" id="account">
+          <button type="button" class="who" id="accountButton" aria-label="Account menu" aria-expanded="false" aria-controls="accountMenu"><span class="who-avatar" id="avatar" aria-hidden="true"></span><span class="who-email" id="adminEmail"></span><span class="icon icon-chevron-down" aria-hidden="true"></span></button>
+          <div class="account-menu" id="accountMenu" hidden>
+            <p class="account-email" id="menuEmail"></p>
+            <button type="button" class="account-item" data-soon="Profile"><span class="icon icon-user" aria-hidden="true"></span>Profile</button>
+            <button type="button" class="account-item account-logout" id="logout"><span class="icon icon-arrow-right-on-rectangle" aria-hidden="true"></span>Log out</button>
+          </div>
+        </div>
       </header>
 
       <main class="screen content">
@@ -65,10 +70,10 @@
     </div>
   </div>
 
-  <script src="../../assets/js/ui.js?v=97"></script>
-  <script src="../../assets/js/admin.js?v=97"></script>
-  <script src="../../assets/js/events-data.js?v=97"></script>
-  <script src="../../assets/js/admin-users-data.js?v=97"></script>
-  <script src="../../assets/js/admin-users.js?v=97"></script>
+  <script src="../../assets/js/ui.js?v=98"></script>
+  <script src="../../assets/js/admin.js?v=98"></script>
+  <script src="../../assets/js/events-data.js?v=98"></script>
+  <script src="../../assets/js/admin-users-data.js?v=98"></script>
+  <script src="../../assets/js/admin-users.js?v=98"></script>
 </body>
 </html>

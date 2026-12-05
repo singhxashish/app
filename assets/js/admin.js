@@ -22,6 +22,18 @@ const Admin = (() => {
   $('scrim').addEventListener('click', () => menu(false));
   $('side').addEventListener('click', e => { if (e.target.closest('[data-soon]')) menu(false); });
 
+  // Account menu under the avatar: Profile and Log out
+  $('menuEmail').textContent = email || '';
+  const account = open => {
+    $('accountMenu').hidden = !open;
+    $('accountButton').setAttribute('aria-expanded', String(open));
+  };
+  $('accountButton').addEventListener('click', () => account($('accountMenu').hidden));
+  // A tap anywhere else, the Escape key or choosing an item closes it
+  document.addEventListener('click', e => { if (!$('account').contains(e.target) || e.target.closest('.account-item')) account(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') account(false); });
+  window.addEventListener('pageshow', () => account(false));
+
   $('logout').addEventListener('click', () => {
     UI.store.set('adminEmail', '');
     location.replace(login);
