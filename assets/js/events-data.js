@@ -91,6 +91,7 @@ const EventUI = {
   money: amount => amount.toLocaleString('en-IN'),
   prize(e) { return this.money(e.prizePool); },
   art: e => ASSETS + 'images/events/' + e.image + '.svg',
+  sponsorLogo: key => ASSETS + 'images/sponsors/' + key + '.svg',
   // The user's own registration for a tournament, or null
   registration(e) {
     try { return JSON.parse(UI.keep.get('registration-' + e.id)) || e.demoEntry || null; } catch (error) { return e.demoEntry || null; }

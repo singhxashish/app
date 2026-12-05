@@ -68,6 +68,8 @@
     $('mode').parentElement.hidden = !item.mode;
     $('sponsorLine').hidden = !item.sponsor;
     $('sponsor').textContent = item.sponsor;
+    $('sponsorLogo').hidden = !item.sponsorLogo;
+    if (item.sponsorLogo) $('sponsorLogo').src = Admin.logoArt(item.sponsorLogo);
     $('rules').replaceChildren(...item.rules.map(rule => make('li', '', rule)));
     $('noRules').hidden = item.rules.length > 0;
     $('tid').textContent = item.id;

@@ -10,6 +10,7 @@
   const field = name => form.elements.namedItem(name);
   const picked = { game: item ? item.game : '', mode: item ? item.mode : '', status: item ? item.status : 'Upcoming' };
   const images = Admin.gallery(form, item ? item.images : []);
+  const logo = Admin.logoPicker(form, item ? item.sponsorLogo : '');
 
   // One chip of the group is chosen at a time. An optional one can be tapped off again.
   // The form's own click listener then updates the button
@@ -82,6 +83,8 @@
     },
     slots: v => !v ? '' : Number(v) < 2 ? 'At least 2 players' : Number(v) < joined ? `${joined} already joined` : '',
     prize: v => v !== '' ? '' : 'Enter the prize pool',
+    // A logo needs the sponsor's name beside it
+    sponsor: v => logo() && !v.trim() ? 'Enter the sponsor name' : '',
     roomId: v => !v || v.length >= 4 ? '' : 'At least 4 digits',
     roomKey: v => !v || v.trim().length >= 4 ? '' : 'At least 4 characters'
   });
@@ -99,11 +102,15 @@
     about: field('about').value.trim(),
     rules: field('rules').value.split('\n').map(r => r.trim()).filter(Boolean),
     sponsor: field('sponsor').value.trim(),
+    sponsorLogo: logo(),
     room: updating ? { id: field('roomId').value, key: field('roomKey').value.trim() } : { id: '', key: '' }
   });
   const before = JSON.stringify(read());
   // Needs an image and a game; an update also needs something changed
   Validate.watch(form, () => Boolean(images().length && picked.game) && (!updating || JSON.stringify(read()) !== before));
+
+  // Say why the button is off when a logo has no name yet
+  $('logoFile').addEventListener('change', () => field('sponsor').focus());
 
   let saved = false;
   form.addEventListener('submit', e => {

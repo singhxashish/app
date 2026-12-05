@@ -3,7 +3,7 @@ const Tournaments = (() => {
   const joined = e => e.teams ? e.teams.reduce((sum, t) => sum + t.players.length, 0) : (e.players || []).length;
   const start = () => EVENTS.map(e => ({
     id: e.id, title: e.title, game: e.game, mode: e.mode, map: e.map, startTime: e.startTime, slots: e.slots, joined: joined(e),
-    prizePool: e.prizePool, status: e.status, images: [e.image], about: e.about, rules: RULES, sponsor: SPONSORS[e.sponsor] || '',
+    prizePool: e.prizePool, status: e.status, images: [e.image], about: e.about, rules: RULES, sponsor: SPONSORS[e.sponsor] || '', sponsorLogo: e.sponsor || '',
     room: e.room || { id: '', key: '' }
   }));
   // Fills in what a tournament saved by an earlier version of the form does not have
@@ -13,7 +13,9 @@ const Tournaments = (() => {
     return {
       ...t, images, image: images[0], mode: t.mode || '', slots: t.slots || 0,
       rules: t.rules || (event ? RULES : []),
-      sponsor: 'sponsor' in t ? t.sponsor : (event && SPONSORS[event.sponsor]) || ''
+      sponsor: 'sponsor' in t ? t.sponsor : (event && SPONSORS[event.sponsor]) || '',
+      // A demo sponsor's logo belongs to its name only
+      sponsorLogo: 'sponsorLogo' in t ? t.sponsorLogo : event && (!('sponsor' in t) || t.sponsor === SPONSORS[event.sponsor]) ? event.sponsor || '' : ''
     };
   };
   const all = () => {

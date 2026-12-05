@@ -7,18 +7,18 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Create tournament</title>
   <link rel="icon" href="../../assets/images/logo.svg">
-  <link rel="stylesheet" href="../../assets/css/tokens.css?v=91">
-  <link rel="stylesheet" href="../../assets/css/base.css?v=91">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=91">
-  <link rel="stylesheet" href="../../assets/css/icons.css?v=91">
-  <link rel="stylesheet" href="../../assets/css/admin.css?v=91">
-  <link rel="stylesheet" href="../../assets/css/admin-tournaments.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=92">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=92">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=92">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=92">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=92">
+  <link rel="stylesheet" href="../../assets/css/admin-tournaments.css?v=92">
 </head>
 <body>
   <div class="app adm adm-panel">
     <aside class="side" id="side" data-scroll-x>
       <div class="brand">
-        <img src="../../assets/images/logo.svg?v=91" alt="">
+        <img src="../../assets/images/logo.svg?v=92" alt="">
         <span class="brand-tag">Admin</span>
       </div>
       <nav class="side-nav" aria-label="Admin">
@@ -106,16 +106,23 @@
           <label class="form-label" for="rules">Rules</label>
           <textarea class="area" id="rules" name="rules" rows="5" maxlength="800" placeholder="Write one rule on each line"></textarea>
 
-          <div class="fields">
+          <p class="form-label">Sponsor</p>
+          <div class="sponsor-row">
+            <button type="button" class="logo-pick" id="logoPick" aria-label="Choose sponsor logo">
+              <img id="logoPreview" alt="" hidden>
+              <span class="logo-empty" id="logoEmpty"><span class="icon icon-photo" aria-hidden="true"></span>Logo</span>
+            </button>
             <div class="field">
               <div class="control">
                 <span class="icon icon-shield-check" aria-hidden="true"></span>
-                <input id="sponsor" name="sponsor" type="text" autocomplete="off" maxlength="40" autocapitalize="words" enterkeyhint="done" placeholder=" ">
-                <label class="label" for="sponsor">Sponsor</label>
+                <input id="sponsor" name="sponsor" type="text" autocomplete="off" maxlength="40" autocapitalize="words" enterkeyhint="done" data-rule="sponsor" placeholder=" ">
+                <label class="label" for="sponsor">Sponsor name</label>
               </div>
               <p class="error" role="alert"></p>
             </div>
           </div>
+          <button type="button" class="link logo-remove" id="logoRemove" hidden>Remove logo</button>
+          <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 
           <div class="form-actions">
             <a class="btn btn-outline" data-back href="index.html">Cancel</a>
@@ -126,12 +133,12 @@
     </div>
   </div>
 
-  <script src="../../assets/js/ui.js?v=91"></script>
-  <script src="../../assets/js/validate.js?v=91"></script>
-  <script src="../../assets/js/admin.js?v=91"></script>
-  <script src="../../assets/js/events-data.js?v=91"></script>
-  <script src="../../assets/js/admin-games-data.js?v=91"></script>
-  <script src="../../assets/js/admin-tournaments-data.js?v=91"></script>
-  <script src="../../assets/js/admin-tournament-form.js?v=91"></script>
+  <script src="../../assets/js/ui.js?v=92"></script>
+  <script src="../../assets/js/validate.js?v=92"></script>
+  <script src="../../assets/js/admin.js?v=92"></script>
+  <script src="../../assets/js/events-data.js?v=92"></script>
+  <script src="../../assets/js/admin-games-data.js?v=92"></script>
+  <script src="../../assets/js/admin-tournaments-data.js?v=92"></script>
+  <script src="../../assets/js/admin-tournament-form.js?v=92"></script>
 </body>
 </html>

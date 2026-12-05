@@ -63,6 +63,51 @@ const Admin = (() => {
     };
     picture.src = url;
   });
+  // A logo keeps its own shape and any see-through parts; it only gets smaller
+  const shrinkLogo = file => new Promise((done, fail) => {
+    const url = URL.createObjectURL(file);
+    const picture = new Image();
+    picture.onload = () => {
+      const scale = Math.min(1, 200 / Math.max(picture.width, picture.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(picture.width * scale));
+      canvas.height = Math.max(1, Math.round(picture.height * scale));
+      canvas.getContext('2d').drawImage(picture, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      done(canvas.toDataURL('image/png'));
+    };
+    picture.onerror = () => {
+      URL.revokeObjectURL(url);
+      fail(new Error('Not an image'));
+    };
+    picture.src = url;
+  });
+  // An uploaded logo is stored as data; the demo sponsors use the app's own logos
+  const logoArt = logo => logo.startsWith('data:image/') ? logo : EventUI.sponsorLogo(logo);
+  // The sponsor's logo box on a form
+  const logoPicker = (form, start = '') => {
+    let logo = start;
+    const show = () => {
+      $('logoPreview').hidden = !logo;
+      $('logoEmpty').hidden = Boolean(logo);
+      $('logoRemove').hidden = !logo;
+      if (logo) $('logoPreview').src = logoArt(logo);
+    };
+    const changed = value => {
+      logo = value;
+      show();
+      form.dispatchEvent(new Event('input'));
+    };
+    $('logoPick').addEventListener('click', () => $('logoFile').click());
+    $('logoRemove').addEventListener('click', () => changed(''));
+    $('logoFile').addEventListener('change', () => {
+      const file = $('logoFile').files[0];
+      $('logoFile').value = '';
+      if (file) shrinkLogo(file).then(changed, badImage);
+    });
+    show();
+    return () => logo;
+  };
   const badImage = () => UI.toast('This image could not be opened', 'error');
 
   // The single image box on a form: choose and preview
@@ -162,5 +207,5 @@ const Admin = (() => {
     UI.store.set(key, '');
     UI.toast(message, 'success');
   };
-  return { email, make, paint, art, picker, gallery, toList, flash };
+  return { email, make, paint, art, picker, gallery, logoArt, logoPicker, toList, flash };
 })();
