@@ -1,4 +1,4 @@
-/* Demo users. Real accounts need a server; only the Active switch is kept, in this browser */
+/* Demo users. Real accounts need a server; only who is banned is kept, in this browser */
 const Users = (() => {
   // [name, gender, joined, played, kills, points]
   const list = [

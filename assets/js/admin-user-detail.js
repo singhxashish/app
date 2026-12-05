@@ -1,4 +1,4 @@
-/* Admin: one user, their numbers and tournaments, and the Active switch */
+/* Admin: one user, their numbers and tournaments, and the Active / Banned switch */
 (() => {
   const $ = x => document.getElementById(x);
   const { make } = Admin;
@@ -13,12 +13,12 @@
   $('joined').textContent = day.format(new Date(user.joined));
 
   let active = Users.isActive(user);
-  Admin.paint($('status'), active);
+  Admin.paint($('status'), active, 'Banned');
   $('status').addEventListener('click', () => {
     if (!Users.setActive(user, !active)) return UI.toast('Could not save', 'error');
     active = !active;
-    Admin.paint($('status'), active);
-    UI.toast(`${user.name} is ${active ? 'active' : 'inactive'} (demo)`, 'success');
+    Admin.paint($('status'), active, 'Banned');
+    UI.toast(`${user.name} is ${active ? 'active' : 'banned'} (demo)`, 'success');
   });
 
   const place = n => n + (['st', 'nd', 'rd'][n - 1] || 'th') + ' Place';

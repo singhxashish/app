@@ -33,10 +33,10 @@ const Admin = (() => {
     if (text !== undefined) el.textContent = text;
     return el;
   };
-  // Draws a switch (and the word beside it) as Active or Inactive
-  const paint = (button, active) => {
+  // Draws a switch and the word beside it. Off reads "Inactive" unless another word is given
+  const paint = (button, active, off = 'Inactive') => {
     button.setAttribute('aria-checked', String(active));
-    button.querySelector('.switch-text').textContent = active ? 'Active' : 'Inactive';
+    button.querySelector('.switch-text').textContent = active ? 'Active' : off;
   };
   return { email, make, paint };
 })();

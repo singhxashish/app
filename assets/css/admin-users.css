@@ -35,3 +35,7 @@
 .entry { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); }
 .entry .pill { flex: none; }
 .no-history { padding: var(--space-5); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--text-sm); text-align: center; }
+
+/* A banned account reads in red */
+.switch.ban[aria-checked="false"] { color: var(--danger); }
+.switch.ban[aria-checked="false"] .switch-track { background: var(--danger); }

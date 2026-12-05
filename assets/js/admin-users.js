@@ -3,7 +3,8 @@
   const $ = x => document.getElementById(x);
   const { make } = Admin;
   const filters = [...document.querySelectorAll('[data-filter]')];
-  let filter = UI.store.get('userFilter') || 'all';
+  const saved = UI.store.get('userFilter');
+  let filter = filters.some(b => b.dataset.filter === saved) ? saved : 'all';
 
   const row = user => {
     const el = make('li', '');
@@ -17,7 +18,7 @@
     const arrow = make('span', 'icon icon-chevron-right user-arrow');
     arrow.setAttribute('aria-hidden', 'true');
     link.append(avatar, info, make('span', 'user-count', user.played + ' played'), make('span', 'user-count', user.kills + ' kills'),
-      make('span', 'pill ' + (active ? 'pill-ongoing' : 'pill-completed'), active ? 'Active' : 'Inactive'), arrow);
+      make('span', 'pill ' + (active ? 'pill-ongoing' : 'pill-cancelled'), active ? 'Active' : 'Banned'), arrow);
     el.append(link);
     return el;
   };
