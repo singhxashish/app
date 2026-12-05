@@ -35,7 +35,7 @@
   if (item) {
     const title = `${item.url ? 'Edit' : 'Add'} ${SupportLinks.platform(item.id).name} link`;
     document.title = $('heading').textContent = title;
-    $('save').textContent = item.url ? 'Save changes' : 'Add link';
+    $('save').textContent = item.url ? 'Update' : 'Create';
     input.value = item.url.replace(/^mailto:/, '');
   }
   label();

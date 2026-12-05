@@ -12,7 +12,7 @@
 
   if (item) {
     document.title = $('heading').textContent = 'Edit announcement';
-    $('save').textContent = 'Save changes';
+    $('save').textContent = 'Update';
     field('title').value = item.title;
     field('text').value = item.text;
   }
@@ -34,7 +34,7 @@
       const next = { id: item ? item.id : 'A-' + Date.now(), time: item ? item.time : new Date().toISOString(), ...read() };
       if (!Announcements.save(next)) return UI.toast('Could not save. Try a different image', 'error');
       saved = true;
-      Admin.toList('announcementFlash', item ? 'Announcement updated (demo)' : 'Announcement published (demo)');
+      Admin.toList('announcementFlash', item ? 'Announcement updated (demo)' : 'Announcement created (demo)');
     });
   });
   // Coming back to a form that was already saved starts it fresh

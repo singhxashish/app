@@ -15,9 +15,9 @@
     const end = make('div', 'link-end');
     // There is nothing to switch on until a link is added
     if (item.url) end.append(Admin.toggle(item, platform.name, SupportLinks.save));
-    const edit = make('a', 'btn btn-small btn-outline', item.url ? 'Edit' : 'Add link');
+    const edit = make('a', 'btn btn-small btn-outline', item.url ? 'Edit' : 'Create');
     edit.href = 'form.html?id=' + encodeURIComponent(item.id);
-    edit.setAttribute('aria-label', `${item.url ? 'Edit' : 'Add'} ${platform.name} link`);
+    edit.setAttribute('aria-label', `${item.url ? 'Edit' : 'Create'} ${platform.name} link`);
     end.append(edit);
     el.append(badge, text, end);
     return el;

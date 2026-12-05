@@ -25,7 +25,7 @@
 
   if (item) {
     document.title = $('heading').textContent = 'Edit banner';
-    $('save').textContent = 'Save changes';
+    $('save').textContent = 'Update';
     field('title').value = item.title;
     field('text').value = item.text;
   }

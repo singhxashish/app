@@ -14,7 +14,7 @@
 
   if (game) {
     document.title = $('heading').textContent = 'Edit game';
-    $('save').textContent = 'Save changes';
+    $('save').textContent = 'Update';
     form.elements.gameName.value = game.name;
   }
   Admin.paint(status, active);
