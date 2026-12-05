@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Add banner</title>
+  <link rel="icon" href="../../assets/images/logo.svg">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=95">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=95">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=95">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=95">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=95">
+  <link rel="stylesheet" href="../../assets/css/admin-games.css?v=95">
+  <link rel="stylesheet" href="../../assets/css/admin-content.css?v=95">
+</head>
+<body>
+  <div class="app adm adm-panel">
+    <aside class="side" id="side" data-scroll-x>
+      <div class="brand">
+        <img src="../../assets/images/logo.svg?v=95" alt="">
+        <span class="brand-tag">Admin</span>
+      </div>
+      <nav class="side-nav" aria-label="Admin">
+        <a class="side-link" href="../dashboard.html"><span class="icon icon-squares-2x2" aria-hidden="true"></span>Dashboard</a>
+        <a class="side-link" href="../games/index.html"><span class="icon icon-puzzle-piece" aria-hidden="true"></span>Games</a>
+        <a class="side-link" href="../tournaments/index.html"><span class="icon icon-trophy" aria-hidden="true"></span>Tournaments</a>
+        <button type="button" class="side-link" data-soon="Registrations"><span class="icon icon-clipboard-document-list" aria-hidden="true"></span>Registrations</button>
+        <a class="side-link" href="../users/index.html"><span class="icon icon-users" aria-hidden="true"></span>Users</a>
+        <button type="button" class="side-link" data-soon="Reward claims"><span class="icon icon-gift" aria-hidden="true"></span>Reward claims</button>
+        <a class="side-link" href="index.html" aria-current="page"><span class="icon icon-photo" aria-hidden="true"></span>Banners</a>
+        <a class="side-link" href="../announcements/index.html"><span class="icon icon-megaphone" aria-hidden="true"></span>Announcements</a>
+        <a class="side-link" href="../support/index.html"><span class="icon icon-link" aria-hidden="true"></span>Support links</a>
+        <button type="button" class="side-link" data-soon="Settings"><span class="icon icon-cog-6-tooth" aria-hidden="true"></span>Settings</button>
+      </nav>
+      <button type="button" class="side-link side-logout" id="logout"><span class="icon icon-arrow-right-on-rectangle" aria-hidden="true"></span>Log out</button>
+    </aside>
+    <button type="button" class="scrim" id="scrim" aria-label="Close menu" hidden></button>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span class="icon icon-bars-3" aria-hidden="true"></span></button>
+        <h1 class="page-title" id="heading">Add banner</h1>
+        <span class="who"><span class="who-avatar" id="avatar" aria-hidden="true"></span><span class="who-email" id="adminEmail"></span></span>
+      </header>
+
+      <main class="screen content">
+        <form class="panel-form" id="itemForm" novalidate>
+          <p class="form-label">Image</p>
+          <button type="button" class="cover-pick" id="pick">
+            <img id="preview" alt="" hidden>
+            <span class="cover-empty" id="coverEmpty"><span class="icon icon-photo" aria-hidden="true"></span>Choose an image</span>
+          </button>
+          <button type="button" class="link cover-change" id="change" hidden>Change image</button>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+          <div class="fields">
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-photo" aria-hidden="true"></span>
+                <input id="title" name="title" type="text" maxlength="40" autocapitalize="sentences" enterkeyhint="done" autocomplete="off" data-rule="bannerTitle" placeholder=" ">
+                <label class="label" for="title">Title</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+          </div>
+
+          <label class="form-label" for="text">Description</label>
+          <textarea class="area" id="text" name="text" rows="3" maxlength="80" placeholder="One short line shown under the title"></textarea>
+
+          <p class="form-label">Open on tap</p>
+          <div class="filters picks" id="targets" role="group" aria-label="Open on tap"></div>
+
+          <div class="status-row">
+            <span class="form-label" id="statusLabel">Status</span>
+            <button type="button" class="switch" id="status" role="switch" aria-checked="true" aria-labelledby="statusLabel statusText"><span class="switch-text" id="statusText">Active</span><span class="switch-track" aria-hidden="true"></span></button>
+          </div>
+
+          <div class="form-actions">
+            <a class="btn btn-outline" data-back href="index.html">Cancel</a>
+            <button type="submit" class="btn" id="save" disabled>Create banner</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/ui.js?v=95"></script>
+  <script src="../../assets/js/validate.js?v=95"></script>
+  <script src="../../assets/js/admin.js?v=95"></script>
+  <script src="../../assets/js/events-data.js?v=95"></script>
+  <script src="../../assets/js/admin-content-data.js?v=95"></script>
+  <script src="../../assets/js/admin-banner-form.js?v=95"></script>
+</body>
+</html>

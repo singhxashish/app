@@ -1,0 +1,29 @@
+/* Admin: banners, announcements and support links (cards and forms reuse the games and base styles) */
+.filters.picks { margin: 0 0 var(--field-gap); }
+label.form-label { display: block; }
+.area { display: block; width: 100%; margin-bottom: var(--field-gap); padding: var(--space-3); border: 1px solid var(--outline); border-radius: var(--radius); background: var(--white); color: var(--ink); font: inherit; font-size: var(--text-sm); resize: none; outline: none; -webkit-appearance: none; appearance: none; -webkit-user-select: text; user-select: text; caret-color: var(--accent); }
+.area:focus { border-color: var(--focus); }
+.area::placeholder { color: var(--muted); }
+
+/* A long title goes to a second line beside the switch */
+.game-head { align-items: flex-start; }
+.game-head .game-name { display: -webkit-box; padding-top: 5px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+/* Text under a card title */
+.card-text { display: -webkit-box; overflow: hidden; color: var(--body); font-size: var(--text-xs); line-height: 1.6; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.card-meta { margin-top: var(--space-2); color: var(--muted); font-size: var(--text-xs); }
+.game-body .card-meta:last-of-type { margin-bottom: auto; }
+
+/* Support links */
+.toolbar-note { color: var(--body); font-size: var(--text-sm); }
+.links { margin-top: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-sheet); background: var(--white); list-style: none; overflow: hidden; }
+.links:empty { display: none; }
+.link-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.link-row + .link-row { border-top: 1px solid var(--line); }
+.link-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); }
+.link-text { flex: 1 1 140px; min-width: 0; }
+.link-name { font-size: var(--text-md); font-weight: 600; }
+.link-url { overflow: hidden; color: var(--body); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; }
+.link-url.missing { color: var(--muted); }
+.link-end { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+.link-end .btn.btn-small { min-width: 84px; }

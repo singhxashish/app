@@ -2,7 +2,8 @@
    This only hides pages in the browser. Real protection needs a server */
 const Admin = (() => {
   const $ = x => document.getElementById(x);
-  const login = new URL('../../admin/login.html', document.currentScript.src).href;
+  const scriptUrl = document.currentScript.src;
+  const login = new URL('../../admin/login.html', scriptUrl).href;
   const email = UI.store.get('adminEmail');
   if (!email) location.replace(login);
   // Coming back with the Back button after logging out must not show the panel again
@@ -38,8 +39,45 @@ const Admin = (() => {
     button.setAttribute('aria-checked', String(active));
     button.querySelector('.switch-text').textContent = active ? 'Active' : off;
   };
+  // An Active / Inactive switch on a list. It saves straight away
+  const toggle = (item, name, save) => {
+    const button = make('button', 'switch');
+    button.type = 'button';
+    button.setAttribute('role', 'switch');
+    const track = make('span', 'switch-track');
+    track.setAttribute('aria-hidden', 'true');
+    button.append(make('span', 'switch-text'), track);
+    const label = () => {
+      paint(button, item.active);
+      button.setAttribute('aria-label', `${name}: ${item.active ? 'Active' : 'Inactive'}`);
+    };
+    label();
+    button.addEventListener('click', () => {
+      item.active = !item.active;
+      if (!save(item)) {
+        item.active = !item.active;
+        return UI.toast('Could not save', 'error');
+      }
+      label();
+      UI.toast(`${name} is ${item.active ? 'active' : 'inactive'} (demo)`, 'success');
+    });
+    return button;
+  };
+  // The Active / Inactive switch on a form
+  const statusSwitch = (button, start) => {
+    let active = start;
+    paint(button, active);
+    button.addEventListener('click', () => {
+      active = !active;
+      paint(button, active);
+    });
+    return () => active;
+  };
   // Artwork: an uploaded picture is stored as data, the starting items use the app's own art
-  const art = image => image.startsWith('data:image/') ? image : EventUI.art({ image: image || 'cup' });
+  const images = new URL('../images/', scriptUrl).href;
+  const art = image => image.startsWith('data:image/') ? image
+    : image.startsWith('banner:') ? images + 'banners/' + image.slice(7) + '.svg'
+      : EventUI.art({ image: image || 'cup' });
 
   // A chosen picture, cropped to 2:1 and made small enough to keep
   const shrink = file => new Promise((done, fail) => {
@@ -207,5 +245,5 @@ const Admin = (() => {
     UI.store.set(key, '');
     UI.toast(message, 'success');
   };
-  return { email, make, paint, art, picker, gallery, logoArt, logoPicker, toList, flash };
+  return { email, make, paint, toggle, statusSwitch, art, picker, gallery, logoArt, logoPicker, toList, flash };
 })();
