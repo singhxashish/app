@@ -31,3 +31,7 @@ label.form-label { display: block; }
 /* FAQs: the category, the question and the start of its answer */
 .faq-text { flex-basis: 260px; }
 .faq-question { margin: var(--space-2) 0 var(--space-1); font-size: var(--text-md); font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+
+/* Pages: a tall box for long text, which scrolls inside itself */
+.fields.first { margin-top: 0; }
+.area.tall { height: 280px; line-height: 1.6; overflow-y: auto; overscroll-behavior: contain; }

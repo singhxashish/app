@@ -1,4 +1,4 @@
-/* Banners, announcements, support links and FAQs (demo). Saved in this browser only; real lists need a server */
+/* Banners, announcements, support links, FAQs and pages (demo). Saved in this browser only; real lists need a server */
 const Store = (key, start) => {
   const all = () => {
     try { return JSON.parse(UI.keep.get(key)) || start.map(item => ({ ...item })); }
@@ -62,3 +62,15 @@ const Faqs = Store('admin-faqs', [
   { id: 'F-6', category: 'Match', question: 'Where can I see the results?', answer: 'Open a completed tournament and tap View Results.', active: true },
   { id: 'F-7', category: 'Account', question: 'How do I change my password?', answer: 'Go to Profile, tap Edit profile and use the Change password section.', active: true }
 ]);
+
+// Text pages of the app. The starting ones are empty until the real text is written
+const Pages = Store('admin-pages', [
+  { id: 'P-1', title: 'Terms and Conditions', content: '', updated: '', active: true },
+  { id: 'P-2', title: 'Privacy Policy', content: '', updated: '', active: true },
+  { id: 'P-3', title: 'About us', content: '', updated: '', active: true }
+]);
+// "5 Dec 2026", in India time
+Pages.day = time => {
+  const part = options => new Date(time).toLocaleString('en-US', { timeZone: 'Asia/Kolkata', ...options });
+  return `${part({ day: 'numeric' })} ${part({ month: 'short' })} ${part({ year: 'numeric' })}`;
+};
