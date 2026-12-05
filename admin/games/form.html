@@ -7,18 +7,18 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Add game</title>
   <link rel="icon" href="../../assets/images/logo.svg">
-  <link rel="stylesheet" href="../../assets/css/tokens.css?v=106">
-  <link rel="stylesheet" href="../../assets/css/base.css?v=106">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=106">
-  <link rel="stylesheet" href="../../assets/css/icons.css?v=106">
-  <link rel="stylesheet" href="../../assets/css/admin.css?v=106">
-  <link rel="stylesheet" href="../../assets/css/admin-games.css?v=106">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=107">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=107">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=107">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=107">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=107">
+  <link rel="stylesheet" href="../../assets/css/admin-games.css?v=107">
 </head>
 <body>
   <div class="app adm adm-panel">
     <aside class="side" id="side" data-scroll-x>
       <div class="brand">
-        <img src="../../assets/images/logo.svg?v=106" alt="">
+        <img src="../../assets/images/logo.svg?v=107" alt="">
         <span class="brand-tag">Admin</span>
       </div>
       <nav class="side-nav" aria-label="Admin">
@@ -71,6 +71,11 @@
           </div>
           </div>
 
+          <p class="form-label">Roles</p>
+          <ol class="roles" id="roles"></ol>
+          <p class="role-error" id="roleError" role="alert" hidden></p>
+          <button type="button" class="link add-role" id="addRole"><span class="icon icon-plus" aria-hidden="true"></span>Add role</button>
+
           <div class="status-row">
             <span class="form-label" id="statusLabel">Status</span>
             <button type="button" class="switch" id="status" role="switch" aria-checked="true" aria-labelledby="statusLabel statusText"><span class="switch-text" id="statusText">Active</span><span class="switch-track" aria-hidden="true"></span></button>
@@ -85,11 +90,11 @@
     </div>
   </div>
 
-  <script src="../../assets/js/ui.js?v=106"></script>
-  <script src="../../assets/js/validate.js?v=106"></script>
-  <script src="../../assets/js/admin.js?v=106"></script>
-  <script src="../../assets/js/events-data.js?v=106"></script>
-  <script src="../../assets/js/admin-games-data.js?v=106"></script>
-  <script src="../../assets/js/admin-game-form.js?v=106"></script>
+  <script src="../../assets/js/ui.js?v=107"></script>
+  <script src="../../assets/js/validate.js?v=107"></script>
+  <script src="../../assets/js/admin.js?v=107"></script>
+  <script src="../../assets/js/events-data.js?v=107"></script>
+  <script src="../../assets/js/admin-games-data.js?v=107"></script>
+  <script src="../../assets/js/admin-game-form.js?v=107"></script>
 </body>
 </html>

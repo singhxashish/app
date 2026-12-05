@@ -39,7 +39,11 @@
     const edit = make('a', 'btn btn-small btn-outline', 'Edit');
     edit.href = 'form.html?id=' + encodeURIComponent(game.id);
     edit.setAttribute('aria-label', 'Edit ' + game.name);
-    body.append(head, edit);
+    const roles = make('ul', 'game-roles');
+    roles.setAttribute('aria-label', 'Roles');
+    roles.append(...game.roles.map(name => make('li', 'game-role', name)));
+    if (!game.roles.length) roles.append(make('li', 'game-role none', 'No roles'));
+    body.append(head, roles, edit);
     el.append(image, body);
     return el;
   };
