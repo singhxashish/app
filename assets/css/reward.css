@@ -1,0 +1,22 @@
+/* Rewards pages. Same tokens and cover as the other pages. */
+.screen.rewards { display: block; }
+.reward-tabs { position: sticky; z-index: 1; top: calc(-1 * var(--space-4)); display: grid; grid-template-columns: 1fr 1fr; margin: var(--space-3) calc(-1 * var(--space-5)) 0; padding: 0 var(--space-5); border-bottom: 1px solid var(--line); background: var(--white); }
+.reward-tab { height: 44px; border-bottom: 2px solid transparent; background: transparent; color: var(--body); font-size: var(--text-sm); font-weight: 600; }
+.reward-tab[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--accent); }
+
+.reward-list { margin-top: var(--space-4); list-style: none; }
+.reward { padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sheet); }
+.reward + .reward { margin-top: var(--space-3); }
+.reward-top { display: flex; align-items: center; gap: var(--space-3); }
+.reward-image { flex: none; width: 64px; height: 64px; border-radius: var(--radius); object-fit: cover; }
+.reward-info { min-width: 0; }
+.reward-prize { font-size: var(--text-md); font-weight: 600; line-height: 1.3; }
+.reward-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--body); font-size: var(--text-xs); }
+.reward .btn { margin-top: var(--space-3); }
+.reward-state { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); color: var(--body); font-size: var(--text-sm); }
+.reward-badge { padding: 2px var(--space-2); border-radius: 4px; font-size: var(--text-xs); font-weight: 600; }
+.reward-badge.processing { background: var(--accent-soft); color: var(--accent); }
+.reward-badge.delivered { background: var(--success-soft); color: var(--success); }
+
+.claim-prize { margin-top: var(--space-4); padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sheet); }
+.claim-prize + .form { margin-top: var(--space-5); }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2563EB">
+  <title>My Rewards</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=79">
+  <link rel="stylesheet" href="../assets/css/base.css?v=79">
+  <link rel="stylesheet" href="../assets/css/components.css?v=79">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=79">
+  <link rel="stylesheet" href="../assets/css/events.css?v=79">
+  <link rel="stylesheet" href="../assets/css/reward.css?v=79">
+</head>
+<body>
+  <div class="app">
+    <header class="cover">
+      <a class="cover-back" data-back href="../profile/index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=79" alt="">
+    </header>
+
+    <main class="screen sheet rewards">
+      <h1 class="title">My Rewards</h1>
+      <p class="subtitle">Claim the prizes you have won.</p>
+
+      <div class="reward-tabs" role="tablist" aria-label="Rewards">
+        <button type="button" class="reward-tab" role="tab" data-view="ready" aria-selected="true">To Claim<span class="tab-count" id="readyCount">0</span></button>
+        <button type="button" class="reward-tab" role="tab" data-view="claimed" aria-selected="false">Claimed</button>
+      </div>
+
+      <ul class="reward-list" id="list"></ul>
+      <p class="empty" id="empty" hidden></p>
+    </main>
+  </div>
+
+  <script src="../assets/js/ui.js?v=79"></script>
+  <script src="../assets/js/rewards-data.js?v=79"></script>
+  <script src="../assets/js/reward.js?v=79"></script>
+</body>
+</html>

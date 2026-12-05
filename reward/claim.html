@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2563EB">
+  <title>Claim Reward</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=79">
+  <link rel="stylesheet" href="../assets/css/base.css?v=79">
+  <link rel="stylesheet" href="../assets/css/components.css?v=79">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=79">
+  <link rel="stylesheet" href="../assets/css/events.css?v=79">
+  <link rel="stylesheet" href="../assets/css/reward.css?v=79">
+</head>
+<body>
+  <div class="app">
+    <header class="cover">
+      <a class="cover-back" data-back href="index.html" aria-label="Back"><span class="icon icon-chevron-left" aria-hidden="true"></span></a>
+      <img class="cover-logo" src="../assets/images/logo-light.svg?v=79" alt="">
+    </header>
+
+    <main class="screen sheet">
+      <h1 class="title">Claim Reward</h1>
+      <p class="subtitle">Tell us where to send your prize.</p>
+
+      <div class="reward-top claim-prize" id="prize"></div>
+
+      <form class="form" id="claimForm" novalidate>
+        <div class="field">
+          <div class="control">
+            <span class="icon icon-user" aria-hidden="true"></span>
+            <input id="name" name="name" type="text" enterkeyhint="next" autocomplete="name" data-rule="name" placeholder=" ">
+            <label class="label" for="name">Full name</label>
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+        <div class="field">
+          <div class="control">
+            <span class="icon icon-phone" aria-hidden="true"></span>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" enterkeyhint="next" autocomplete="tel-national" data-rule="phone" placeholder=" ">
+            <label class="label" for="phone">Phone number</label>
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+        <div class="field">
+          <div class="control">
+            <span class="icon icon-map-pin" aria-hidden="true"></span>
+            <input id="address" name="address" type="text" enterkeyhint="next" autocomplete="street-address" data-rule="address" placeholder=" ">
+            <label class="label" for="address">Address</label>
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+        <div class="field">
+          <div class="control">
+            <span class="icon icon-building-office-2" aria-hidden="true"></span>
+            <input id="city" name="city" type="text" enterkeyhint="next" autocomplete="address-level2" data-rule="city" placeholder=" ">
+            <label class="label" for="city">City</label>
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+        <div class="field">
+          <div class="control">
+            <span class="icon icon-hashtag" aria-hidden="true"></span>
+            <input id="pin" name="pin" type="text" inputmode="numeric" maxlength="6" enterkeyhint="go" autocomplete="postal-code" data-rule="pin" placeholder=" ">
+            <label class="label" for="pin">PIN code</label>
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+        <button type="submit" class="btn" disabled>Submit Claim</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="../assets/js/ui.js?v=79"></script>
+  <script src="../assets/js/validate.js?v=79"></script>
+  <script src="../assets/js/rewards-data.js?v=79"></script>
+  <script src="../assets/js/claim.js?v=79"></script>
+</body>
+</html>
