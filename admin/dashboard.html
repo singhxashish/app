@@ -7,17 +7,18 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Admin dashboard</title>
   <link rel="icon" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=100">
-  <link rel="stylesheet" href="../assets/css/base.css?v=100">
-  <link rel="stylesheet" href="../assets/css/components.css?v=100">
-  <link rel="stylesheet" href="../assets/css/icons.css?v=100">
-  <link rel="stylesheet" href="../assets/css/admin.css?v=100">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=101">
+  <link rel="stylesheet" href="../assets/css/base.css?v=101">
+  <link rel="stylesheet" href="../assets/css/components.css?v=101">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=101">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=101">
+  <link rel="stylesheet" href="../assets/css/admin-dashboard.css?v=101">
 </head>
 <body>
   <div class="app adm adm-panel">
     <aside class="side" id="side" data-scroll-x>
       <div class="brand">
-        <img src="../assets/images/logo.svg?v=100" alt="">
+        <img src="../assets/images/logo.svg?v=101" alt="">
         <span class="brand-tag">Admin</span>
       </div>
       <nav class="side-nav" aria-label="Admin">
@@ -50,57 +51,32 @@
       </header>
 
       <main class="screen content">
-        <div class="stats">
-          <article class="stat">
-            <span class="stat-icon"><span class="icon icon-trophy" aria-hidden="true"></span></span>
-            <div><p class="stat-value" id="statTournaments">0</p><p class="stat-label">Tournaments</p></div>
-          </article>
-          <article class="stat">
-            <span class="stat-icon"><span class="icon icon-clock" aria-hidden="true"></span></span>
-            <div><p class="stat-value" id="statLive">0</p><p class="stat-label">Upcoming and ongoing</p></div>
-          </article>
-          <article class="stat">
-            <span class="stat-icon"><span class="icon icon-user-group" aria-hidden="true"></span></span>
-            <div><p class="stat-value" id="statPlayers">0</p><p class="stat-label">Players joined</p></div>
-          </article>
-          <article class="stat">
-            <span class="stat-icon"><span class="icon icon-gift" aria-hidden="true"></span></span>
-            <div><p class="stat-value" id="statClaims">0</p><p class="stat-label">Pending claims</p></div>
-          </article>
+        <div class="charts">
+          <section class="chart-card" aria-labelledby="usersTitle">
+            <div class="chart-head">
+              <h2 class="block-title" id="usersTitle">Users</h2>
+              <a class="link" href="users/index.html">View all</a>
+            </div>
+            <div class="chart-body" id="usersChart"></div>
+          </section>
+          <section class="chart-card" aria-labelledby="toursTitle">
+            <div class="chart-head">
+              <h2 class="block-title" id="toursTitle">Tournaments</h2>
+              <a class="link" href="tournaments/index.html">View all</a>
+            </div>
+            <div class="chart-body" id="toursChart"></div>
+          </section>
         </div>
-
-        <section class="block">
-          <div class="block-head">
-            <h2 class="block-title">Tournaments</h2>
-            <a class="btn btn-small" href="tournaments/create.html"><span class="icon icon-plus" aria-hidden="true"></span>Create</a>
-          </div>
-          <div class="table-wrap" data-scroll-x>
-            <table class="table">
-              <thead><tr><th>ID</th><th>Title</th><th>Game</th><th>Mode</th><th>Date</th><th>Players</th><th>Reward pool</th><th>Status</th></tr></thead>
-              <tbody id="tournaments"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="block">
-          <div class="block-head"><h2 class="block-title">Pending reward claims</h2></div>
-          <div class="table-wrap" data-scroll-x>
-            <table class="table">
-              <thead><tr><th>Claim</th><th>Player</th><th>Prize</th><th>Tournament</th><th></th></tr></thead>
-              <tbody id="claims"></tbody>
-            </table>
-          </div>
-          <p class="block-empty" id="noClaims" hidden>No pending claims.</p>
-        </section>
         <p class="demo-note">Demo data. Nothing here is connected to the user app yet.</p>
       </main>
     </div>
   </div>
 
-  <script src="../assets/js/ui.js?v=100"></script>
-  <script src="../assets/js/admin.js?v=100"></script>
-  <script src="../assets/js/events-data.js?v=100"></script>
-  <script src="../assets/js/admin-tournaments-data.js?v=100"></script>
-  <script src="../assets/js/admin-dashboard.js?v=100"></script>
+  <script src="../assets/js/ui.js?v=101"></script>
+  <script src="../assets/js/admin.js?v=101"></script>
+  <script src="../assets/js/events-data.js?v=101"></script>
+  <script src="../assets/js/admin-users-data.js?v=101"></script>
+  <script src="../assets/js/admin-tournaments-data.js?v=101"></script>
+  <script src="../assets/js/admin-dashboard.js?v=101"></script>
 </body>
 </html>

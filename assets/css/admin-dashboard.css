@@ -1,0 +1,24 @@
+/* Admin dashboard: two pie charts. No hover and no gradients */
+.charts { display: grid; gap: var(--space-4); max-width: 900px; margin: 0 auto; }
+@media (min-width: 700px) { .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.chart-card { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-sheet); background: var(--white); }
+.chart-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4); border-bottom: 1px solid var(--line); }
+.chart-body { padding: 20px var(--space-4) var(--space-2); }
+.pie { display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto; }
+/* The white edge keeps neighbouring slices apart */
+.slice { stroke: var(--white); stroke-width: 2; stroke-linejoin: round; }
+.chart-total { margin-top: var(--space-4); color: var(--body); font-size: var(--text-sm); text-align: center; }
+.chart-total strong { color: var(--ink); font-size: var(--text-title); font-weight: 600; }
+.legend { margin-top: var(--space-3); list-style: none; }
+.legend-row { display: flex; align-items: center; gap: var(--space-3); min-height: 42px; border-top: 1px solid var(--line); font-size: var(--text-sm); }
+.legend-key { flex: none; width: 12px; height: 12px; border-radius: 3px; }
+.legend-name { flex: 1; min-width: 0; color: var(--body); }
+.legend-count { font-weight: 600; }
+.legend-share { flex: none; width: 42px; color: var(--muted); text-align: right; }
+
+/* Chart colours, checked to stay apart for colour-blind readers */
+.tone-blue { fill: var(--accent); background: var(--accent); }
+.tone-green { fill: var(--success); background: var(--success); }
+.tone-violet { fill: #7C3AED; background: #7C3AED; }
+.tone-red { fill: var(--danger); background: var(--danger); }
+.tone-none { fill: var(--line); }
