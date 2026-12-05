@@ -7,18 +7,18 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Add game</title>
   <link rel="icon" href="../../assets/images/logo.svg">
-  <link rel="stylesheet" href="../../assets/css/tokens.css?v=85">
-  <link rel="stylesheet" href="../../assets/css/base.css?v=85">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=85">
-  <link rel="stylesheet" href="../../assets/css/icons.css?v=85">
-  <link rel="stylesheet" href="../../assets/css/admin.css?v=85">
-  <link rel="stylesheet" href="../../assets/css/admin-games.css?v=85">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=86">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=86">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=86">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=86">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=86">
+  <link rel="stylesheet" href="../../assets/css/admin-games.css?v=86">
 </head>
 <body>
   <div class="app adm adm-panel">
     <aside class="side" id="side" data-scroll-x>
       <div class="brand">
-        <img src="../../assets/images/logo.svg?v=85" alt="">
+        <img src="../../assets/images/logo.svg?v=86" alt="">
         <span class="brand-tag">Admin</span>
       </div>
       <nav class="side-nav" aria-label="Admin">
@@ -44,7 +44,7 @@
 
       <main class="screen content">
         <form class="game-form" id="gameForm" novalidate>
-          <p class="form-label">Cover image</p>
+          <p class="form-label">Image</p>
           <button type="button" class="cover-pick" id="pick">
             <img id="preview" alt="" hidden>
             <span class="cover-empty" id="coverEmpty"><span class="icon icon-photo" aria-hidden="true"></span>Choose an image</span>
@@ -56,33 +56,16 @@
           <div class="field">
             <div class="control">
               <span class="icon icon-puzzle-piece" aria-hidden="true"></span>
-              <input id="gameName" name="gameName" type="text" maxlength="40" autocapitalize="words" enterkeyhint="next" autocomplete="off" data-rule="gameName" placeholder=" ">
-              <label class="label" for="gameName">Game name</label>
-            </div>
-            <p class="error" role="alert"></p>
-          </div>
-          <div class="field">
-            <div class="control">
-              <span class="icon icon-map" aria-hidden="true"></span>
-              <input id="maps" name="maps" type="text" maxlength="200" enterkeyhint="done" autocomplete="off" data-rule="maps" placeholder=" ">
-              <label class="label" for="maps">Maps, separated by commas</label>
+              <input id="gameName" name="gameName" type="text" maxlength="40" autocapitalize="words" enterkeyhint="done" autocomplete="off" data-rule="gameName" placeholder=" ">
+              <label class="label" for="gameName">Title</label>
             </div>
             <p class="error" role="alert"></p>
           </div>
           </div>
 
-          <p class="form-label">Modes</p>
-          <div class="choices" role="group" aria-label="Modes">
-              <button type="button" class="choice" data-mode="Solo" aria-pressed="false">Solo</button>
-              <button type="button" class="choice" data-mode="Duo" aria-pressed="false">Duo</button>
-              <button type="button" class="choice" data-mode="Squad" aria-pressed="false">Squad</button>
-              <button type="button" class="choice" data-mode="5v5" aria-pressed="false">5v5</button>
-          </div>
-
-          <p class="form-label">Status</p>
-          <div class="choices" role="group" aria-label="Status">
-              <button type="button" class="choice" data-status="Active" aria-pressed="true">Active</button>
-              <button type="button" class="choice" data-status="Hidden" aria-pressed="false">Hidden</button>
+          <div class="status-row">
+            <span class="form-label" id="statusLabel">Status</span>
+            <button type="button" class="switch" id="status" role="switch" aria-checked="true" aria-labelledby="statusLabel statusText"><span class="switch-text" id="statusText">Active</span><span class="switch-track" aria-hidden="true"></span></button>
           </div>
 
           <div class="form-actions">
@@ -94,11 +77,11 @@
     </div>
   </div>
 
-  <script src="../../assets/js/ui.js?v=85"></script>
-  <script src="../../assets/js/validate.js?v=85"></script>
-  <script src="../../assets/js/admin.js?v=85"></script>
-  <script src="../../assets/js/events-data.js?v=85"></script>
-  <script src="../../assets/js/admin-games-data.js?v=85"></script>
-  <script src="../../assets/js/admin-game-form.js?v=85"></script>
+  <script src="../../assets/js/ui.js?v=86"></script>
+  <script src="../../assets/js/validate.js?v=86"></script>
+  <script src="../../assets/js/admin.js?v=86"></script>
+  <script src="../../assets/js/events-data.js?v=86"></script>
+  <script src="../../assets/js/admin-games-data.js?v=86"></script>
+  <script src="../../assets/js/admin-game-form.js?v=86"></script>
 </body>
 </html>

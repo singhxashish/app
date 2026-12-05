@@ -16,7 +16,6 @@ a.btn.btn-small, a.btn.btn-outline { display: flex; }
 .game-body { display: flex; flex: 1; flex-direction: column; padding: var(--space-4); }
 .game-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-1); }
 .game-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-md); font-weight: 600; }
-.game-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--body); font-size: var(--text-xs); line-height: 1.7; }
 .game-body .btn.btn-small { width: 100%; margin-top: var(--space-3); }
 .no-games { margin-top: 32px; color: var(--muted); font-size: var(--text-sm); text-align: center; }
 
@@ -28,8 +27,16 @@ a.btn.btn-small, a.btn.btn-outline { display: flex; }
 .cover-empty .icon { width: 28px; height: 28px; color: var(--accent); }
 .cover-change { display: block; margin: var(--space-2) 0 0 auto; }
 .fields { margin-top: 20px; }
-.choices { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--field-gap); }
-.choice { min-width: 76px; height: 38px; padding: 0 var(--space-4); border: 1px solid var(--outline); border-radius: var(--radius); background: var(--white); color: var(--body); font-size: var(--text-sm); font-weight: 600; }
-.choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-2); }
 .form-actions .btn { margin: 0; }
+
+/* Active / Inactive switch */
+.status-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--field-gap); }
+.status-row .form-label { margin: 0; }
+.switch { display: flex; flex: none; align-items: center; gap: var(--space-2); min-height: 32px; color: var(--muted); font-size: var(--text-xs); font-weight: 600; }
+.switch-text { min-width: 50px; text-align: right; }
+.switch-track { position: relative; width: 40px; height: 22px; border-radius: 11px; background: var(--outline); transition: background-color .15s; }
+.switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--white); transition: transform .15s; }
+.switch[aria-checked="true"] { color: var(--success); }
+.switch[aria-checked="true"] .switch-track { background: var(--success); }
+.switch[aria-checked="true"] .switch-track::after { transform: translateX(18px); }

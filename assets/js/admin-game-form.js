@@ -6,12 +6,10 @@
   if (id && !game) return location.replace('index.html');
 
   const form = $('gameForm');
-  const modes = [...form.querySelectorAll('[data-mode]')];
-  const states = [...form.querySelectorAll('[data-status]')];
+  const status = $('status');
   let image = game ? game.image : '';
+  let active = game ? game.active : true;
 
-  const pressed = (button, on) => button.setAttribute('aria-pressed', String(on));
-  const isOn = button => button.getAttribute('aria-pressed') === 'true';
   const showImage = () => {
     $('preview').hidden = !image;
     $('coverEmpty').hidden = Boolean(image);
@@ -19,28 +17,22 @@
     if (image) $('preview').src = Games.art({ image });
     $('pick').setAttribute('aria-label', image ? 'Change cover image' : 'Choose cover image');
   };
-  const mapList = text => [...new Set(text.split(',').map(m => m.trim()).filter(Boolean))];
-  const read = () => ({
-    name: form.elements.gameName.value.trim(),
-    image,
-    modes: modes.filter(isOn).map(b => b.dataset.mode),
-    maps: mapList(form.elements.maps.value),
-    status: states.find(isOn).dataset.status
-  });
+  const read = () => ({ name: form.elements.gameName.value.trim(), image, active });
 
   if (game) {
     document.title = $('heading').textContent = 'Edit game';
     $('save').textContent = 'Save changes';
     form.elements.gameName.value = game.name;
-    form.elements.maps.value = game.maps.join(', ');
-    modes.forEach(b => pressed(b, game.modes.includes(b.dataset.mode)));
-    states.forEach(b => pressed(b, b.dataset.status === game.status));
   }
+  Games.paint(status, active);
   showImage();
   const before = JSON.stringify(read());
 
-  modes.forEach(b => b.addEventListener('click', () => pressed(b, !isOn(b))));
-  states.forEach(b => b.addEventListener('click', () => states.forEach(other => pressed(other, other === b))));
+  // The form's click listener (Validate.watch) runs after this and updates the button
+  status.addEventListener('click', () => {
+    active = !active;
+    Games.paint(status, active);
+  });
 
   // The chosen picture is cropped to 2:1 and made small before it is kept
   [$('pick'), $('change')].forEach(b => b.addEventListener('click', () => $('file').click()));
@@ -74,13 +66,12 @@
   Object.assign(Validate, {
     gameName: v => {
       const name = v.trim().toLowerCase();
-      if (name.length < 2) return 'Enter the game name';
-      return Games.all().some(g => g.id !== id && g.name.toLowerCase() === name) ? 'This game is already added' : '';
-    },
-    maps: v => mapList(v).length ? '' : 'Enter at least one map'
+      if (name.length < 2) return 'Enter the title';
+      return Games.all().some(g => g.id !== id && g.name.toLowerCase() === name) ? 'This title is already added' : '';
+    }
   });
-  // A new game needs a picture and a mode; an update also needs something changed
-  Validate.watch(form, () => Boolean(image) && modes.some(isOn) && (!game || JSON.stringify(read()) !== before));
+  // A new game needs a picture; an update also needs something changed
+  Validate.watch(form, () => Boolean(image) && (!game || JSON.stringify(read()) !== before));
 
   let saved = false;
   form.addEventListener('submit', e => {
