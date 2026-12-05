@@ -63,9 +63,11 @@ const Tournaments = (() => {
     const event = EVENTS.find(e => e.id === id) || {};
     const out = kicked(id).map(k => k.name);
     const names = event.teams ? event.teams.map(team => team.name) : event.players || [];
-    return { team: Boolean(event.teams), names: names.filter(name => !out.includes(name)) };
+    const members = name => ((event.teams || []).find(team => team.name === name) || { players: [] }).players.map(([player, role]) => ({ name: player, role }));
+    return { team: Boolean(event.teams), names: names.filter(name => !out.includes(name)), members };
   };
-  // A tournament's result: { perKill, rows: [{ name, place, kills, points }] }, or null
+  // A tournament's result, or null: { perKill, rows: [{ name, place, kills, points, players? }] }
+  // place 0 means no placement; a team row's players are [{ name, kills }]
   const results = () => {
     try { return JSON.parse(UI.keep.get('admin-results')) || {}; } catch (error) { return {}; }
   };
@@ -74,7 +76,7 @@ const Tournaments = (() => {
     const record = results()[id] || (event && event.results ? { perKill: 1, rows: event.results.map((r, i) => ({ ...r, place: i + 1 })) } : null);
     if (!record) return null;
     const out = kicked(id).map(k => k.name);
-    return { ...record, rows: record.rows.filter(r => !out.includes(r.name)).sort((a, b) => a.place - b.place) };
+    return { ...record, rows: record.rows.filter(r => !out.includes(r.name)).sort((a, b) => (a.place || Infinity) - (b.place || Infinity) || b.points - a.points) };
   };
   // False if the browser could not store it
   const setResult = (id, record) => {

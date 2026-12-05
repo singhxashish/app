@@ -45,30 +45,57 @@ const Admin = (() => {
     location.replace(login);
   });
 
-  // Our own "are you sure" box, in place of the browser's. Choosing a reason is optional
-  const confirm = ({ title, text, reasons = [], action, tone = 'btn-red', done }) => {
+  // Our own box over the page, in place of the browser's. Returns the function that closes it
+  const modal = (box, title, first) => {
     const back = document.activeElement;
     const shade = make('div', 'dialog-shade');
-    const box = make('div', 'dialog');
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-labelledby', 'dialogTitle');
     const heading = make('h2', 'dialog-title', title);
     heading.id = 'dialogTitle';
-    box.append(heading, make('p', 'dialog-text', text));
-    let reason = '';
-    const button = (className, label, click) => {
-      const el = make('button', className, label);
-      el.type = 'button';
-      el.addEventListener('click', click);
-      return el;
+    box.prepend(heading);
+    const close = () => {
+      shade.remove();
+      document.removeEventListener('keydown', keys);
+      window.removeEventListener('pagehide', close);
+      if (back && back.isConnected) back.focus();
     };
+    // Escape closes; Tab stays inside the box
+    const keys = e => {
+      if (e.key === 'Escape') return close();
+      if (e.key !== 'Tab') return;
+      const all = [...box.querySelectorAll('button:not(:disabled)')];
+      const next = all.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+      e.preventDefault();
+      all[(next + all.length) % all.length].focus();
+    };
+    shade.append(box);
+    shade.addEventListener('click', e => { if (e.target === shade) close(); });
+    document.addEventListener('keydown', keys);
+    window.addEventListener('pagehide', close);
+    document.querySelector('.app').append(shade);
+    first.focus();
+    return close;
+  };
+  const press = (className, label, click) => {
+    const el = make('button', className, label);
+    el.type = 'button';
+    el.addEventListener('click', click);
+    return el;
+  };
+  // "Are you sure". Choosing a reason is optional
+  const confirm = ({ title, text, reasons = [], action, tone = 'btn-red', done }) => {
+    const box = make('div', 'dialog');
+    box.append(make('p', 'dialog-text', text));
+    let reason = '';
+    let close;
     if (reasons.length) {
       const chips = make('div', 'filters dialog-reasons');
       chips.setAttribute('role', 'group');
       chips.setAttribute('aria-label', 'Reason');
       chips.append(...reasons.map(name => {
-        const chip = button('filter', name, () => {
+        const chip = press('filter', name, () => {
           reason = reason === name ? '' : name;
           [...chips.children].forEach(other => other.setAttribute('aria-pressed', String(other.textContent === reason)));
         });
@@ -77,35 +104,35 @@ const Admin = (() => {
       }));
       box.append(make('p', 'dialog-label', 'Reason (optional)'), chips);
     }
-    const close = () => {
-      shade.remove();
-      document.removeEventListener('keydown', keys);
-      window.removeEventListener('pagehide', close);
-      if (back && back.isConnected) back.focus();
-    };
-    const cancel = button('btn btn-outline', 'Cancel', close);
-    const go = button('btn ' + tone, action, () => {
+    const cancel = press('btn btn-outline', 'Cancel', () => close());
+    const go = press('btn ' + tone, action, () => {
       close();
       done(reason);
     });
-    // Escape closes; Tab stays inside the box
-    const keys = e => {
-      if (e.key === 'Escape') return close();
-      if (e.key !== 'Tab') return;
-      const all = [...box.querySelectorAll('button')];
-      const next = all.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
-      e.preventDefault();
-      all[(next + all.length) % all.length].focus();
-    };
     const actions = make('div', 'form-actions');
     actions.append(cancel, go);
     box.append(actions);
-    shade.append(box);
-    shade.addEventListener('click', e => { if (e.target === shade) close(); });
-    document.addEventListener('keydown', keys);
-    window.addEventListener('pagehide', close);
-    document.querySelector('.app').append(shade);
-    cancel.focus();
+    close = modal(box, title, cancel);
+  };
+  // A list to pick one value from: [{ value, label, note, selected, disabled }]
+  const choose = ({ title, options, done }) => {
+    const box = make('div', 'dialog chooser');
+    let close;
+    const list = make('div', 'options');
+    list.setAttribute('data-scroll-x', '');
+    list.append(...options.map(o => {
+      const option = press('option', undefined, () => {
+        close();
+        done(o.value);
+      });
+      option.disabled = Boolean(o.disabled);
+      option.setAttribute('aria-pressed', String(Boolean(o.selected)));
+      option.append(make('span', 'option-label', o.label), make('span', 'option-note', o.note || ''));
+      return option;
+    }));
+    const cancel = press('btn btn-outline', 'Cancel', () => close());
+    box.append(list, cancel);
+    close = modal(box, title, list.querySelector('[aria-pressed="true"]') || cancel);
   };
   // A team's logo: the first letters of its name
   const teamLogo = name => {
@@ -331,5 +358,5 @@ const Admin = (() => {
     UI.store.set(key, '');
     UI.toast(message, 'success');
   };
-  return { email, who, confirm, teamLogo, make, paint, toggle, statusSwitch, art, picker, gallery, logoArt, logoPicker, toList, flash };
+  return { email, who, confirm, choose, teamLogo, make, paint, toggle, statusSwitch, art, picker, gallery, logoArt, logoPicker, toList, flash };
 })();

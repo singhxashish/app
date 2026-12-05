@@ -153,7 +153,7 @@
     const record = item.status === 'Completed' ? Tournaments.result(id) : null;
     const results = record ? record.rows : [];
     $('resultsCard').hidden = !results.length;
-    $('results').replaceChildren(...results.map(r => row(`${r.place}. ${r.name}`, `${r.kills} kills`, r.points + ' points')));
+    $('results').replaceChildren(...results.map(r => row(r.place ? `${r.place}. ${r.name}` : r.name, `${r.kills} kills`, r.points + ' points')));
     // Results are given once the match has started
     $('resultLink').hidden = !(item.status === 'Ongoing' || item.status === 'Completed');
     $('resultLink').href = 'result.html?id=' + encodeURIComponent(item.id);
