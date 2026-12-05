@@ -116,6 +116,7 @@
   const isTime = text => /^([01]\d|2[0-3]):[0-5]\d$/.test(text);
   const startTime = () => `${isoDay(field('date').value)}T${field('time').value}:00+05:30`;
   const joined = item ? item.joined : 0;
+  const present = item ? Tournaments.joinedNow(item) : 0;
 
   Object.assign(Validate, {
     tourTitle: v => v.trim().length >= 3 ? '' : 'Enter the title',
@@ -129,7 +130,7 @@
       if (!isTime(v)) return 'Use 00:00 to 23:59';
       return !updating && isoDay(field('date').value) && new Date(startTime()) <= Date.now() ? 'This time has passed' : '';
     },
-    slots: v => !v ? '' : Number(v) < 2 ? 'At least 2 players' : Number(v) < joined ? `${joined} already joined` : '',
+    slots: v => !v ? '' : Number(v) < 2 ? 'At least 2 players' : Number(v) < present ? `${present} already joined` : '',
     prize: v => v !== '' ? '' : 'Enter the reward pool',
     // A logo needs the sponsor's name beside it
     sponsor: v => logo() && !v.trim() ? 'Enter the sponsor name' : '',

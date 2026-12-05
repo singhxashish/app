@@ -18,31 +18,77 @@
     return el;
   };
 
+  // Kicking is possible until the match is over
+  const open = () => item.status === 'Upcoming' || item.status === 'Ongoing';
+  const smallButton = (label, className, spoken, click) => {
+    const button = make('button', 'btn btn-small btn-outline ' + className, label);
+    button.type = 'button';
+    button.setAttribute('aria-label', spoken);
+    button.addEventListener('click', click);
+    return button;
+  };
+  const change = (list, message) => {
+    if (!Tournaments.setKicked(id, list)) return UI.toast('Could not save', 'error');
+    render();
+    UI.toast(message, 'success');
+  };
+  const kickButton = (name, size) => smallButton('Kick', 'btn-kick', 'Kick ' + name, () => Admin.confirm({
+    title: `Kick ${name}?`,
+    text: size > 1 ? `All ${size} players of this team will be removed from the tournament.` : 'This player will be removed from the tournament.',
+    reasons: ['Suspected cheating', 'Teaming', 'Fake details', 'Rule break'],
+    action: 'Kick',
+    done: reason => change([...Tournaments.kicked(id), { name, size, reason }], `${name} kicked (demo)`)
+  }));
+
+  const showKicked = () => {
+    const list = Tournaments.kicked(id);
+    $('kickedCard').hidden = !list.length;
+    $('kicked').replaceChildren(...list.map(k => {
+      const el = row(k.name, [k.size > 1 ? `${k.size} players` : 'Solo', k.reason].filter(Boolean).join(' · '));
+      if (open()) el.append(smallButton('Add back', 'btn-back', `Add ${k.name} back`,
+        () => {
+          // Total players may have been lowered since the kick
+          if (item.slots && Tournaments.joinedNow(item) + k.size > item.slots) return UI.toast('The tournament is full', 'error');
+          change(Tournaments.kicked(id).filter(other => other.name !== k.name), `${k.name} added back (demo)`);
+        }));
+      return el;
+    }));
+  };
+
   const showPlayers = () => {
+    const out = Tournaments.kicked(id).map(k => k.name);
     const query = $('search').value.trim().toLowerCase();
     const has = text => text.toLowerCase().includes(query);
     let blocks = [];
     if (event.teams) {
-      blocks = event.teams.flatMap(team => {
+      blocks = event.teams.filter(team => !out.includes(team.name)).flatMap(team => {
         const players = has(team.name) ? team.players : team.players.filter(p => has(p[0]));
         if (!players.length) return [];
         const list = make('ul', 'history');
         list.append(...players.map(([name, role]) => row(name, '', role)));
-        return [make('h4', 'team-title', team.name), list];
+        const head = make('div', 'team-head');
+        head.append(make('h4', 'team-name', team.name));
+        if (open()) head.append(kickButton(team.name, team.players.length));
+        return [head, list];
       });
     } else {
-      const names = (event.players || []).filter(has);
+      const names = (event.players || []).filter(name => !out.includes(name) && has(name));
       if (names.length) {
         const list = make('ul', 'history');
-        list.append(...names.map(name => row(name, '', 'Solo')));
+        list.append(...names.map(name => {
+          const el = row(name, '', 'Solo');
+          if (open()) el.append(kickButton(name, 1));
+          return el;
+        }));
         blocks = [list];
       }
     }
     $('players').replaceChildren(...blocks);
-    const none = !(event.teams || event.players);
+    const everyone = event.teams ? event.teams.map(t => t.name) : event.players || [];
+    const none = everyone.every(name => out.includes(name));
     $('searchRow').hidden = none;
     $('noPlayers').hidden = blocks.length > 0;
-    $('noPlayers').textContent = none ? 'No player has joined yet.' : 'No player or team found.';
+    $('noPlayers').textContent = !none ? 'No player or team found.' : out.length ? 'Everyone who joined was kicked.' : 'No player has joined yet.';
   };
 
   // The big picture, and small ones to choose from when there are several
@@ -86,8 +132,9 @@
     $('joined').textContent = `${Tournaments.players(item)} players joined`;
     $('track').hidden = !item.slots;
     $('track').setAttribute('aria-valuemax', item.slots);
-    $('track').setAttribute('aria-valuenow', item.joined);
-    $('fill').style.width = item.slots ? Math.min(100, item.joined / item.slots * 100) + '%' : '0';
+    const present = Tournaments.joinedNow(item);
+    $('track').setAttribute('aria-valuenow', present);
+    $('fill').style.width = item.slots ? Math.min(100, present / item.slots * 100) + '%' : '0';
     $('edit').href = 'update.html?id=' + encodeURIComponent(item.id);
     ['roomId', 'roomKey'].forEach(key => {
       const value = key === 'roomId' ? item.room.id : item.room.key;
@@ -100,6 +147,7 @@
     $('resultsCard').hidden = !results.length;
     $('results').replaceChildren(...results.map((r, i) => row(`${i + 1}. ${r.name}`, `${r.kills} kills`, r.points + ' points')));
     showPlayers();
+    showKicked();
   };
 
   document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {

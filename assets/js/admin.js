@@ -45,6 +45,68 @@ const Admin = (() => {
     location.replace(login);
   });
 
+  // Our own "are you sure" box, in place of the browser's. Choosing a reason is optional
+  const confirm = ({ title, text, reasons = [], action, done }) => {
+    const back = document.activeElement;
+    const shade = make('div', 'dialog-shade');
+    const box = make('div', 'dialog');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'dialogTitle');
+    const heading = make('h2', 'dialog-title', title);
+    heading.id = 'dialogTitle';
+    box.append(heading, make('p', 'dialog-text', text));
+    let reason = '';
+    const button = (className, label, click) => {
+      const el = make('button', className, label);
+      el.type = 'button';
+      el.addEventListener('click', click);
+      return el;
+    };
+    if (reasons.length) {
+      const chips = make('div', 'filters dialog-reasons');
+      chips.setAttribute('role', 'group');
+      chips.setAttribute('aria-label', 'Reason');
+      chips.append(...reasons.map(name => {
+        const chip = button('filter', name, () => {
+          reason = reason === name ? '' : name;
+          [...chips.children].forEach(other => other.setAttribute('aria-pressed', String(other.textContent === reason)));
+        });
+        chip.setAttribute('aria-pressed', 'false');
+        return chip;
+      }));
+      box.append(make('p', 'dialog-label', 'Reason (optional)'), chips);
+    }
+    const close = () => {
+      shade.remove();
+      document.removeEventListener('keydown', keys);
+      window.removeEventListener('pagehide', close);
+      if (back && back.isConnected) back.focus();
+    };
+    const cancel = button('btn btn-outline', 'Cancel', close);
+    const go = button('btn btn-red', action, () => {
+      close();
+      done(reason);
+    });
+    // Escape closes; Tab stays inside the box
+    const keys = e => {
+      if (e.key === 'Escape') return close();
+      if (e.key !== 'Tab') return;
+      const all = [...box.querySelectorAll('button')];
+      const next = all.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+      e.preventDefault();
+      all[(next + all.length) % all.length].focus();
+    };
+    const actions = make('div', 'form-actions');
+    actions.append(cancel, go);
+    box.append(actions);
+    shade.append(box);
+    shade.addEventListener('click', e => { if (e.target === shade) close(); });
+    document.addEventListener('keydown', keys);
+    window.addEventListener('pagehide', close);
+    document.querySelector('.app').append(shade);
+    cancel.focus();
+  };
   // A new element with a class and plain text (never HTML)
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
@@ -263,5 +325,5 @@ const Admin = (() => {
     UI.store.set(key, '');
     UI.toast(message, 'success');
   };
-  return { email, who, make, paint, toggle, statusSwitch, art, picker, gallery, logoArt, logoPicker, toList, flash };
+  return { email, who, confirm, make, paint, toggle, statusSwitch, art, picker, gallery, logoArt, logoPicker, toList, flash };
 })();

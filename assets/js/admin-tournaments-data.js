@@ -42,10 +42,23 @@ const Tournaments = (() => {
   const time = t => clock.format(new Date(t.startTime));
   const inputDate = t => numeric.format(new Date(t.startTime)).replace(/\//g, '-');
 
-  const players = t => t.slots ? `${t.joined} / ${t.slots}` : String(t.joined);
+  // Teams (or solo players) the admin kicked out, by tournament: [{ name, size, reason }]
+  const kicks = () => {
+    try { return JSON.parse(UI.keep.get('admin-kicked')) || {}; } catch (error) { return {}; }
+  };
+  const kicked = id => kicks()[id] || [];
+  // False if the browser could not store it
+  const setKicked = (id, list) => {
+    const text = JSON.stringify({ ...kicks(), [id]: list });
+    UI.keep.set('admin-kicked', text);
+    return UI.keep.get('admin-kicked') === text;
+  };
+  // The stored count includes everyone who registered; kicked players are taken off
+  const joinedNow = t => Math.max(0, t.joined - kicked(t.id).reduce((sum, k) => sum + k.size, 0));
+  const players = t => t.slots ? `${joinedNow(t)} / ${t.slots}` : String(joinedNow(t));
 
   // 1st, 2nd, 3rd, 4th … 11th, 12th, 13th, 21st
   const ordinal = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 
-  return { all, save, nextId, players, ordinal, date, time, inputDate };
+  return { all, save, nextId, kicked, setKicked, joinedNow, players, ordinal, date, time, inputDate };
 })();

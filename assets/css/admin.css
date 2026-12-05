@@ -137,3 +137,14 @@ a.btn.btn-small, a.btn.btn-outline { display: flex; }
 .setting-text { min-width: 0; }
 .setting-name { font-size: var(--text-sm); font-weight: 600; }
 .setting-hint { color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
+
+/* Confirm box */
+.dialog-shade { position: absolute; z-index: 6; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--space-5); background: rgba(11, 18, 32, .45); }
+.dialog { width: 100%; max-width: 400px; max-height: 100%; padding: var(--space-5); border-radius: var(--radius-sheet); background: var(--white); overflow-y: auto; }
+.dialog-title { font-size: 18px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.dialog-text { margin-top: var(--space-2); color: var(--body); font-size: var(--text-sm); line-height: 1.6; }
+.dialog-label { margin-top: var(--space-4); font-size: var(--text-sm); font-weight: 600; }
+.dialog-reasons { margin-top: var(--space-2); }
+.dialog .form-actions { margin-top: 20px; }
+.dialog .btn { margin: 0; }
+.btn.btn-red { background: var(--danger); color: var(--white); }
