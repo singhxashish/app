@@ -8,7 +8,7 @@
 
   const form = $('tourForm');
   const field = name => form.elements.namedItem(name);
-  const picked = { game: item ? item.game : '', mode: item ? item.mode : '', status: item ? item.status : 'Upcoming' };
+  const picked = { game: item ? item.game : '', mode: item ? item.mode : '', stage: item ? item.stage : '', status: item ? item.status : 'Upcoming' };
   const images = Admin.gallery(form, item ? item.images : []);
   const logo = Admin.logoPicker(form, item ? item.sponsorLogo : '');
 
@@ -28,11 +28,61 @@
   const games = Games.all().filter(g => g.active).map(g => g.name);
   if (item && !games.includes(item.game)) games.push(item.game);
   chips('games', 'game', games);
+  chips('stages', 'stage', ['Weekly', 'Grand Finale'], true);
   // Mode, total players and the room are only on the update page
   if (updating) chips('modes', 'mode', ['Solo', 'Duo', 'Squad', '5v5'], true);
   if (updating) chips('statuses', 'status', ['Upcoming', 'Ongoing', 'Completed', 'Cancelled']);
 
+  // Points for each final placement, 1st downwards. A new tournament starts with three empty rows
+  const points = item && item.placements.length ? item.placements.map(String) : ['', '', ''];
+  const maxPlacings = 25;
+  const showPlacings = () => {
+    $('placings').replaceChildren(...points.map((value, i) => {
+      const name = Tournaments.ordinal(i + 1) + ' Place';
+      const row = Admin.make('li', 'placing');
+      const input = Admin.make('input', 'placing-input');
+      Object.assign(input, { type: 'text', inputMode: 'numeric', maxLength: 4, autocomplete: 'off', enterKeyHint: 'done', placeholder: 'Points', value });
+      input.setAttribute('aria-label', name + ' points');
+      input.addEventListener('input', () => {
+        input.value = points[i] = input.value.replace(/\D/g, '').slice(0, 4);
+      });
+      const remove = Admin.make('button', 'placing-remove');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Remove ' + name);
+      remove.disabled = points.length === 1;
+      remove.append(Admin.make('span', 'icon icon-x-mark'));
+      remove.addEventListener('click', () => {
+        points.splice(i, 1);
+        showPlacings();
+      });
+      row.append(Admin.make('span', 'placing-name', name), input, remove);
+      return row;
+    }));
+    $('addPlacing').hidden = points.length >= maxPlacings;
+  };
+  $('addPlacing').addEventListener('click', () => {
+    points.push('');
+    showPlacings();
+    $('placings').lastElementChild.querySelector('input').focus();
+  });
+  showPlacings();
+  // Empty rows at the end are left out; an empty one between two filled ones is a mistake
+  const placements = () => {
+    let end = points.length;
+    while (end && points[end - 1] === '') end -= 1;
+    return points.slice(0, end);
+  };
+  const missing = () => placements().indexOf('');
+  const showMissing = () => {
+    const at = missing();
+    $('placingError').hidden = at < 0;
+    $('placingError').textContent = at < 0 ? '' : `Enter points for ${Tournaments.ordinal(at + 1)} Place`;
+  };
+  form.addEventListener('input', showMissing);
+  form.addEventListener('click', showMissing);
+
   if (item) {
+    field('season').value = item.season;
     field('title').value = item.title;
     field('map').value = item.map;
     field('date').value = Tournaments.inputDate(item);
@@ -55,6 +105,7 @@
   shape('time', d => [d.slice(0, 2), d.slice(2, 4)].filter(Boolean).join(':'));
   if (updating) shape('slots', d => d.slice(0, 4));
   shape('prize', d => d.slice(0, 8));
+  shape('season', d => d.replace(/^0+/, '').slice(0, 3));
   if (updating) shape('roomId', d => d.slice(0, 12));
 
   // "19-12-2026" to "2026-12-19", or '' if there is no such day
@@ -93,6 +144,9 @@
     title: field('title').value.trim(),
     game: picked.game,
     mode: picked.mode,
+    season: field('season').value,
+    stage: picked.stage,
+    placements: placements().map(v => v === '' ? '' : Number(v)),
     map: field('map').value.trim(),
     startTime: isoDay(field('date').value) && isTime(field('time').value) ? startTime() : '',
     slots: updating ? Number(field('slots').value) : 0,
@@ -107,7 +161,7 @@
   });
   const before = JSON.stringify(read());
   // Needs an image and a game; an update also needs something changed
-  Validate.watch(form, () => Boolean(images().length && picked.game) && (!updating || JSON.stringify(read()) !== before));
+  Validate.watch(form, () => Boolean(images().length && picked.game) && missing() < 0 && (!updating || JSON.stringify(read()) !== before));
 
   // Say why the button is off when a logo has no name yet
   $('logoFile').addEventListener('change', () => field('sponsor').focus());
@@ -115,7 +169,7 @@
   let saved = false;
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (saved || $('save').disabled || !Validate.form(form)) return;
+    if (saved || $('save').disabled || missing() >= 0 || !Validate.form(form)) return;
     document.activeElement.blur();
     UI.load($('save'), () => {
       const next = { id: item ? item.id : Tournaments.nextId(), joined, ...read() };

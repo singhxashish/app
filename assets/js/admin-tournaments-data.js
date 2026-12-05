@@ -4,7 +4,7 @@ const Tournaments = (() => {
   const start = () => EVENTS.map(e => ({
     id: e.id, title: e.title, game: e.game, mode: e.mode, map: e.map, startTime: e.startTime, slots: e.slots, joined: joined(e),
     prizePool: e.prizePool, status: e.status, images: [e.image], about: e.about, rules: RULES, sponsor: SPONSORS[e.sponsor] || '', sponsorLogo: e.sponsor || '',
-    room: e.room || { id: '', key: '' }
+    season: '', stage: '', placements: [], room: e.room || { id: '', key: '' }
   }));
   // Fills in what a tournament saved by an earlier version of the form does not have
   const complete = t => {
@@ -12,6 +12,7 @@ const Tournaments = (() => {
     const images = t.images || [t.image];
     return {
       ...t, images, image: images[0], mode: t.mode || '', slots: t.slots || 0,
+      season: t.season || '', stage: t.stage || '', placements: t.placements || [],
       rules: t.rules || (event ? RULES : []),
       sponsor: 'sponsor' in t ? t.sponsor : (event && SPONSORS[event.sponsor]) || '',
       // A demo sponsor's logo belongs to its name only
@@ -43,5 +44,10 @@ const Tournaments = (() => {
 
   const players = t => t.slots ? `${t.joined} / ${t.slots}` : String(t.joined);
 
-  return { all, save, nextId, players, date, time, inputDate };
+  // "Season 3 · Weekly", with whichever of the two there is
+  const round = t => [t.season && 'Season ' + t.season, t.stage].filter(Boolean).join(' \u00B7 ');
+  // 1st, 2nd, 3rd, 4th … 11th, 12th, 13th, 21st
+  const ordinal = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+
+  return { all, save, nextId, players, round, ordinal, date, time, inputDate };
 })();

@@ -22,7 +22,9 @@
     edit.setAttribute('aria-label', 'Edit ' + t.title);
     const actions = make('div', 'tour-actions');
     actions.append(view, edit);
+    const round = Tournaments.round(t);
     body.append(top, make('h2', 'tour-title', t.title),
+      ...(round ? [make('p', 'tour-meta', round)] : []),
       make('p', 'tour-meta', [t.game, t.mode, t.map].filter(Boolean).join(' \u00B7 ')),
       make('p', 'tour-meta', `${Tournaments.date(t)} \u00B7 ${Tournaments.time(t)}`),
       make('p', 'tour-meta', `${Tournaments.players(t)} players \u00B7 Prize pool ${EventUI.money(t.prizePool)}`),

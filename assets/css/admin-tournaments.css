@@ -73,3 +73,14 @@ label.form-label { display: block; }
 .logo-empty { display: flex; flex-direction: column; align-items: center; color: var(--body); font-size: 10px; line-height: 1.2; }
 .logo-empty .icon { width: 17px; height: 17px; color: var(--accent); }
 .logo-remove { display: block; margin: calc(-1 * var(--space-3)) 0 var(--field-gap); }
+
+/* Placement points */
+.placings { list-style: none; }
+.placing { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
+.placing-name { flex: 1; min-width: 0; font-size: var(--text-sm); }
+.placing-input { width: 120px; height: 40px; padding: 0 var(--space-3); border: 1px solid var(--outline); border-radius: var(--radius); background: var(--white); font-size: var(--text-sm); text-align: right; }
+.placing-input:focus { border-color: var(--focus); }
+.placing-remove { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border: 1px solid var(--outline); border-radius: var(--radius); color: var(--body); }
+.placing-remove:disabled { color: var(--outline); }
+.placing-error { margin-bottom: var(--space-2); color: var(--danger); font-size: var(--text-xs); }
+.add-placing { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 32px; margin-bottom: var(--field-gap); }
