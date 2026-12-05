@@ -1,4 +1,4 @@
-/* Banners, announcements and support links (demo). Saved in this browser only; real lists need a server */
+/* Banners, announcements, support links and FAQs (demo). Saved in this browser only; real lists need a server */
 const Store = (key, start) => {
   const all = () => {
     try { return JSON.parse(UI.keep.get(key)) || start.map(item => ({ ...item })); }
@@ -50,3 +50,15 @@ const PLATFORMS = [
 ];
 const SupportLinks = Store('admin-support', ['whatsapp', 'youtube', 'instagram', 'discord', 'email'].map(id => ({ id, url: '', active: true })));
 SupportLinks.platform = id => PLATFORMS.find(p => p.id === id);
+
+// Categories are the tabs on the user app's FAQs page
+const FAQ_CATEGORIES = ['Registration', 'Team', 'Match', 'Account'];
+const Faqs = Store('admin-faqs', [
+  { id: 'F-1', category: 'Registration', question: 'How do I register for a tournament?', answer: 'Open an upcoming tournament and tap Register Now. Fill in your in-game details and submit.', active: true },
+  { id: 'F-2', category: 'Team', question: 'How do I create a team?', answer: 'On the registration page, enter your team name and your own in-game name and UID, then tap Create Team. You become the IGL.', active: true },
+  { id: 'F-3', category: 'Team', question: 'How do my teammates join?', answer: 'The IGL taps Invite next to an empty role and shares the link. Each player accepts and fills in their own details.', active: true },
+  { id: 'F-4', category: 'Registration', question: 'When is my registration confirmed?', answer: 'Solo players are confirmed right away. A team is confirmed once every role has been filled.', active: true },
+  { id: 'F-5', category: 'Match', question: 'Where do I find the Room ID and Key?', answer: 'They appear on your team page 15 minutes before the match starts. Only confirmed players can see them.', active: true },
+  { id: 'F-6', category: 'Match', question: 'Where can I see the results?', answer: 'Open a completed tournament and tap View Results.', active: true },
+  { id: 'F-7', category: 'Account', question: 'How do I change my password?', answer: 'Go to Profile, tap Edit profile and use the Change password section.', active: true }
+]);

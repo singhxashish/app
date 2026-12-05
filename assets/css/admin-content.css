@@ -27,3 +27,7 @@ label.form-label { display: block; }
 .link-url.missing { color: var(--muted); }
 .link-end { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
 .link-end .btn.btn-small { min-width: 84px; }
+
+/* FAQs: the category, the question and the start of its answer */
+.faq-text { flex-basis: 260px; }
+.faq-question { margin: var(--space-2) 0 var(--space-1); font-size: var(--text-md); font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }

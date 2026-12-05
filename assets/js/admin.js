@@ -40,7 +40,7 @@ const Admin = (() => {
     button.querySelector('.switch-text').textContent = active ? 'Active' : off;
   };
   // An Active / Inactive switch on a list. It saves straight away
-  const toggle = (item, name, save) => {
+  const toggle = (item, name, save, short = name) => {
     const button = make('button', 'switch');
     button.type = 'button';
     button.setAttribute('role', 'switch');
@@ -59,7 +59,7 @@ const Admin = (() => {
         return UI.toast('Could not save', 'error');
       }
       label();
-      UI.toast(`${name} is ${item.active ? 'active' : 'inactive'} (demo)`, 'success');
+      UI.toast(`${short} is ${item.active ? 'active' : 'inactive'} (demo)`, 'success');
     });
     return button;
   };
