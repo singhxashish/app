@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Profile</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=99">
+  <link rel="stylesheet" href="../assets/css/base.css?v=99">
+  <link rel="stylesheet" href="../assets/css/components.css?v=99">
+  <link rel="stylesheet" href="../assets/css/icons.css?v=99">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=99">
+  <link rel="stylesheet" href="../assets/css/admin-users.css?v=99">
+</head>
+<body>
+  <div class="app adm adm-panel">
+    <aside class="side" id="side" data-scroll-x>
+      <div class="brand">
+        <img src="../assets/images/logo.svg?v=99" alt="">
+        <span class="brand-tag">Admin</span>
+      </div>
+      <nav class="side-nav" aria-label="Admin">
+        <a class="side-link" href="dashboard.html"><span class="icon icon-squares-2x2" aria-hidden="true"></span>Dashboard</a>
+        <a class="side-link" href="users/index.html"><span class="icon icon-users" aria-hidden="true"></span>Users</a>
+        <a class="side-link" href="games/index.html"><span class="icon icon-puzzle-piece" aria-hidden="true"></span>Games</a>
+        <a class="side-link" href="tournaments/index.html"><span class="icon icon-trophy" aria-hidden="true"></span>Tournaments</a>
+        <a class="side-link" href="banners/index.html"><span class="icon icon-photo" aria-hidden="true"></span>Banners</a>
+        <a class="side-link" href="announcements/index.html"><span class="icon icon-megaphone" aria-hidden="true"></span>Announcements</a>
+        <a class="side-link" href="support/index.html"><span class="icon icon-link" aria-hidden="true"></span>Support links</a>
+        <a class="side-link" href="faqs/index.html"><span class="icon icon-question-mark-circle" aria-hidden="true"></span>FAQs</a>
+        <button type="button" class="side-link" data-soon="Pages"><span class="icon icon-document-text" aria-hidden="true"></span>Pages</button>
+        <button type="button" class="side-link" data-soon="Settings"><span class="icon icon-cog-6-tooth" aria-hidden="true"></span>Settings</button>
+      </nav>
+    </aside>
+    <button type="button" class="scrim" id="scrim" aria-label="Close menu" hidden></button>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span class="icon icon-bars-3" aria-hidden="true"></span></button>
+        <h1 class="page-title">Profile</h1>
+        <div class="account" id="account">
+          <button type="button" class="who" id="accountButton" aria-label="Account menu" aria-expanded="false" aria-controls="accountMenu"><span class="who-avatar" id="avatar" aria-hidden="true"></span><span class="who-email" id="adminEmail"></span><span class="icon icon-chevron-down" aria-hidden="true"></span></button>
+          <div class="account-menu" id="accountMenu" hidden>
+            <p class="account-email" id="menuEmail"></p>
+            <a class="account-item" href="profile.html"><span class="icon icon-user" aria-hidden="true"></span>Profile</a>
+            <button type="button" class="account-item account-logout" id="logout"><span class="icon icon-arrow-right-on-rectangle" aria-hidden="true"></span>Log out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="screen content">
+        <div class="account-page">
+          <div class="panel-card person">
+            <div class="person-head">
+              <span class="user-avatar large" id="bigAvatar" aria-hidden="true"></span>
+              <div class="user-info">
+                <p class="person-name" id="shownName"></p>
+                <p class="user-email" id="shownEmail"></p>
+              </div>
+              <span class="pill pill-upcoming">Admin</span>
+            </div>
+          </div>
+
+          <form class="panel-form" id="detailsForm" novalidate>
+            <h2 class="form-title">Profile details</h2>
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-user" aria-hidden="true"></span>
+                <input id="name" name="name" type="text" autocomplete="name" enterkeyhint="next" maxlength="40" autocapitalize="words" data-rule="name" placeholder=" ">
+                <label class="label" for="name">Name</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-envelope" aria-hidden="true"></span>
+                <input id="email" name="email" type="email" autocomplete="email" enterkeyhint="done" inputmode="email" autocapitalize="off" spellcheck="false" data-rule="email" placeholder=" ">
+                <label class="label" for="email">Email</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+            <button type="submit" class="btn" id="saveDetails" disabled>Update</button>
+          </form>
+
+          <form class="panel-form" id="passwordForm" novalidate>
+            <h2 class="form-title">Change password</h2>
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-lock-closed" aria-hidden="true"></span>
+                <input id="current" name="current" type="password" autocomplete="current-password" enterkeyhint="next" data-rule="current" placeholder=" ">
+                <label class="label" for="current">Current password</label>
+                <button type="button" class="icon-btn" data-toggle-password aria-label="Show password" aria-pressed="false"><span class="icon icon-eye-slash" aria-hidden="true"></span><span class="icon icon-eye" aria-hidden="true"></span></button>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-lock-closed" aria-hidden="true"></span>
+                <input id="password" name="password" type="password" autocomplete="new-password" enterkeyhint="next" data-rule="newPassword" placeholder=" ">
+                <label class="label" for="password">New password</label>
+                <button type="button" class="icon-btn" data-toggle-password aria-label="Show password" aria-pressed="false"><span class="icon icon-eye-slash" aria-hidden="true"></span><span class="icon icon-eye" aria-hidden="true"></span></button>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-lock-closed" aria-hidden="true"></span>
+                <input id="confirm" name="confirm" type="password" autocomplete="new-password" enterkeyhint="go" data-rule="confirm" placeholder=" ">
+                <label class="label" for="confirm">Confirm new password</label>
+                <button type="button" class="icon-btn" data-toggle-password aria-label="Show password" aria-pressed="false"><span class="icon icon-eye-slash" aria-hidden="true"></span><span class="icon icon-eye" aria-hidden="true"></span></button>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+            <button type="submit" class="btn" id="savePassword" disabled>Update</button>
+          </form>
+          <p class="demo-note">Demo: the name and email stay in this browser. The password is never saved or changed.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/ui.js?v=99"></script>
+  <script src="../assets/js/validate.js?v=99"></script>
+  <script src="../assets/js/admin.js?v=99"></script>
+  <script src="../assets/js/admin-profile.js?v=99"></script>
+</body>
+</html>

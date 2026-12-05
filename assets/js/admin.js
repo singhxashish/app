@@ -9,8 +9,14 @@ const Admin = (() => {
   // Coming back with the Back button after logging out must not show the panel again
   window.addEventListener('pageshow', () => { if (!UI.store.get('adminEmail')) location.replace(login); });
 
-  $('adminEmail').textContent = email || '';
-  $('avatar').textContent = (email || '').charAt(0).toUpperCase();
+  // The top bar: the email and the first letter of the name (or of the email)
+  const who = () => {
+    const now = UI.store.get('adminEmail') || '';
+    $('adminEmail').textContent = now;
+    $('avatar').textContent = (UI.keep.get('admin-name') || now).charAt(0).toUpperCase();
+  };
+  who();
+  window.addEventListener('pageshow', who);
 
   // Side menu: always visible on wide screens, slides in on small ones
   const menu = open => {
@@ -23,8 +29,8 @@ const Admin = (() => {
   $('side').addEventListener('click', e => { if (e.target.closest('[data-soon]')) menu(false); });
 
   // Account menu under the avatar: Profile and Log out
-  $('menuEmail').textContent = email || '';
   const account = open => {
+    $('menuEmail').textContent = UI.store.get('adminEmail') || '';
     $('accountMenu').hidden = !open;
     $('accountButton').setAttribute('aria-expanded', String(open));
   };
@@ -257,5 +263,5 @@ const Admin = (() => {
     UI.store.set(key, '');
     UI.toast(message, 'success');
   };
-  return { email, make, paint, toggle, statusSwitch, art, picker, gallery, logoArt, logoPicker, toList, flash };
+  return { email, who, make, paint, toggle, statusSwitch, art, picker, gallery, logoArt, logoPicker, toList, flash };
 })();

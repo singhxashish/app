@@ -119,3 +119,11 @@ a.btn.btn-small, a.btn.btn-outline { display: flex; }
 .filter { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 var(--space-4); border: 1px solid var(--outline); border-radius: var(--radius); background: var(--white); color: var(--body); font-size: var(--text-sm); font-weight: 600; }
 .filter[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .filter-count { font-size: var(--text-xs); }
+
+/* Own profile */
+.account-page { max-width: 560px; margin: 0 auto; }
+.account-page .panel-card { margin-top: 0; }
+.account-page .panel-form { margin-top: var(--space-4); }
+.account-page .panel-form .btn { margin-bottom: 0; }
+.account-page .pill { flex: none; }
+.form-title { margin-bottom: var(--space-4); font-size: var(--text-md); font-weight: 600; }
