@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Users</title>
+  <link rel="icon" href="../../assets/images/logo.svg">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=87">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=87">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=87">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=87">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=87">
+  <link rel="stylesheet" href="../../assets/css/admin-users.css?v=87">
+</head>
+<body>
+  <div class="app adm adm-panel">
+    <aside class="side" id="side" data-scroll-x>
+      <div class="brand">
+        <img src="../../assets/images/logo.svg?v=87" alt="">
+        <span class="brand-tag">Admin</span>
+      </div>
+      <nav class="side-nav" aria-label="Admin">
+        <a class="side-link" href="../dashboard.html"><span class="icon icon-squares-2x2" aria-hidden="true"></span>Dashboard</a>
+        <a class="side-link" href="../games/index.html"><span class="icon icon-puzzle-piece" aria-hidden="true"></span>Games</a>
+        <button type="button" class="side-link" data-soon="Tournaments"><span class="icon icon-trophy" aria-hidden="true"></span>Tournaments</button>
+        <button type="button" class="side-link" data-soon="Registrations"><span class="icon icon-clipboard-document-list" aria-hidden="true"></span>Registrations</button>
+        <a class="side-link" href="index.html" aria-current="page"><span class="icon icon-users" aria-hidden="true"></span>Users</a>
+        <button type="button" class="side-link" data-soon="Reward claims"><span class="icon icon-gift" aria-hidden="true"></span>Reward claims</button>
+        <button type="button" class="side-link" data-soon="Announcements"><span class="icon icon-megaphone" aria-hidden="true"></span>Announcements</button>
+        <button type="button" class="side-link" data-soon="Settings"><span class="icon icon-cog-6-tooth" aria-hidden="true"></span>Settings</button>
+      </nav>
+      <button type="button" class="side-link side-logout" id="logout"><span class="icon icon-arrow-right-on-rectangle" aria-hidden="true"></span>Log out</button>
+    </aside>
+    <button type="button" class="scrim" id="scrim" aria-label="Close menu" hidden></button>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span class="icon icon-bars-3" aria-hidden="true"></span></button>
+        <h1 class="page-title">Users</h1>
+        <span class="who"><span class="who-avatar" id="avatar" aria-hidden="true"></span><span class="who-email" id="adminEmail"></span></span>
+      </header>
+
+      <main class="screen content">
+        <div class="toolbar">
+          <label class="adm-search">
+            <span class="icon icon-magnifying-glass" aria-hidden="true"></span>
+            <input id="search" type="search" placeholder="Search name or email" aria-label="Search name or email" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button type="button" class="clear" data-clear aria-label="Clear search" hidden><span class="icon icon-x-mark" aria-hidden="true"></span></button>
+          </label>
+        </div>
+        <div class="filters" role="group" aria-label="Status">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">All<span class="filter-count" id="count-all">0</span></button>
+          <button type="button" class="filter" data-filter="active" aria-pressed="false">Active<span class="filter-count" id="count-active">0</span></button>
+          <button type="button" class="filter" data-filter="inactive" aria-pressed="false">Inactive<span class="filter-count" id="count-inactive">0</span></button>
+        </div>
+        <ul class="users" id="users"></ul>
+        <p class="no-users" id="noUsers" hidden>No user found.</p>
+        <p class="demo-note">Demo users. Nothing here is connected to the user app yet.</p>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/ui.js?v=87"></script>
+  <script src="../../assets/js/admin.js?v=87"></script>
+  <script src="../../assets/js/events-data.js?v=87"></script>
+  <script src="../../assets/js/admin-users-data.js?v=87"></script>
+  <script src="../../assets/js/admin-users.js?v=87"></script>
+</body>
+</html>

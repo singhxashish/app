@@ -22,10 +22,5 @@ const Games = (() => {
   };
   // An uploaded picture is stored as data; the starting games use the app's artwork
   const art = game => game.image.startsWith('data:image/') ? game.image : EventUI.art({ image: game.image || 'cup' });
-  // Draws a switch (and the word beside it) as Active or Inactive
-  const paint = (button, active) => {
-    button.setAttribute('aria-checked', String(active));
-    button.querySelector('.switch-text').textContent = active ? 'Active' : 'Inactive';
-  };
-  return { all, save, art, paint };
+  return { all, save, art };
 })();

@@ -11,7 +11,7 @@
     track.setAttribute('aria-hidden', 'true');
     button.append(make('span', 'switch-text'), track);
     const label = () => {
-      Games.paint(button, game.active);
+      Admin.paint(button, game.active);
       button.setAttribute('aria-label', `${game.name}: ${game.active ? 'Active' : 'Inactive'}`);
     };
     label();

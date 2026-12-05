@@ -24,14 +24,14 @@
     $('save').textContent = 'Save changes';
     form.elements.gameName.value = game.name;
   }
-  Games.paint(status, active);
+  Admin.paint(status, active);
   showImage();
   const before = JSON.stringify(read());
 
   // The form's click listener (Validate.watch) runs after this and updates the button
   status.addEventListener('click', () => {
     active = !active;
-    Games.paint(status, active);
+    Admin.paint(status, active);
   });
 
   // The chosen picture is cropped to 2:1 and made small before it is kept
