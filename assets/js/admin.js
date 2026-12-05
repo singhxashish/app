@@ -85,7 +85,8 @@ const Admin = (() => {
   // After saving on a form: back to the list, which shows the message
   const toList = (key, message) => {
     UI.store.set(key, message);
-    if (document.referrer.split(/[?#]/)[0] === new URL('index.html', location.href).href) history.back();
+    const from = document.referrer.split(/[?#]/)[0];
+    if (['index.html', 'detail.html'].some(page => from === new URL(page, location.href).href)) history.back();
     else location.replace('index.html');
   };
   // Shows a message left by a form, once

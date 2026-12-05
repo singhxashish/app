@@ -1,0 +1,91 @@
+/* Admin: one tournament with its room details, results and players */
+(() => {
+  const $ = x => document.getElementById(x);
+  const { make } = Admin;
+  const id = new URLSearchParams(location.search).get('id');
+  if (!Tournaments.all().some(t => t.id === id)) return location.replace('index.html');
+  // Players and results come from the app's demo data; a new tournament has none
+  const event = EVENTS.find(e => e.id === id) || {};
+  let item;
+
+  const row = (title, sub, end) => {
+    const el = make('li', 'entry');
+    const info = make('div', 'user-info');
+    info.append(make('p', 'user-name', title));
+    if (sub) info.append(make('p', 'user-email', sub));
+    el.append(info);
+    if (end) el.append(make('span', 'entry-end', end));
+    return el;
+  };
+
+  const showPlayers = () => {
+    const query = $('search').value.trim().toLowerCase();
+    const has = text => text.toLowerCase().includes(query);
+    let blocks = [];
+    if (event.teams) {
+      blocks = event.teams.flatMap(team => {
+        const players = has(team.name) ? team.players : team.players.filter(p => has(p[0]));
+        if (!players.length) return [];
+        const list = make('ul', 'history');
+        list.append(...players.map(([name, role]) => row(name, '', role)));
+        return [make('h4', 'team-title', team.name), list];
+      });
+    } else {
+      const names = (event.players || []).filter(has);
+      if (names.length) {
+        const list = make('ul', 'history');
+        list.append(...names.map(name => row(name, '', 'Solo')));
+        blocks = [list];
+      }
+    }
+    $('players').replaceChildren(...blocks);
+    const none = !(event.teams || event.players);
+    $('searchRow').hidden = none;
+    $('noPlayers').hidden = blocks.length > 0;
+    $('noPlayers').textContent = none ? 'No player has joined yet.' : 'No player or team found.';
+  };
+
+  const render = () => {
+    item = Tournaments.all().find(t => t.id === id);
+    $('art').src = Admin.art(item.image);
+    $('tid').textContent = item.id;
+    $('status').textContent = item.status;
+    $('status').className = 'pill pill-' + item.status.toLowerCase();
+    ['title', 'game', 'mode', 'map'].forEach(key => { $(key).textContent = item[key]; });
+    $('date').textContent = Tournaments.date(item);
+    $('time').textContent = Tournaments.time(item);
+    $('prize').textContent = EventUI.money(item.prizePool);
+    $('joined').textContent = `${item.joined} / ${item.slots} players joined`;
+    $('track').setAttribute('aria-valuemax', item.slots);
+    $('track').setAttribute('aria-valuenow', item.joined);
+    $('fill').style.width = Math.min(100, item.joined / item.slots * 100) + '%';
+    $('edit').href = 'update.html?id=' + encodeURIComponent(item.id);
+    ['roomId', 'roomKey'].forEach(key => {
+      const value = key === 'roomId' ? item.room.id : item.room.key;
+      $(key).textContent = value || 'Not added yet';
+      $(key).classList.toggle('missing', !value);
+      document.querySelector(`[data-copy="${key}"]`).hidden = !value;
+    });
+    $('about').textContent = item.about || 'No description added.';
+
+    const results = item.status === 'Completed' ? event.results || [] : [];
+    $('resultsCard').hidden = !results.length;
+    $('results').replaceChildren(...results.map((r, i) => row(`${i + 1}. ${r.name}`, `${r.kills} kills`, r.points + ' points')));
+    showPlayers();
+  };
+
+  document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($(button.dataset.copy).textContent);
+      UI.toast(button.dataset.label + ' copied', 'success');
+    } catch (error) {
+      UI.toast('Could not copy', 'error');
+    }
+  }));
+  $('search').addEventListener('input', showPlayers);
+  // Runs on first load and when coming back from the update page
+  window.addEventListener('pageshow', () => {
+    render();
+    Admin.flash('tourFlash');
+  });
+})();

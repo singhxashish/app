@@ -12,6 +12,13 @@
     el.textContent = text;
     return el;
   };
+  const link = t => {
+    const a = document.createElement('a');
+    a.className = 'cell-main';
+    a.href = 'tournaments/detail.html?id=' + encodeURIComponent(t.id);
+    a.textContent = t.title;
+    return a;
+  };
   const row = cells => {
     const tr = document.createElement('tr');
     tr.append(...cells.map(cell));
@@ -24,7 +31,7 @@
   $('statPlayers').textContent = list.reduce((sum, t) => sum + t.joined, 0);
 
   $('tournaments').replaceChildren(...list.map(t => row([
-    t.id, tag('cell-main', t.title), t.game, t.mode, Tournaments.date(t),
+    t.id, link(t), t.game, t.mode, Tournaments.date(t),
     `${t.joined} / ${t.slots}`, EventUI.money(t.prizePool), tag('pill pill-' + t.status.toLowerCase(), t.status)
   ])));
 

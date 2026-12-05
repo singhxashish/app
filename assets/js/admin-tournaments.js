@@ -14,14 +14,19 @@
     const body = make('div', 'tour-body');
     const top = make('div', 'tour-top');
     top.append(make('span', 'tour-id', t.id), make('span', 'pill pill-' + t.status.toLowerCase(), t.status));
+    const view = make('a', 'btn btn-small', 'View');
+    view.href = 'detail.html?id=' + encodeURIComponent(t.id);
+    view.setAttribute('aria-label', 'View ' + t.title);
     const edit = make('a', 'btn btn-small btn-outline', 'Edit');
     edit.href = 'update.html?id=' + encodeURIComponent(t.id);
     edit.setAttribute('aria-label', 'Edit ' + t.title);
+    const actions = make('div', 'tour-actions');
+    actions.append(view, edit);
     body.append(top, make('h2', 'tour-title', t.title),
       make('p', 'tour-meta', `${t.game} \u00B7 ${t.mode} \u00B7 ${t.map}`),
       make('p', 'tour-meta', `${Tournaments.date(t)} \u00B7 ${Tournaments.time(t)}`),
       make('p', 'tour-meta', `${t.joined} / ${t.slots} players \u00B7 Prize pool ${EventUI.money(t.prizePool)}`),
-      edit);
+      actions);
     el.append(image, body);
     return el;
   };
