@@ -45,9 +45,31 @@
     $('noPlayers').textContent = none ? 'No player has joined yet.' : 'No player or team found.';
   };
 
+  // The big picture, and small ones to choose from when there are several
+  const showImage = index => {
+    $('art').src = Admin.art(item.images[index]);
+    [...$('thumbs').children].forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === index)));
+  };
+
   const render = () => {
     item = Tournaments.all().find(t => t.id === id);
-    $('art').src = Admin.art(item.image);
+    $('thumbs').replaceChildren(...(item.images.length > 1 ? item.images : []).map((source, i) => {
+      const thumb = make('button', 'thumb');
+      thumb.type = 'button';
+      thumb.setAttribute('aria-label', 'Show image ' + (i + 1));
+      const picture = make('img', '');
+      picture.src = Admin.art(source);
+      picture.alt = '';
+      thumb.append(picture);
+      thumb.addEventListener('click', () => showImage(i));
+      return thumb;
+    }));
+    showImage(0);
+    $('mode').parentElement.hidden = !item.mode;
+    $('sponsorLine').hidden = !item.sponsor;
+    $('sponsor').textContent = item.sponsor;
+    $('rules').replaceChildren(...item.rules.map(rule => make('li', '', rule)));
+    $('noRules').hidden = item.rules.length > 0;
     $('tid').textContent = item.id;
     $('status').textContent = item.status;
     $('status').className = 'pill pill-' + item.status.toLowerCase();
@@ -55,10 +77,11 @@
     $('date').textContent = Tournaments.date(item);
     $('time').textContent = Tournaments.time(item);
     $('prize').textContent = EventUI.money(item.prizePool);
-    $('joined').textContent = `${item.joined} / ${item.slots} players joined`;
+    $('joined').textContent = `${Tournaments.players(item)} players joined`;
+    $('track').hidden = !item.slots;
     $('track').setAttribute('aria-valuemax', item.slots);
     $('track').setAttribute('aria-valuenow', item.joined);
-    $('fill').style.width = Math.min(100, item.joined / item.slots * 100) + '%';
+    $('fill').style.width = item.slots ? Math.min(100, item.joined / item.slots * 100) + '%' : '0';
     $('edit').href = 'update.html?id=' + encodeURIComponent(item.id);
     ['roomId', 'roomKey'].forEach(key => {
       const value = key === 'roomId' ? item.room.id : item.room.key;

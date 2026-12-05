@@ -7,18 +7,18 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Create tournament</title>
   <link rel="icon" href="../../assets/images/logo.svg">
-  <link rel="stylesheet" href="../../assets/css/tokens.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/base.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/icons.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/admin.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/admin-tournaments.css?v=90">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/admin-tournaments.css?v=91">
 </head>
 <body>
   <div class="app adm adm-panel">
     <aside class="side" id="side" data-scroll-x>
       <div class="brand">
-        <img src="../../assets/images/logo.svg?v=90" alt="">
+        <img src="../../assets/images/logo.svg?v=91" alt="">
         <span class="brand-tag">Admin</span>
       </div>
       <nav class="side-nav" aria-label="Admin">
@@ -44,13 +44,10 @@
 
       <main class="screen content">
         <form class="panel-form" id="tourForm" novalidate>
-          <p class="form-label">Image</p>
-          <button type="button" class="cover-pick" id="pick">
-            <img id="preview" alt="" hidden>
-            <span class="cover-empty" id="coverEmpty"><span class="icon icon-photo" aria-hidden="true"></span>Choose an image</span>
-          </button>
-          <button type="button" class="link cover-change" id="change" hidden>Change image</button>
-          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <p class="form-label">Images</p>
+          <div class="gallery" id="gallery"></div>
+          <p class="hint">Up to 5 images. The first one is the cover; tap another to make it the cover.</p>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
 
           <div class="fields">
             <div class="field">
@@ -65,8 +62,6 @@
 
           <p class="form-label">Game</p>
           <div class="filters picks" id="games" role="group" aria-label="Game"></div>
-          <p class="form-label">Mode</p>
-          <div class="filters picks" id="modes" role="group" aria-label="Mode"></div>
 
           <div class="fields">
             <div class="field">
@@ -95,15 +90,6 @@
               <p class="error" role="alert"></p>
             </div>
           </div>
-          <div class="pair">
-            <div class="field">
-              <div class="control">
-                <span class="icon icon-user-group" aria-hidden="true"></span>
-                <input id="slots" name="slots" type="text" autocomplete="off" inputmode="numeric" maxlength="4" enterkeyhint="next" data-rule="slots" placeholder=" ">
-                <label class="label" for="slots">Total players</label>
-              </div>
-              <p class="error" role="alert"></p>
-            </div>
             <div class="field">
               <div class="control">
                 <span class="icon icon-star" aria-hidden="true"></span>
@@ -113,10 +99,23 @@
               <p class="error" role="alert"></p>
             </div>
           </div>
-          </div>
 
           <label class="form-label" for="about">About</label>
           <textarea class="area" id="about" name="about" rows="3" maxlength="300"></textarea>
+
+          <label class="form-label" for="rules">Rules</label>
+          <textarea class="area" id="rules" name="rules" rows="5" maxlength="800" placeholder="Write one rule on each line"></textarea>
+
+          <div class="fields">
+            <div class="field">
+              <div class="control">
+                <span class="icon icon-shield-check" aria-hidden="true"></span>
+                <input id="sponsor" name="sponsor" type="text" autocomplete="off" maxlength="40" autocapitalize="words" enterkeyhint="done" placeholder=" ">
+                <label class="label" for="sponsor">Sponsor</label>
+              </div>
+              <p class="error" role="alert"></p>
+            </div>
+          </div>
 
           <div class="form-actions">
             <a class="btn btn-outline" data-back href="index.html">Cancel</a>
@@ -127,12 +126,12 @@
     </div>
   </div>
 
-  <script src="../../assets/js/ui.js?v=90"></script>
-  <script src="../../assets/js/validate.js?v=90"></script>
-  <script src="../../assets/js/admin.js?v=90"></script>
-  <script src="../../assets/js/events-data.js?v=90"></script>
-  <script src="../../assets/js/admin-games-data.js?v=90"></script>
-  <script src="../../assets/js/admin-tournaments-data.js?v=90"></script>
-  <script src="../../assets/js/admin-tournament-form.js?v=90"></script>
+  <script src="../../assets/js/ui.js?v=91"></script>
+  <script src="../../assets/js/validate.js?v=91"></script>
+  <script src="../../assets/js/admin.js?v=91"></script>
+  <script src="../../assets/js/events-data.js?v=91"></script>
+  <script src="../../assets/js/admin-games-data.js?v=91"></script>
+  <script src="../../assets/js/admin-tournaments-data.js?v=91"></script>
+  <script src="../../assets/js/admin-tournament-form.js?v=91"></script>
 </body>
 </html>

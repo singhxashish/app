@@ -41,7 +41,31 @@ const Admin = (() => {
   // Artwork: an uploaded picture is stored as data, the starting items use the app's own art
   const art = image => image.startsWith('data:image/') ? image : EventUI.art({ image: image || 'cup' });
 
-  // The image box on a form: choose, crop to 2:1, shrink, preview
+  // A chosen picture, cropped to 2:1 and made small enough to keep
+  const shrink = file => new Promise((done, fail) => {
+    const url = URL.createObjectURL(file);
+    const picture = new Image();
+    picture.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 320;
+      const scale = Math.max(640 / picture.width, 320 / picture.height);
+      const pen = canvas.getContext('2d');
+      pen.fillStyle = '#FFFFFF';
+      pen.fillRect(0, 0, 640, 320);
+      pen.drawImage(picture, (640 - picture.width * scale) / 2, (320 - picture.height * scale) / 2, picture.width * scale, picture.height * scale);
+      URL.revokeObjectURL(url);
+      done(canvas.toDataURL('image/jpeg', .82));
+    };
+    picture.onerror = () => {
+      URL.revokeObjectURL(url);
+      fail(new Error('Not an image'));
+    };
+    picture.src = url;
+  });
+  const badImage = () => UI.toast('This image could not be opened', 'error');
+
+  // The single image box on a form: choose and preview
   const picker = (form, start = '') => {
     let image = start;
     const show = () => {
@@ -56,30 +80,72 @@ const Admin = (() => {
       const file = $('file').files[0];
       $('file').value = '';
       if (!file) return;
-      const url = URL.createObjectURL(file);
-      const picture = new Image();
-      picture.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 640;
-        canvas.height = 320;
-        const scale = Math.max(640 / picture.width, 320 / picture.height);
-        const pen = canvas.getContext('2d');
-        pen.fillStyle = '#FFFFFF';
-        pen.fillRect(0, 0, 640, 320);
-        pen.drawImage(picture, (640 - picture.width * scale) / 2, (320 - picture.height * scale) / 2, picture.width * scale, picture.height * scale);
-        URL.revokeObjectURL(url);
-        image = canvas.toDataURL('image/jpeg', .82);
+      shrink(file).then(result => {
+        image = result;
         show();
         form.dispatchEvent(new Event('input'));
-      };
-      picture.onerror = () => {
-        URL.revokeObjectURL(url);
-        UI.toast('This image could not be opened', 'error');
-      };
-      picture.src = url;
+      }, badImage);
     });
     show();
     return () => image;
+  };
+
+  // Several images on a form. The first is the cover
+  const gallery = (form, start = [], limit = 5) => {
+    const images = start.slice();
+    const box = $('gallery');
+    const button = (className, label, click) => {
+      const el = make('button', className);
+      el.type = 'button';
+      el.setAttribute('aria-label', label);
+      el.addEventListener('click', click);
+      return el;
+    };
+    const changed = () => {
+      show();
+      form.dispatchEvent(new Event('input'));
+    };
+    const show = () => {
+      box.replaceChildren(...images.map((image, i) => {
+        const item = make('div', 'shot');
+        const pick = button('shot-pick', i ? `Make image ${i + 1} the cover` : 'Cover image', () => {
+          if (!i) return;
+          images.unshift(...images.splice(i, 1));
+          changed();
+        });
+        const picture = make('img', '');
+        picture.src = art(image);
+        picture.alt = '';
+        pick.append(picture);
+        const remove = button('shot-remove', `Remove image ${i + 1}`, () => {
+          images.splice(i, 1);
+          changed();
+        });
+        remove.append(make('span', 'icon icon-x-mark'));
+        item.append(pick, remove);
+        if (!i) item.append(make('span', 'shot-tag', 'Cover'));
+        return item;
+      }));
+      if (images.length < limit) {
+        const add = button('shot-add', 'Add images', () => $('file').click());
+        add.append(make('span', 'icon icon-photo'), make('span', '', images.length ? 'Add more' : 'Choose images'));
+        box.append(add);
+      }
+    };
+    $('file').addEventListener('change', async () => {
+      const files = [...$('file').files];
+      $('file').value = '';
+      for (const file of files) {
+        if (images.length >= limit) {
+          UI.toast(`Only ${limit} images can be added`, 'error');
+          break;
+        }
+        try { images.push(await shrink(file)); } catch (error) { badImage(); }
+      }
+      changed();
+    });
+    show();
+    return () => images.slice();
   };
 
   // After saving on a form: back to the list, which shows the message
@@ -96,5 +162,5 @@ const Admin = (() => {
     UI.store.set(key, '');
     UI.toast(message, 'success');
   };
-  return { email, make, paint, art, picker, toList, flash };
+  return { email, make, paint, art, picker, gallery, toList, flash };
 })();

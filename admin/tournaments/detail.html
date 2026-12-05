@@ -7,19 +7,19 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Tournament details</title>
   <link rel="icon" href="../../assets/images/logo.svg">
-  <link rel="stylesheet" href="../../assets/css/tokens.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/base.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/icons.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/admin.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/admin-users.css?v=90">
-  <link rel="stylesheet" href="../../assets/css/admin-tournaments.css?v=90">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/icons.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/admin.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/admin-users.css?v=91">
+  <link rel="stylesheet" href="../../assets/css/admin-tournaments.css?v=91">
 </head>
 <body>
   <div class="app adm adm-panel">
     <aside class="side" id="side" data-scroll-x>
       <div class="brand">
-        <img src="../../assets/images/logo.svg?v=90" alt="">
+        <img src="../../assets/images/logo.svg?v=91" alt="">
         <span class="brand-tag">Admin</span>
       </div>
       <nav class="side-nav" aria-label="Admin">
@@ -49,6 +49,7 @@
 
           <section class="panel-card">
             <img class="hero-art" id="art" alt="">
+            <div class="thumbs" id="thumbs" role="group" aria-label="Images"></div>
             <div class="summary">
               <div class="tour-top"><span class="tour-id" id="tid"></span><span class="pill" id="status"></span></div>
               <h2 class="summary-title" id="title"></h2>
@@ -60,6 +61,7 @@
                 <li class="fact"><span class="fact-icon" role="img" aria-label="Time"><span class="icon icon-clock" aria-hidden="true"></span></span><span class="fact-value" id="time"></span></li>
                 <li class="fact"><span class="fact-icon" role="img" aria-label="Prize pool"><span class="icon icon-trophy" aria-hidden="true"></span></span><span class="fact-value" id="prize"></span></li>
               </ul>
+              <p class="sponsor-line" id="sponsorLine" hidden>Sponsored by <strong id="sponsor"></strong></p>
               <div class="joined">
                 <p class="joined-text" id="joined"></p>
                 <div class="joined-track" id="track" role="progressbar" aria-label="Players joined" aria-valuemin="0"><div class="joined-fill" id="fill"></div></div>
@@ -87,6 +89,12 @@
             <p class="about-text" id="about"></p>
           </section>
 
+          <section class="panel-card">
+            <h3 class="card-title">Rules</h3>
+            <ol class="rules" id="rules"></ol>
+            <p class="about-text" id="noRules" hidden>No rules added.</p>
+          </section>
+
           <section class="panel-card" id="resultsCard" hidden>
             <h3 class="card-title">Results</h3>
             <ul class="history" id="results"></ul>
@@ -109,10 +117,10 @@
     </div>
   </div>
 
-  <script src="../../assets/js/ui.js?v=90"></script>
-  <script src="../../assets/js/admin.js?v=90"></script>
-  <script src="../../assets/js/events-data.js?v=90"></script>
-  <script src="../../assets/js/admin-tournaments-data.js?v=90"></script>
-  <script src="../../assets/js/admin-tournament-detail.js?v=90"></script>
+  <script src="../../assets/js/ui.js?v=91"></script>
+  <script src="../../assets/js/admin.js?v=91"></script>
+  <script src="../../assets/js/events-data.js?v=91"></script>
+  <script src="../../assets/js/admin-tournaments-data.js?v=91"></script>
+  <script src="../../assets/js/admin-tournament-detail.js?v=91"></script>
 </body>
 </html>

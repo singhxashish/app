@@ -31,8 +31,8 @@
   $('statPlayers').textContent = list.reduce((sum, t) => sum + t.joined, 0);
 
   $('tournaments').replaceChildren(...list.map(t => row([
-    t.id, link(t), t.game, t.mode, Tournaments.date(t),
-    `${t.joined} / ${t.slots}`, EventUI.money(t.prizePool), tag('pill pill-' + t.status.toLowerCase(), t.status)
+    t.id, link(t), t.game, t.mode || '-', Tournaments.date(t),
+    Tournaments.players(t), EventUI.money(t.prizePool), tag('pill pill-' + t.status.toLowerCase(), t.status)
   ])));
 
   // Sample claims. Real ones would come from the server

@@ -3,17 +3,29 @@ const Tournaments = (() => {
   const joined = e => e.teams ? e.teams.reduce((sum, t) => sum + t.players.length, 0) : (e.players || []).length;
   const start = () => EVENTS.map(e => ({
     id: e.id, title: e.title, game: e.game, mode: e.mode, map: e.map, startTime: e.startTime, slots: e.slots, joined: joined(e),
-    prizePool: e.prizePool, status: e.status, image: e.image, about: e.about, room: e.room || { id: '', key: '' }
+    prizePool: e.prizePool, status: e.status, images: [e.image], about: e.about, rules: RULES, sponsor: SPONSORS[e.sponsor] || '',
+    room: e.room || { id: '', key: '' }
   }));
+  // Fills in what a tournament saved by an earlier version of the form does not have
+  const complete = t => {
+    const event = EVENTS.find(e => e.id === t.id);
+    const images = t.images || [t.image];
+    return {
+      ...t, images, image: images[0], mode: t.mode || '', slots: t.slots || 0,
+      rules: t.rules || (event ? RULES : []),
+      sponsor: 'sponsor' in t ? t.sponsor : (event && SPONSORS[event.sponsor]) || ''
+    };
+  };
   const all = () => {
-    try { return JSON.parse(UI.keep.get('admin-tournaments')) || start(); } catch (error) { return start(); }
+    try { return (JSON.parse(UI.keep.get('admin-tournaments')) || start()).map(complete); } catch (error) { return start().map(complete); }
   };
   // Adds a tournament, or replaces the one with the same id. False if the browser could not store it
   const save = item => {
+    // `image` is only a shortcut to the first one, so it is not stored twice
     const list = all().slice();
     const at = list.findIndex(t => t.id === item.id);
     if (at < 0) list.push(item); else list[at] = item;
-    const text = JSON.stringify(list);
+    const text = JSON.stringify(list.map(({ image, ...rest }) => rest));
     UI.keep.set('admin-tournaments', text);
     return UI.keep.get('admin-tournaments') === text;
   };
@@ -27,5 +39,7 @@ const Tournaments = (() => {
   const time = t => clock.format(new Date(t.startTime));
   const inputDate = t => numeric.format(new Date(t.startTime)).replace(/\//g, '-');
 
-  return { all, save, nextId, date, time, inputDate };
+  const players = t => t.slots ? `${t.joined} / ${t.slots}` : String(t.joined);
+
+  return { all, save, nextId, players, date, time, inputDate };
 })();
